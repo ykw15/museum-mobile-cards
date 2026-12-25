@@ -11,7 +11,7 @@
   --red:#96342c; --red2:#b85a43; --red-soft:#f5e3dd; --green:#315f52; --green-soft:#e1eee8;
   --blue:#365d7c; --blue-soft:#e4edf5; --gold:#966b22; --gold-soft:#f6ead1; --shadow:0 14px 38px rgba(74,52,31,.13);
 }
-*{box-sizing:border-box} html{scroll-behavior:smooth}
+*{box-sizing:border-box} html{scroll-behavior:auto}
 body{margin:0;background:radial-gradient(circle at 10% 0,rgba(150,52,44,.12),transparent 30rem),radial-gradient(circle at 95% 10%,rgba(49,95,82,.10),transparent 28rem),var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.72}
 .wrap{max-width:1120px;margin:0 auto;padding:28px 16px 64px}
 .hero{background:linear-gradient(135deg,#7f2b25,#a94435 58%,#7d3029);color:#fff8ec;border-radius:28px;padding:32px 34px;box-shadow:var(--shadow);position:relative;overflow:hidden}
@@ -785,9 +785,21 @@ function resolveHash(){
   if(SHARED_IDS.indexOf(raw)>=0){
     return {view:"zones",slug:currentSlug,zone:"north",anchor:raw};
   }
-  return {view:"exhibitions",slug:EXH_TABS[0].slug,zone:"north",anchor:null};
+  const z=ZONE_TABS.find(x=>x.id===raw);
+  return {view:"zones",slug:currentSlug,zone:z?z.id:"north",anchor:null};
 }
 
+function canonicalHash(s){
+  if(s.view==="exhibitions") return "#exhibition/"+s.slug;
+  if(s.anchor) return "#"+s.anchor;
+  return "#"+s.zone;
+}
+let firstState=true;
+function scrollToSection(el){
+  if(!el) return;
+  const top=el.getBoundingClientRect().top+window.scrollY-108;
+  window.scrollTo({top:Math.max(0,top),behavior:"auto"});
+}
 function setSectionActive(id,on){
   const el=document.getElementById(id); if(el) el.classList.toggle("active",on);
 }
@@ -817,26 +829,27 @@ function renderSubtabs(){
 function applyState(){
   const s=resolveHash();
   currentView=s.view; currentSlug=s.slug; currentZone=s.zone; currentAnchor=s.anchor;
+  const canonical=canonicalHash(s);
+  if(location.hash!==canonical){history.replaceState(null,"",canonical);}
   document.querySelectorAll("#tabs .tab-btn").forEach(function(b){
     b.classList.toggle("active",b.dataset.view===currentView);
   });
   renderSubtabs();
   document.querySelectorAll("main section.section").forEach(function(sec){sec.classList.remove("active")});
   setSectionActive("overview",true);
+  let target=null;
   if(currentView==="exhibitions"){
     setSectionActive("current",true);
-    const ex=exhBySlug(currentSlug); if(ex) setSectionActive(ex.section,true);
+    const ex=exhBySlug(currentSlug);
+    if(ex){setSectionActive(ex.section,true); target=document.getElementById(ex.section);}
   }else{
     setSectionActive(currentZone,true);
     SHARED_IDS.forEach(function(id){setSectionActive(id,true)});
+    target=document.getElementById(currentAnchor||currentZone);
   }
   currentTab=currentView==="zones"?currentZone:"";
-  if(currentAnchor){
-    const el=document.getElementById(currentAnchor);
-    if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
-  }else{
-    window.scrollTo({top:0,behavior:"smooth"});
-  }
+  scrollToSection(target);
+  firstState=false;
 }
 function openModal(id){
  currentList=numberAnchors(artifacts.concat(EXTRA_GROUP).filter(a=>a.venue===currentTab).map(enrich));

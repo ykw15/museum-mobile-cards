@@ -1483,7 +1483,6 @@ function renderExhDetail(id){
   </div>`;
   box.querySelector('[data-open-exh="__HUB__"]').addEventListener('click',()=>{location.hash='#exhibitions';});
   box.querySelectorAll('[data-art]').forEach(btn=>btn.addEventListener('click',()=>openArt(btn.dataset.art)));
-  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function filteredArt(){
@@ -1558,12 +1557,14 @@ const VIEW_SECTIONS={
 const levelNav=document.getElementById('tabs');
 const subNav=document.getElementById('subTabs');
 
+const VALID_EXH=new Set(EXHIBITIONS.map(e=>e.id));
 function parseHash(){
   const raw=location.hash.replace(/^#\/?/,'');
   if(raw.startsWith('exhibition/')){
     const slug=raw.split('/')[1]||'';
-    const id=EXH_SLUG_TO_ID[slug]||EXHIBITIONS[0].id;
-    return {view:'exhibitions',sub:'exh:'+id,anchor:null};
+    const id=EXH_SLUG_TO_ID[slug];
+    const finalId=VALID_EXH.has(id)?id:EXHIBITIONS[0].id;
+    return {view:'exhibitions',sub:'exh:'+finalId,anchor:null};
   }
   if(raw==='exhibitions') return {view:'exhibitions',sub:'exh:'+EXHIBITIONS[0].id,anchor:null};
   if(raw==='overview') return {view:'exhibitions',sub:'exh:'+EXHIBITIONS[0].id,anchor:'overview'};
@@ -1578,6 +1579,7 @@ function parseHash(){
 }
 
 function hashFor(state){
+  if(state.anchor) return '#'+state.anchor;
   if(state.view==='exhibitions'){
     const id=state.sub.slice(4);
     return '#exhibition/'+(EXH_ROUTE[id]||id);
@@ -1602,6 +1604,14 @@ function applyArtifactFilter(filter){
   renderArt();
 }
 
+function navHeight(){ return (levelNav.offsetHeight||0)+(subNav.offsetHeight||0); }
+function scrollToPanel(panel){
+  const el=document.querySelector('main section[data-panel="'+panel+'"]');
+  if(!el) return;
+  const top=Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - navHeight() - 8);
+  window.scrollTo({top:top,behavior:'auto'});
+}
+
 function renderState(state,opts){
   opts=opts||{};
   applyView(state);
@@ -1613,16 +1623,19 @@ function renderState(state,opts){
   }
   if(state.anchor){
     const el=document.querySelector('main section[data-panel="'+state.anchor+'"]');
-    if(el){ setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),60); return; }
+    if(el){ requestAnimationFrame(()=>scrollToPanel(state.anchor)); return; }
   }
-  if(!opts.keepScroll) window.scrollTo({top:0,behavior:opts.instant?'auto':'smooth'});
+  if(state.view==='exhibitions'){
+    requestAnimationFrame(()=>scrollToPanel('exhDetail'));
+  }else{
+    window.scrollTo({top:0,behavior:'auto'});
+  }
 }
 
 function navigate(state,opts){
   opts=opts||{};
-  const hash=hashFor(state);
-  if(opts.push!==false){ history.pushState(null,'',hash); }
-  renderState(state,{instant:false});
+  if(opts.push!==false){ history.pushState(null,'',hashFor(state)); }
+  renderState(state,{instant:!!opts.instant});
 }
 
 levelNav.addEventListener('click',e=>{
@@ -1646,6 +1659,8 @@ subNav.addEventListener('click',e=>{
 window.addEventListener('hashchange',()=>{
   const state=parseHash();
   if(state.view==='exhibitions') lastExhSub=state.sub;
+  const target=hashFor(state);
+  if(location.hash!==target){ history.replaceState(null,'',target); }
   renderState(state,{instant:false});
 });
 
@@ -1679,10 +1694,13 @@ function renderSources(){
 }
 renderExhHub(); renderArt(); renderSources();
 (function init(){
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
   const state=parseHash();
   if(state.view==='exhibitions') lastExhSub=state.sub;
-  // Initial load: apply current hash WITHOUT writing to history.
-  renderState(state,{instant:true,keepScroll:!!state.anchor});
+  const target=hashFor(state);
+  if(location.hash!==target){ history.replaceState(null,'',target); }
+  // Initial load: normalize hash WITHOUT writing a new history entry.
+  renderState(state,{instant:true});
 })();
 </script>
 
