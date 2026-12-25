@@ -26,6 +26,8 @@ jobs:
           set -euo pipefail
           python3 -m pip install --quiet pillow
           curl -fL --retry 3 -o build_site.py 'https://aka.doubaocdn.com/s/5q6UIkreBG'
+          curl -fL --retry 3 -o '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'https://aka.doubaocdn.com/s/ppsL50BjIN'
+          curl -fL --retry 3 -o '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'https://aka.doubaocdn.com/s/ePZrAUkvFE'
           python3 build_site.py
           cp index.html site/index.html
           test -s site/shenyang-museum.html
