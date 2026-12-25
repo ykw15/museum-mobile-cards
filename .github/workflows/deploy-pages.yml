@@ -25,14 +25,17 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --quiet pillow
-          curl -fL --retry 3 -o build_site.py 'https://aka.doubaocdn.com/s/5q6UIkreBG'
-          curl -fL --retry 3 -o '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'https://aka.doubaocdn.com/s/ppsL50BjIN'
-          curl -fL --retry 3 -o '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'https://aka.doubaocdn.com/s/ePZrAUkvFE'
+          curl -fL --retry 3 -o build_site.py 'https://aka.doubaocdn.com/s/uWKE3782CU'
+          curl -fL --retry 3 -o '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'https://aka.doubaocdn.com/s/aYKbWqJ4q6'
+          curl -fL --retry 3 -o '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'https://aka.doubaocdn.com/s/VSa2XZSX6f'
           python3 build_site.py
           cp index.html site/index.html
           test -s site/shenyang-museum.html
+          test -s site/shenyang-palace.html
           test -d site/assets/museum
           test -d site/assets/palace
+          grep -q '返回博物馆汇总页' site/shenyang-museum.html
+          grep -q '返回博物馆汇总页' site/shenyang-palace.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
