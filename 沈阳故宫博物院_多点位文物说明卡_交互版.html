@@ -719,7 +719,7 @@ function cardHTML(a,kind){
  const refText = a.tier==="anchor" && a.single ? "回指：本页上方镇馆/镇展锚；此处只写入选理由，不重复历史考证。" : "未入镇馆锚；本卡只写入选理由与可核查事实。";
  const extra = kind==="single" ? `<div class="reason-tags">${(a.reasons||[]).map(r=>`<span class="reason-tag">${esc(r)}</span>`).join("")}</div><p>${esc(a.fun||"")}</p><div class="single-ref">${refText}</div>` : `<p class="card-proof">${esc(shortProof(a))}</p>`;
  return `<article class="artifact-card" data-id="${a.id}" tabindex="0" role="button" aria-label="查看${esc(a.name)}详情">
-  <div class="thumb ${a.img?"":"placeholder"}">${a.img?`<img src="${a.img}" alt="${esc(a.name)}配图" loading="lazy" decoding="async"`:"暂无可靠配图"}</div>
+  <div class="thumb ${a.img?"":"placeholder"}">${a.img?`<img src="${a.img}" alt="${esc(a.name)}配图" loading="lazy" decoding="async">`:"暂无可靠配图"}</div>
   <div class="card-body">
    <div class="meta">${badge}<span class="status ${statusClass(a.statusType)}">${esc(a.status)}</span></div>
    <h4>${esc(a.name)}</h4><p>${esc(a.era)}</p>${extra}
@@ -727,7 +727,7 @@ function cardHTML(a,kind){
   </div></article>`;
 }
 function groupRow(a){
- const thumb=a.img?`<div class="group-thumb"><img src="${a.img}" alt="${esc(a.name)}配图" loading="lazy" decoding="async"</div>`:`<div class="group-thumb placeholder">暂无<br>可靠图</div>`;
+ const thumb=a.img?`<div class="group-thumb"><img src="${a.img}" alt="${esc(a.name)}配图" loading="lazy" decoding="async"></div>`:`<div class="group-thumb placeholder">暂无<br>可靠图</div>`;
  return `<article class="group-row artifact-card" data-id="${a.id}" tabindex="0" role="button" aria-label="查看${esc(a.name)}详情">
   ${thumb}
   <div class="group-main"><b>${esc(a.name)}</b><p>${esc(shortProof(a))}</p></div>
@@ -782,7 +782,7 @@ function renderModal(){
  const a=currentList[currentIndex];if(!a)return;
  const anchorLabel=a.anchorNo?`${venueNames[a.venue]}锚${a.anchorNo} · `:"";
  modalCrumb.textContent=`${venueNames[a.venue]} / ${anchorLabel}文物详情 ${currentIndex+1}/${currentList.length}`;
- modalImg.innerHTML=a.img?`<img loading="lazy" decoding="async" src="${a.img}" alt="${esc(a.name)}"><div class="img-cap">${esc(a.imgCap)} 图片等级：${esc(a.imgLevel)}级</div>`:`<div class="img-cap" style="background:#eee5d7;min-height:180px;display:grid;place-items:center">暂无可靠配图；不以相似图冒充原件。</div>`;
+ modalImg.innerHTML=a.img?`<img loading="lazy" decoding="async"> src="${a.img}" alt="${esc(a.name)}"><div class="img-cap">${esc(a.imgCap)} 图片等级：${esc(a.imgLevel)}级</div>`:`<div class="img-cap" style="background:#eee5d7;min-height:180px;display:grid;place-items:center">暂无可靠配图；不以相似图冒充原件。</div>`;
  modalTitle.textContent=a.name;
  const badges=[`<span class="status ${statusClass(a.statusType)}">${esc(a.status)}</span>`,`<span class="status blue">${esc(a.era)}</span>`];
  if(a.tier==="anchor")badges.unshift(`<span class="badge anchor">${esc(a.anchorType||"镇馆/镇展锚")}</span>`);
