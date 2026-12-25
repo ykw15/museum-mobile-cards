@@ -1,0 +1,83 @@
+name: Deploy museum mobile cards
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: museum-pages
+  cancel-in-progress: true
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download canonical self-contained cards
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site
+
+          curl -fL --retry 3 --silent --show-error \
+            'https://aka.doubaocdn.com/s/GWGzUqF1AC' \
+            -o 'index.html'
+
+          curl -fL --retry 3 --silent --show-error \
+            'https://aka.doubaocdn.com/s/rtuVjpt17w' \
+            -o '沈阳故宫博物院_多点位文物说明卡_交互版.html'
+
+          curl -fL --retry 3 --silent --show-error \
+            'https://aka.doubaocdn.com/s/OXRNn0nlfM' \
+            -o '沈阳博物馆_手机端展览文物说明卡_20261225.html'
+
+          curl -fL --retry 3 --silent --show-error \
+            'https://aka.doubaocdn.com/s/VJVKJaLDJ9' \
+            -o '沈阳故宫博物院_院外展馆与动线说明卡.html'
+
+          cp index.html site/index.html
+          cp '沈阳故宫博物院_多点位文物说明卡_交互版.html' site/
+          cp '沈阳博物馆_手机端展览文物说明卡_20261225.html' site/
+          cp '沈阳故宫博物院_院外展馆与动线说明卡.html' site/
+
+          ls -lh site
+
+      - name: Commit card files to repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Doubao Agent'
+          git config user.email 'doubao-agent@example.com'
+          git add index.html *.html
+          if git diff --cached --quiet; then
+            echo 'No card file changes to commit.'
+          else
+            git commit -m 'Sync museum card HTML from canonical builds'
+            git push origin main
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enable: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
