@@ -32,15 +32,15 @@ jobs:
           mkdir -p site
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/ClUX7T5Lot' \
+            'https://aka.doubaocdn.com/s/6rMYLkgDCN' \
             -o 'site/index.html'
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/nOADH3SXSh' \
+            'https://aka.doubaocdn.com/s/1T9C2nhQFQ' \
             -o 'site/shenyang-museum.html'
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/jBz92p5CRS' \
+            'https://aka.doubaocdn.com/s/6ay6uAhDS4' \
             -o 'site/shenyang-palace.html'
 
           cp 'site/shenyang-museum.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
