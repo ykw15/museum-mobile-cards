@@ -82,15 +82,15 @@ const MUSEUMS = [
     tier: "A（区域顶级专题）；以最新说明卡内来源分级为准",
     verified: "2026-12-25",
     highlights: [
-      "2026-12-25新增“当前展讯”Tab：典藏山河、宸宫·国潮、光影百年、王鹏江书作展、千年一白、李仲元翰墨展；未公布闭幕日者均标为在展线索/待现场确认。",
-      "南院家具展示馆自2026-12-23起临时关闭；“风华共筑”保持已闭幕，不回流为当前展。",
-      "已区分沈阳故宫主院、东馆、商业空间“还是沈阳”外展及辽源外出展，避免把外展误并入主院。"
+      "六个当前/待核展览均为独立一级 Tab 并支持 hash 直达：典藏山河、宸宫·国潮、光影百年、王鹏江书作展、千年一白、诗书焕彩；展内统一设“概览／单元与看点／关联文物／状态与来源”四个二级 Tab。",
+      "光影百年、王鹏江书作展、千年一白、诗书焕彩暂无可靠逐件文物清单时不造卡，明确标为待官方清单或现场展签核实；典藏山河、宸宫·国潮仅关联已核到的代表性文物/群像。",
+      "北院、南院、东馆、还是沈阳收束为“馆区文物”导航，不与展览一级 Tab 混排；南院家具馆临时关闭，“风华共筑”保持已闭幕，不回流为当前展。"
     ],
-    onlineUrl: "./沈阳故宫博物院_多点位文物说明卡_交互版.html",
-    cdnUrl: "https://aka.doubaocdn.com/s/rtuVjpt17w",
+    onlineUrl: "https://cdn.jsdelivr.net/gh/ykw15/museum-mobile-cards@main/shenyang-palace.html#exhibition/cangdian-shanhe",
+    cdnUrl: "https://aka.doubaocdn.com/s/rosm2XDsxk#exhibition/cangdian-shanhe",
     localFile: "沈阳故宫博物院_多点位文物说明卡_交互版.html",
     localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/沈阳故宫博物院_多点位文物说明卡_交互版.html",
-    note: "2026-12-25当前展讯审计版：新增当前展讯Tab、南院关闭状态与来源行；在线链接为重新上传后的最新备份。"
+    note: "2026-12-25最终信息架构版：六个展览独立一级 Tab + 展内二级 Tab；馆区文物导航单独分组，南院关闭与风华共筑闭幕口径保留。"
   },
   {
     id: "shenyang-museum",
@@ -100,15 +100,15 @@ const MUSEUMS = [
     tier: "2024年报质量等级为“未定级”；日常入馆免预约、免费开放",
     verified: "2026-12-25",
     highlights: [
-      "三个当前展览已拆成独立 Tab，支持 URL hash 直达：三阳开泰、唤醒者、斯文在兹；本卡默认直达“三阳开泰”。",
-      "新增“舍利联动”和“行程联动”：舍利塔直接出土关联，辽西奉国寺/锦州塔/朝阳塔与广州海丝、佛教史迹均按知识对照标注。",
-      "当前版含15张文物/群像卡、35条来源（A16/B17/C2）；广州线明确未见公开辽代/契丹专题不等于馆藏为零，展期与实时展柜以馆方公告为准。"
+      "三个当前展览均为独立一级 Tab 并支持 hash 直达：三阳开泰、唤醒者、斯文在兹；展内统一设“概览／单元与看点／关联文物／状态与来源”四个二级 Tab。",
+      "行程关联已降级到文物详情弹层：石函、铜佛、地宫群像及相关辽瓷仅在可核查时显示舍利塔/辽西对照；不再设置独立舍利联动或行程联动页。",
+      "广州亲子线只在相关岭南、海丝、佛教或外销瓷文物详情中作知识准备；本卡未见广州出土海丝/外销瓷文物，且明确广州宋迹不是辽代遗迹、2020“契丹印象”已结束。"
     ],
-    onlineUrl: "./沈阳博物馆_手机端展览文物说明卡_20261225.html#exhibition/sanyang-kaitai",
-    cdnUrl: "https://aka.doubaocdn.com/s/OXRNn0nlfM#exhibition/sanyang-kaitai",
+    onlineUrl: "https://cdn.jsdelivr.net/gh/ykw15/museum-mobile-cards@main/shenyang-museum.html#exhibition/sanyang-kaitai",
+    cdnUrl: "https://aka.doubaocdn.com/s/SbJesQSXAM#exhibition/sanyang-kaitai",
     localFile: "沈阳博物馆_手机端展览文物说明卡_20261225.html",
     localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/沈阳博物馆_手机端展览文物说明卡_20261225.html",
-    note: "2026-12-25 最终返工版：独立展览 Tab、舍利联动、辽西/广州行程联动、15张文物卡、35条来源；图片已内嵌，可离线打开。"
+    note: "2026-12-25 最终信息架构版：三展独立一级 Tab + 展内二级 Tab；行程关联仅在相关文物详情内，图片已内嵌，可离线打开。"
   }
 ];
 
@@ -117,10 +117,22 @@ function esc(s){
 }
 
 function cardUrl(m){
-  // GitHub Pages 与本地同目录打开时优先仓库内相对链接；
-  // 若汇总页被单独上传到 CDN（没有同目录 HTML），回退到最近一次 CDN 备份。
-  const useRelative = location.hostname.endsWith(".github.io") || location.protocol === "file:";
-  return useRelative ? m.onlineUrl : (m.cdnUrl || m.onlineUrl);
+  // 本地直接打开时继续使用中文权威文件名；线上统一走固定 CDN 域名，避免 GitHub Pages 边缘偶发 503。
+  if (location.protocol === "file:") {
+    return encodeURI(m.localFile || m.onlineUrl);
+  }
+  return m.onlineUrl || m.cdnUrl;
+}
+
+function showOpening(){
+  let toast = document.getElementById("openingToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "openingToast";
+    toast.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(30,20,12,.94);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.22);max-width:86vw;text-align:center;";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = "正在打开说明卡…";
 }
 
 function renderMuseums(){
@@ -147,15 +159,18 @@ function renderMuseums(){
         ${(m.highlights || []).map(h => `<li>${esc(h)}</li>`).join("")}
       </ul>
       <div class="actions">
-        <a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener" data-stop="1">在线打开说明卡</a>
-        <a class="btn local" href="./${encodeURIComponent(m.localFile)}" data-stop="1">打开同目录本地文件</a>
+        <a class="btn primary" href="${esc(url)}" target="_self" data-stop="1">在线打开说明卡</a>
+        <a class="btn local" href="./${encodeURIComponent(m.localFile)}" target="_self" data-stop="1">打开同目录本地文件</a>
       </div>
       <div class="path">本地文件：${esc(m.localFile)}<br>路径：${esc(m.localPath)}</div>
     </article>
   `;}).join("");
 
   grid.querySelectorAll(".museum").forEach(card => {
-    const open = () => { window.open(card.dataset.online, "_blank", "noopener"); };
+    const open = () => {
+      showOpening();
+      window.location.assign(card.dataset.online);
+    };
     card.addEventListener("click", e => {
       if (e.target.closest("a[data-stop]")) return;
       open();
@@ -166,6 +181,9 @@ function renderMuseums(){
         open();
       }
     });
+  });
+  grid.querySelectorAll("a.btn.primary").forEach(link => {
+    link.addEventListener("click", showOpening);
   });
 }
 

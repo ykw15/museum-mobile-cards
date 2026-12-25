@@ -34,6 +34,23 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
 .meta-grid{display:grid;grid-template-columns:112px 1fr;gap:9px 12px;font-size:14px}.meta-grid b{color:var(--muted)}.timeline{list-style:none;padding:0;margin:10px 0}.timeline li{position:relative;padding:10px 12px 10px 42px;border-left:2px solid #d7c4a8;margin-left:12px}.timeline li:before{content:"";position:absolute;left:-7px;top:17px;width:12px;height:12px;border-radius:50%;background:var(--red)}.timeline b{color:var(--red)}.key-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.key-card{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#fffaf1}.key-card h4{margin:0 0 6px;font-size:15px}.single-modal-box{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:14px;padding:13px 15px;margin:11px 0}.ref-btn{border:1px solid var(--blue);background:var(--blue-soft);color:var(--blue);border-radius:10px;padding:8px 12px;font-weight:850;cursor:pointer;margin-top:8px}
 @media (max-width:820px){.meta-grid{grid-template-columns:88px 1fr}.key-grid{grid-template-columns:1fr}.group-row{grid-template-columns:56px 1fr}.group-row .status{grid-column:2;justify-self:start}.group-open{display:none}}
 
+
+.tab-group-label{flex:0 0 auto;align-self:center;font-size:11px;font-weight:900;color:var(--muted);background:#ece2d3;border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.exh-subtabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.exh-subtabs::-webkit-scrollbar{display:none}
+.exh-subtab{flex:0 0 auto;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap}
+.exh-subtab.active{background:var(--red);border-color:var(--red);color:#fff}
+.exh-subpanel[hidden]{display:none}
+.exh-meta-grid{display:grid;grid-template-columns:96px 1fr;gap:9px 12px;font-size:14px;margin:10px 0}
+.exh-meta-grid b{color:var(--muted)}
+.exh-unit{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:12px;padding:11px 13px;margin:9px 0;font-size:14px}
+.exh-art-pill{display:inline-block;border:1px solid var(--line);background:#fffaf1;color:var(--red);border-radius:999px;padding:7px 11px;margin:5px 6px 0 0;font-size:13px;font-weight:850;cursor:pointer}
+.exh-source-link{display:inline-block;margin-left:8px;color:var(--blue);font-weight:850;text-decoration:none;border-bottom:1px solid rgba(54,93,124,.35)}
+.exh-nav-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.exh-nav-row .ref-btn{margin-top:0}
+.exh-status-block{border-left:4px solid var(--gold);background:#fffaf1;border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.exh-status-block.update{border-left-color:var(--blue);background:var(--blue-soft)}
+
 </style>
 </head>
 <body>
@@ -41,7 +58,7 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
 <header class="hero">
   <p class="kicker">沈阳 · 多点位文博说明卡 · 2026-12-25 核验</p>
   <h1>沈阳故宫博物院：馆区、文物与参观动线</h1>
-  <p>按可执行参观口径拆成：<b>本馆北院、本馆南院、东馆（沈阳故宫文化博物馆）、“还是沈阳”专题外展</b>。顶部 Tab 切换馆区，文物卡片点开看“看见→证明→真复/状态→来源”。</p>
+  <p>顶部 Tab 分为<b>“展览”</b>与<b>“馆区文物”</b>两组：六个当前/待核展览均为独立一级 Tab，展内按“概览／单元与看点／关联文物／状态与来源”查看；北院、南院、东馆、还是沈阳属于馆区/空间文物导航。文物卡片点开看“看见→证明→真复/状态→来源”。</p>
   <p>北院看盛京宫殿建筑与清前史；东馆看院藏文物专题展；“还是沈阳”看商业综合体内的清宫审美外展；南院当前临时关闭，不能写成确定可看。</p>
   <div class="meta-row">
     <span class="pill dark">核验：2026-12-25</span>
@@ -52,9 +69,17 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
   </div>
 </header>
 
-<nav class="tabs" id="tabs" aria-label="馆区切换">
+<nav class="tabs" id="tabs" aria-label="展览与馆区导航">
   <button class="tab-btn active" data-tab="overview">总览</button>
-  <button class="tab-btn" data-tab="current">当前展讯</button>
+  <span class="tab-group-label">展览</span>
+  <button class="tab-btn" data-tab="current">展览总览</button>
+  <button class="tab-btn" data-tab="exh-cangdian">典藏山河</button>
+  <button class="tab-btn" data-tab="exh-chengong">宸宫·国潮</button>
+  <button class="tab-btn" data-tab="exh-guangying">光影百年</button>
+  <button class="tab-btn" data-tab="exh-wangpengjiang">王鹏江书作</button>
+  <button class="tab-btn" data-tab="exh-qiannian">千年一白</button>
+  <button class="tab-btn" data-tab="exh-shishu">诗书焕彩</button>
+  <span class="tab-group-label">馆区文物</span>
   <button class="tab-btn" data-tab="north">北院文物<span class="n" id="count-north"></span></button>
   <button class="tab-btn" data-tab="south">南院<span class="n" id="count-south"></span></button>
   <button class="tab-btn" data-tab="east">东馆<span class="n" id="count-east"></span></button>
@@ -114,9 +139,9 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
 
 
 <section class="section" id="current">
-  <h2>2026-12-25 当前展讯审计</h2>
+  <h2>展览总览：2026-12-25 当前/待核展览</h2>
   <div class="warn">
-    <b>核验口径：</b>以下为官网展览页、官网快讯或近期官方报道可支持的“在展线索”。多数展览未公布闭幕日，<b>未检索到闭幕公告不等于确认仍在展</b>；出发前请以沈阳故宫官网、官方公众号和现场公告为准。商业空间“还是沈阳”的展览与东馆预约/开放规则不同，需分别确认。
+    <b>核验口径：</b>以下六个展览均有独立一级 Tab 与 URL hash；进入后用四个二级 Tab 查看。多数展览未公布闭幕日，<b>未检索到闭幕公告不等于确认仍在展</b>；无可靠逐件文物清单的展览不造文物卡，只标“待现场展签/馆方清单核实”。商业空间“还是沈阳”的展览与东馆预约/开放规则不同，需分别确认。
   </div>
   <div class="grid">
     <article class="spot">
@@ -124,7 +149,7 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
       <h3>典藏山河——建院百年百件文物展</h3>
       <p><b>开展：</b>2026-08-11；<b>闭幕：</b>官网未公布，待官宣。<b>地点：</b>沈阳故宫文化博物馆（东馆，朝阳街131号），需按东馆规则预约。</p>
       <p>百件（套）文物串联沈阳故宫百年典藏与宫廷历史；当前是否仍在东馆展出、是否有换展或撤展，以馆方最新公告为准。</p>
-      <p><a href="https://www.sypm.org.cn/zhanlan_3/51.html" target="_blank" rel="noopener">官网展览页</a></p>
+      <p><button class="ref-btn" type="button" data-open-exh="cangdian-shanhe">进入独立展览页</button> <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/51.html" target="_blank" rel="noopener">官网展览页</a></p>
     </article>
 
     <article class="spot">
@@ -132,7 +157,7 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
       <h3>宸宫·国潮——清宫文物中的时尚密码与艺术回响</h3>
       <p><b>开展：</b>2026-09-30；<b>闭幕：</b>官网未公布，待官宣。<b>地点：</b>沉浸式综合体“还是沈阳”设立的沈阳故宫分馆，属商业空间展陈，不等同于故宫院内展厅。</p>
       <p>官方报道称展出140余件（套）清代宫廷文物，分“崇古凝珍”“锦纹呈瑞”“吉庆康宁”“风华成仪”四单元。</p>
-      <p><a href="https://www.sypm.org.cn/zhanlan_3/134.html" target="_blank" rel="noopener">官网展览页</a></p>
+      <p><button class="ref-btn" type="button" data-open-exh="chengong-guochao">进入独立展览页</button> <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/134.html" target="_blank" rel="noopener">官网展览页</a></p>
     </article>
 
     <article class="spot">
@@ -140,7 +165,7 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
       <h3>沈阳故宫 光影百年</h3>
       <p><b>开展：</b>2026-11-16；<b>闭幕：</b>官网未公布，待官宣。<b>地点：</b>师善斋、协中斋。</p>
       <p>建院百年图片展，以影像和历史照片呈现沈阳故宫发展历程。官网展览页仍可访问，但同场地后续有新书作展，是否换展/接续需现场或官微确认。</p>
-      <p><a href="https://www.sypm.org.cn/zhanlan_3/135.html" target="_blank" rel="noopener">官网展览页</a></p>
+      <p><button class="ref-btn" type="button" data-open-exh="guangying-bainian">进入独立展览页</button> <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/135.html" target="_blank" rel="noopener">官网展览页</a></p>
     </article>
 
     <article class="spot">
@@ -148,7 +173,7 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
       <h3>在斯乎 山阴道上——王鹏江教授书作展</h3>
       <p><b>开展：</b>2026-12-18；<b>闭幕：</b>官网未公布，待官宣。<b>地点：</b>师善斋、协中斋。</p>
       <p>官方快讯称展出王鹏江教授42件书作。该展与“光影百年”使用同一组斋馆，可能存在换展、接续或部分同期，不能仅凭开展日期推断两展同时开放。</p>
-      <p><a href="https://www.sypm.org.cn/zhanlan_3/138.html" target="_blank" rel="noopener">官网展览页</a></p>
+      <p><button class="ref-btn" type="button" data-open-exh="wangpengjiang-shuzuo">进入独立展览页</button> <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/138.html" target="_blank" rel="noopener">官网展览页</a></p>
     </article>
 
     <article class="spot">
@@ -156,7 +181,7 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
       <h3>千年一白——德化白瓷艺术展</h3>
       <p><b>开展：</b>2026-09-24；<b>闭幕：</b>官网未公布，待官宣。<b>地点：</b>以官网/现场公告为准。</p>
       <p>官方报道称展出100余件历代德化白瓷珍品与当代佳作，设“窑火不绝 色白传世”“烟火百态 瓷韵新生”两单元，并含南海一号、泰兴号沉船出水瓷器相关内容。</p>
-      <p><a href="https://www.sypm.org.cn/zhanlan_3/133.html" target="_blank" rel="noopener">官网展览页</a></p>
+      <p><button class="ref-btn" type="button" data-open-exh="qiannian-yibai">进入独立展览页</button> <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/133.html" target="_blank" rel="noopener">官网展览页</a></p>
     </article>
 
     <article class="spot">
@@ -164,7 +189,7 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
       <h3>诗书焕彩 宫宝琳琅——李仲元翰墨展</h3>
       <p><b>开展：</b>2026-09-20；<b>闭幕：</b>官网未公布，待官宣。<b>地点：</b>师善斋、协中斋。</p>
       <p>官方报道称展出20余幅诗书合璧精品，作品围绕沈阳故宫院藏文物、清代盛京古迹与遗址创作。</p>
-      <p><a href="https://www.sypm.org.cn/zhanlan_3/132.html" target="_blank" rel="noopener">官网展览页</a></p>
+      <p><button class="ref-btn" type="button" data-open-exh="shishu-huancai">进入独立展览页</button> <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/132.html" target="_blank" rel="noopener">官网展览页</a></p>
     </article>
   </div>
 
@@ -174,6 +199,247 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
     <b>南院家具展示馆：</b>沈阳故宫官网2026-12-23通知“即日起临时关闭”，恢复开放时间另行通知；当前行程不要把南院家具馆列为可进入点位。<a href="https://www.sypm.org.cn/xinwen_1/750.html" target="_blank" rel="noopener">官方通知</a>
   </div>
   <p class="mini">另：“鹿鸣呦呦——盛京围场与东丰皇家鹿苑图片展”为2026-10-16至10-30在辽源市博物馆相关场地举办的外出展，已结束且不在沈阳故宫院内，不列入当前在展。</p>
+</section>
+
+
+<section class="section exhibition-page" id="exh-cangdian" data-exh-slug="cangdian-shanhe">
+  <div class="exh-head">
+    <span class="badge green">在展线索｜A51</span><span class="badge state">独立展览 Tab</span>
+    <h2>典藏山河——建院百年百件文物展</h2>
+    <p class="lead">东馆（沈阳故宫文化博物馆）建院百年专题展，以百件（套）文物串联沈阳故宫百年典藏与宫廷历史；当前闭幕日、换展和逐件清单待馆方公告。</p>
+  </div>
+  <div class="exh-subtabs" role="tablist" aria-label="展览内部分区">
+    <button class="exh-subtab active" type="button" data-exh-subtab="overview">概览</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="units">单元与看点</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="arts">关联文物</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="status">状态与来源</button>
+  </div>
+  <div data-exh-panel="overview">
+  <div class="exh-meta-grid">
+    <b>展期</b><span>2026-08-11开展；官网未公布闭幕日，待官宣。</span>
+    <b>地点</b><span>沈阳故宫文化博物馆（东馆，沈河区朝阳街131号）；东馆独立预约、独立核验。</span>
+    <b>票务/预约</b><span>东馆预约/票务规则以官方购票页和馆方公告为准；本卡不把媒体口径写成最终票价。</span>
+    <b>规模/叙事</b><span>馆方展讯称“建院百年百件文物展”，百件（套）文物覆盖瓷器、书画、织绣、珐琅、漆器等门类；精确件数、单元和逐件清单待核。</span>
+  </div>
+  <div class="exh-status-block"><b>真复/借展边界：</b>本卡可核到的霁蓝葫芦瓶、王时敏/王鉴书画及东馆门类群像，只是代表性线索，不等于完整展品清单；不能把所有东馆文物卡都视为本展当前展品。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；闭幕日、换展/撤展、逐件清单与当前展柜仍待馆方最新公告或现场展签。</div>
+ </div>
+  <div data-exh-panel="units" hidden>
+  <h3>篇章/单元</h3><p class="small">官网展讯未在本轮提取到完整单元名称，不补造；以下为可核查看点。</p>
+  <h3>重点看点</h3><ul class="pref"><li>霁蓝活腰环葫芦大瓶是东馆瓷器单元的重点线索，馆方藏品页与展讯可交叉支持。</li><li>王时敏《云谷乔松图》轴、王鉴《南山涌翠图》轴可作为书画单元线索；书画对光照和轮换敏感。</li><li>东馆展讯还提到漆器、缂丝、玻璃、珐琅、铜器等门类群像，但单件是否在展需现场核实。</li></ul>
+ </div>
+  <div data-exh-panel="arts" hidden>
+  <h3>关联文物</h3><p class="small">以下为已核到的代表性文物/群像线索，不是完整展品清单；点击打开文物详情。</p><div><button class="exh-art-pill" type="button" data-art-id="hulu">清乾隆款霁蓝活腰环葫芦大瓶</button><button class="exh-art-pill" type="button" data-art-id="wangshimin">王时敏《云谷乔松图》轴</button><button class="exh-art-pill" type="button" data-art-id="wangjian">王鉴《南山涌翠图》轴</button><button class="exh-art-pill" type="button" data-art-id="east-group">东馆书画/漆器/缂丝/珐琅等群像</button></div>
+ </div>
+  <div data-exh-panel="status" hidden>
+  <div class="exh-status-block"><b>真复/借展边界：</b>本卡可核到的霁蓝葫芦瓶、王时敏/王鉴书画及东馆门类群像，只是代表性线索，不等于完整展品清单；不能把所有东馆文物卡都视为本展当前展品。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；闭幕日、换展/撤展、逐件清单与当前展柜仍待馆方最新公告或现场展签。</div>
+  <div class="exh-status-block"><b>来源与等级：</b>本展展期、地点、规模和官方链接为 A 级馆方资料；媒体交叉仅作补充。未公布闭幕日不等于确认仍在展。<br><a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/51.html" target="_blank" rel="noopener">A51 官网展览页</a></div>
+ </div>
+  <div class="exh-nav-row">
+    <button class="ref-btn" type="button" data-space-tab="east">前往东馆馆区文物导航</button>
+    <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/51.html" target="_blank" rel="noopener">打开官网展览页</a>
+  </div>
+</section>
+
+<section class="section exhibition-page" id="exh-chengong" data-exh-slug="chengong-guochao">
+  <div class="exh-head">
+    <span class="badge green">在展线索｜A134</span><span class="badge state">独立展览 Tab</span>
+    <h2>宸宫·国潮——清宫文物中的时尚密码与艺术回响</h2>
+    <p class="lead">商业综合体“还是沈阳”内的清宫文物专题外展，官方报道称140余件（套），分四个单元；它不是故宫院内展厅，票务、预约和借展边界需单独核实。</p>
+  </div>
+  <div class="exh-subtabs" role="tablist" aria-label="展览内部分区">
+    <button class="exh-subtab active" type="button" data-exh-subtab="overview">概览</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="units">单元与看点</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="arts">关联文物</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="status">状态与来源</button>
+  </div>
+  <div data-exh-panel="overview">
+  <div class="exh-meta-grid">
+    <b>展期</b><span>2026-09-30开展；官网未公布闭幕日，待官宣。</span>
+    <b>地点</b><span>“还是沈阳”沉浸式综合体/沈阳故宫分馆空间，沈河区中街路115号盛京大家庭1层；不等同于故宫院内展厅。</span>
+    <b>票务/预约</b><span>商业空间票务、是否与本馆/东馆联票、预约入口以官方或官方授权购票页为准；本卡不按媒体口径写死。</span>
+    <b>规模/叙事</b><span>官方报道称140余件（套）清代宫廷文物，设“崇古凝珍”“锦纹呈瑞”“吉庆康宁”“风华成仪”四单元。</span>
+  </div>
+  <div class="exh-status-block"><b>真复/借展边界：</b>未取得逐件借展清单、藏馆协议、展后回馆公告；文徵明卷、金龙袍、九桃天球瓶等是官方展讯点名线索，不能据此把全部展品写成故宫自有馆藏或外馆借展。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；闭幕日、票务、逐件藏馆/借展/回馆状态待官方清单或现场展签。</div>
+ </div>
+  <div data-exh-panel="units" hidden>
+  <h3>篇章/单元</h3><div class="exh-unit">崇古凝珍</div><div class="exh-unit">锦纹呈瑞</div><div class="exh-unit">吉庆康宁</div><div class="exh-unit">风华成仪</div>
+  <h3>重点看点</h3><ul class="pref"><li>文徵明《醉翁亭记》行书卷经《石渠宝笈》著录，是明代吴门书法与清宫收藏史的重要线索。</li><li>清明黄芝麻纱彩绣平金龙袍可观察清代服饰制度与织造刺绣；官方展讯提示章纹不完整，不能简单说成完整标准朝袍。</li><li>粉彩九桃纹天球瓶适合观察乾隆朝粉彩、祝寿纹样与宫廷生活美学。</li></ul>
+ </div>
+  <div data-exh-panel="arts" hidden>
+  <h3>关联文物</h3><p class="small">以下为已核到的代表性文物/群像线索，不是完整展品清单；点击打开文物详情。</p><div><button class="exh-art-pill" type="button" data-art-id="zuoweng">文徵明《醉翁亭记》行书卷</button><button class="exh-art-pill" type="button" data-art-id="longpao">清明黄芝麻纱彩绣平金龙袍</button><button class="exh-art-pill" type="button" data-art-id="tianqiu">清乾隆款粉彩九桃纹天球瓶</button><button class="exh-art-pill" type="button" data-art-id="haishi-group">外展瓷器/珐琅/织绣/礼乐等群像</button></div>
+ </div>
+  <div data-exh-panel="status" hidden>
+  <div class="exh-status-block"><b>真复/借展边界：</b>未取得逐件借展清单、藏馆协议、展后回馆公告；文徵明卷、金龙袍、九桃天球瓶等是官方展讯点名线索，不能据此把全部展品写成故宫自有馆藏或外馆借展。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；闭幕日、票务、逐件藏馆/借展/回馆状态待官方清单或现场展签。</div>
+  <div class="exh-status-block"><b>来源与等级：</b>本展展期、地点、规模和官方链接为 A 级馆方资料；媒体交叉仅作补充。未公布闭幕日不等于确认仍在展。<br><a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/134.html" target="_blank" rel="noopener">A134 官网展览页</a></div>
+ </div>
+  <div class="exh-nav-row">
+    <button class="ref-btn" type="button" data-space-tab="haishi">前往“还是沈阳”馆区文物导航</button>
+    <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/134.html" target="_blank" rel="noopener">打开官网展览页</a>
+  </div>
+</section>
+
+<section class="section exhibition-page" id="exh-guangying" data-exh-slug="guangying-bainian">
+  <div class="exh-head">
+    <span class="badge green">在展/换展待核｜A135</span><span class="badge state">独立展览 Tab</span>
+    <h2>沈阳故宫 光影百年</h2>
+    <p class="lead">建院百年图片展，以影像和历史照片呈现沈阳故宫发展历程；当前是否仍在师善斋、协中斋展出，或已与后续书作展换展/接续，需现场或官微确认。</p>
+  </div>
+  <div class="exh-subtabs" role="tablist" aria-label="展览内部分区">
+    <button class="exh-subtab active" type="button" data-exh-subtab="overview">概览</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="units">单元与看点</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="arts">关联文物</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="status">状态与来源</button>
+  </div>
+  <div data-exh-panel="overview">
+  <div class="exh-meta-grid">
+    <b>展期</b><span>2026-11-16开展；官网未公布闭幕日，待官宣。</span>
+    <b>地点</b><span>师善斋、协中斋；具体展厅与当前开放状态以现场公告为准。</span>
+    <b>票务/预约</b><span>本馆预约/购票规则以官方购票页为准；若该展为图片展或活动展，是否另约以馆方公告为准。</span>
+    <b>规模/叙事</b><span>官方展讯定位为建院百年图片展；本轮未取得逐幅照片清单、数量、版权与展陈形式，不补造。</span>
+  </div>
+  <div class="exh-status-block"><b>真复/借展边界：</b>图片展中的历史照片、复制件、数字影像或展板不能按可移动文物真品计数；照片来源、版权和是否为原件需以展签/馆方资料为准。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；同场地后续有王鹏江书作展，二者是否同期、换展或接续不能仅凭开展日期推断。</div>
+ </div>
+  <div data-exh-panel="units" hidden>
+  <h3>篇章/单元</h3><p class="small">官网展讯未在本轮提取到完整单元名称，不补造；以下为可核查看点。</p>
+  <h3>重点看点</h3><ul class="pref"><li>适合作为沈阳故宫建筑、院史和百年陈列变迁的图像预习；不要把历史照片中的旧展陈直接当作当前展柜。</li></ul>
+ </div>
+  <div data-exh-panel="arts" hidden>
+  <h3>关联文物</h3><div class="note">暂无可靠逐件清单：本轮未取得馆方展品名录、逐件尺寸/来源/真复状态或可对应图片，因此不生成文物卡；请以官方展讯、现场展签和馆方最新公告为准。</div>
+ </div>
+  <div data-exh-panel="status" hidden>
+  <div class="exh-status-block"><b>真复/借展边界：</b>图片展中的历史照片、复制件、数字影像或展板不能按可移动文物真品计数；照片来源、版权和是否为原件需以展签/馆方资料为准。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；同场地后续有王鹏江书作展，二者是否同期、换展或接续不能仅凭开展日期推断。</div>
+  <div class="exh-status-block"><b>来源与等级：</b>本展展期、地点、规模和官方链接为 A 级馆方资料；媒体交叉仅作补充。未公布闭幕日不等于确认仍在展。<br><a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/135.html" target="_blank" rel="noopener">A135 官网展览页</a></div>
+ </div>
+  <div class="exh-nav-row">
+    <button class="ref-btn" type="button" data-space-tab="north">前往北院馆区文物导航</button>
+    <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/135.html" target="_blank" rel="noopener">打开官网展览页</a>
+  </div>
+</section>
+
+<section class="section exhibition-page" id="exh-wangpengjiang" data-exh-slug="wangpengjiang-shuzuo">
+  <div class="exh-head">
+    <span class="badge green">新开展/待核｜A138</span><span class="badge state">独立展览 Tab</span>
+    <h2>在斯乎 山阴道上——王鹏江教授书作展</h2>
+    <p class="lead">2026-12-18开展的当代书作展，官方快讯称展出王鹏江教授42件书作；与“光影百年”使用同一组斋馆，是否换展、接续或部分同期需核实。</p>
+  </div>
+  <div class="exh-subtabs" role="tablist" aria-label="展览内部分区">
+    <button class="exh-subtab active" type="button" data-exh-subtab="overview">概览</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="units">单元与看点</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="arts">关联文物</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="status">状态与来源</button>
+  </div>
+  <div data-exh-panel="overview">
+  <div class="exh-meta-grid">
+    <b>展期</b><span>2026-12-18开展；官网未公布闭幕日，待官宣。</span>
+    <b>地点</b><span>师善斋、协中斋；具体展厅与当前开放状态以现场公告为准。</span>
+    <b>票务/预约</b><span>本馆预约/购票规则以官方购票页为准；若配套活动需报名，以馆方公告为准。</span>
+    <b>规模/叙事</b><span>官方快讯称42件书作；本轮未取得逐件作品清单、尺寸、材质、借展/归属和展期。</span>
+  </div>
+  <div class="exh-status-block"><b>真复/借展边界：</b>当代书法家作品属于专题艺术展陈，不能标成古代文物；未取得作品归属、借展和撤展安排前，不写成院藏古代书画。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页/快讯可支持开展与42件口径；闭幕日、与光影百年的场地关系、逐件清单待核。</div>
+ </div>
+  <div data-exh-panel="units" hidden>
+  <h3>篇章/单元</h3><p class="small">官网展讯未在本轮提取到完整单元名称，不补造；以下为可核查看点。</p>
+  <h3>重点看点</h3><ul class="pref"><li>可与北院/东馆的古代书画、清宫收藏脉络做“当代书法如何回应古典传统”的对照，但二者年代和藏品性质不同。</li></ul>
+ </div>
+  <div data-exh-panel="arts" hidden>
+  <h3>关联文物</h3><div class="note">暂无可靠逐件清单：本轮未取得馆方展品名录、逐件尺寸/来源/真复状态或可对应图片，因此不生成文物卡；请以官方展讯、现场展签和馆方最新公告为准。</div>
+ </div>
+  <div data-exh-panel="status" hidden>
+  <div class="exh-status-block"><b>真复/借展边界：</b>当代书法家作品属于专题艺术展陈，不能标成古代文物；未取得作品归属、借展和撤展安排前，不写成院藏古代书画。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页/快讯可支持开展与42件口径；闭幕日、与光影百年的场地关系、逐件清单待核。</div>
+  <div class="exh-status-block"><b>来源与等级：</b>本展展期、地点、规模和官方链接为 A 级馆方资料；媒体交叉仅作补充。未公布闭幕日不等于确认仍在展。<br><a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/138.html" target="_blank" rel="noopener">A138 官网展览页</a></div>
+ </div>
+  <div class="exh-nav-row">
+    <button class="ref-btn" type="button" data-space-tab="north">前往北院馆区文物导航</button>
+    <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/138.html" target="_blank" rel="noopener">打开官网展览页</a>
+  </div>
+</section>
+
+<section class="section exhibition-page" id="exh-qiannian" data-exh-slug="qiannian-yibai">
+  <div class="exh-head">
+    <span class="badge green">官网仍列/闭幕待核｜A133</span><span class="badge state">独立展览 Tab</span>
+    <h2>千年一白——德化白瓷艺术展</h2>
+    <p class="lead">官方报道称展出100余件历代德化白瓷珍品与当代佳作，设两个单元，并含南海一号、泰兴号沉船出水瓷器相关内容；当前展期、场地和逐件清单待核。</p>
+  </div>
+  <div class="exh-subtabs" role="tablist" aria-label="展览内部分区">
+    <button class="exh-subtab active" type="button" data-exh-subtab="overview">概览</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="units">单元与看点</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="arts">关联文物</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="status">状态与来源</button>
+  </div>
+  <div data-exh-panel="overview">
+  <div class="exh-meta-grid">
+    <b>展期</b><span>2026-09-24开展；官网未公布闭幕日，待官宣。</span>
+    <b>地点</b><span>展览地点以官网/现场公告为准；本轮未核到稳定展厅名。</span>
+    <b>票务/预约</b><span>本馆预约/购票规则以官方购票页为准；若为临时专题展，是否另约以馆方公告为准。</span>
+    <b>规模/叙事</b><span>官方报道称100余件历代德化白瓷与当代佳作；设“窑火不绝 色白传世”“烟火百态 瓷韵新生”两单元。</span>
+  </div>
+  <div class="exh-status-block"><b>真复/借展边界：</b>沉船出水瓷器、历代白瓷与当代佳作需按年代、来源和借展状态分别标注；未取得逐件清单前，不把沉船出水品全部写成沈阳故宫馆藏。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；闭幕日、展厅、逐件来源/借展/真复状态待馆方清单或现场展签。</div>
+ </div>
+  <div data-exh-panel="units" hidden>
+  <h3>篇章/单元</h3><div class="exh-unit">窑火不绝 色白传世</div><div class="exh-unit">烟火百态 瓷韵新生</div>
+  <h3>重点看点</h3><ul class="pref"><li>德化白瓷的胎釉、塑烧与外销脉络可与辽瓷、清宫瓷器做工艺对照，但年代、窑口和来源不同。</li><li>南海一号、泰兴号相关出水内容属于海丝/沉船考古线索，不等同于沈阳故宫出土文物。</li></ul>
+ </div>
+  <div data-exh-panel="arts" hidden>
+  <h3>关联文物</h3><div class="note">暂无可靠逐件清单：本轮未取得馆方展品名录、逐件尺寸/来源/真复状态或可对应图片，因此不生成文物卡；请以官方展讯、现场展签和馆方最新公告为准。</div>
+ </div>
+  <div data-exh-panel="status" hidden>
+  <div class="exh-status-block"><b>真复/借展边界：</b>沉船出水瓷器、历代白瓷与当代佳作需按年代、来源和借展状态分别标注；未取得逐件清单前，不把沉船出水品全部写成沈阳故宫馆藏。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；闭幕日、展厅、逐件来源/借展/真复状态待馆方清单或现场展签。</div>
+  <div class="exh-status-block"><b>来源与等级：</b>本展展期、地点、规模和官方链接为 A 级馆方资料；媒体交叉仅作补充。未公布闭幕日不等于确认仍在展。<br><a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/133.html" target="_blank" rel="noopener">A133 官网展览页</a></div>
+ </div>
+  <div class="exh-nav-row">
+    <button class="ref-btn" type="button" data-space-tab="north">前往北院馆区文物导航</button>
+    <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/133.html" target="_blank" rel="noopener">打开官网展览页</a>
+  </div>
+</section>
+
+<section class="section exhibition-page" id="exh-shishu" data-exh-slug="shishu-huancai">
+  <div class="exh-head">
+    <span class="badge green">官网仍列/闭幕待核｜A132</span><span class="badge state">独立展览 Tab</span>
+    <h2>诗书焕彩 宫宝琳琅——李仲元翰墨展</h2>
+    <p class="lead">2026-09-20开展，官方报道称展出20余幅诗书合璧精品，作品围绕沈阳故宫院藏文物、清代盛京古迹与遗址创作；当前展期和场地状态待核。</p>
+  </div>
+  <div class="exh-subtabs" role="tablist" aria-label="展览内部分区">
+    <button class="exh-subtab active" type="button" data-exh-subtab="overview">概览</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="units">单元与看点</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="arts">关联文物</button>
+    <button class="exh-subtab" type="button" data-exh-subtab="status">状态与来源</button>
+  </div>
+  <div data-exh-panel="overview">
+  <div class="exh-meta-grid">
+    <b>展期</b><span>2026-09-20开展；官网未公布闭幕日，待官宣。</span>
+    <b>地点</b><span>师善斋、协中斋；具体展厅与当前开放状态以现场公告为准。</span>
+    <b>票务/预约</b><span>本馆预约/购票规则以官方购票页为准；配套活动以馆方公告为准。</span>
+    <b>规模/叙事</b><span>官方报道称20余幅诗书合璧精品；本轮未取得逐件清单、尺寸、材质、创作年代与归属。</span>
+  </div>
+  <div class="exh-status-block"><b>真复/借展边界：</b>该展为当代翰墨专题，不能把作品写成清代文物或院藏古代书画；若现场有古代碑帖/拓本，应按原石、拓本、摹本和当代作品分别标注。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；闭幕日、与同场地其他展览的换展关系、逐件清单待核。</div>
+ </div>
+  <div data-exh-panel="units" hidden>
+  <h3>篇章/单元</h3><p class="small">官网展讯未在本轮提取到完整单元名称，不补造；以下为可核查看点。</p>
+  <h3>重点看点</h3><ul class="pref"><li>作品以院藏文物、盛京古迹和遗址为主题，适合作为参观前的城市史与书法文学线索；具体作品以现场展签为准。</li></ul>
+ </div>
+  <div data-exh-panel="arts" hidden>
+  <h3>关联文物</h3><div class="note">暂无可靠逐件清单：本轮未取得馆方展品名录、逐件尺寸/来源/真复状态或可对应图片，因此不生成文物卡；请以官方展讯、现场展签和馆方最新公告为准。</div>
+ </div>
+  <div data-exh-panel="status" hidden>
+  <div class="exh-status-block"><b>真复/借展边界：</b>该展为当代翰墨专题，不能把作品写成清代文物或院藏古代书画；若现场有古代碑帖/拓本，应按原石、拓本、摹本和当代作品分别标注。</div>
+  <div class="exh-status-block update"><b>更新记录：</b>2026-12-25核验：官网展览页仍可访问；闭幕日、与同场地其他展览的换展关系、逐件清单待核。</div>
+  <div class="exh-status-block"><b>来源与等级：</b>本展展期、地点、规模和官方链接为 A 级馆方资料；媒体交叉仅作补充。未公布闭幕日不等于确认仍在展。<br><a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/132.html" target="_blank" rel="noopener">A132 官网展览页</a></div>
+ </div>
+  <div class="exh-nav-row">
+    <button class="ref-btn" type="button" data-space-tab="north">前往北院馆区文物导航</button>
+    <a class="exh-source-link" href="https://www.sypm.org.cn/zhanlan_3/132.html" target="_blank" rel="noopener">打开官网展览页</a>
+  </div>
 </section>
 
 <section class="section" id="north">
@@ -281,7 +547,7 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
     <tr><td>A</td><td>沈阳故宫官网：南院临时关闭公告</td><td>2026-12-23起关闭；公告日期以页面为准</td><td>南院关闭状态、恢复时间待官宣</td><td><a href="https://www.sypm.org.cn/xinwen_1/689.html">官网公告</a></td></tr>
     <tr><td>A</td><td>沈阳故宫官网：“宸宫·国潮”展讯</td><td>2026-09-30前后；闭幕日未写死</td><td>外展名称、单元、展品、文徵明卷/金龙袍/九桃瓶等</td><td><a href="https://www.sypm.org.cn/zhanlan_3/134.html">官方展讯</a></td></tr>
     <tr><td>A</td><td>沈阳故宫官网：“典藏山河”展讯</td><td>2026-08-11开幕；闭幕日以最新公告为准</td><td>东馆定位、展品门类、霁蓝葫芦大瓶等</td><td><a href="https://www.sypm.org.cn/zhanlan_3/51.html">官方展讯</a></td></tr>
-<tr><td>A</td><td>2026-12-25当前展讯与关闭状态复核：典藏山河、宸宫·国潮、光影百年、王鹏江书作展、千年一白、李仲元翰墨展及南院临时关闭通知</td><td>2026-12-25核验；多数展览未公布闭幕日</td><td>当前展讯Tab的展期、地点、换展/闭展待核边界；未公布闭幕日者按“在展线索/待现场确认”处理</td><td><a href="https://www.sypm.org.cn/zhanlan_3/51.html">典藏山河</a>；<a href="https://www.sypm.org.cn/zhanlan_3/134.html">宸宫</a>；<a href="https://www.sypm.org.cn/zhanlan_3/135.html">光影百年</a>；<a href="https://www.sypm.org.cn/zhanlan_3/138.html">王鹏江</a>；<a href="https://www.sypm.org.cn/zhanlan_3/133.html">千年一白</a>；<a href="https://www.sypm.org.cn/zhanlan_3/132.html">李仲元</a>；<a href="https://www.sypm.org.cn/xinwen_1/750.html">南院关闭</a></td></tr>
+<tr><td>A</td><td>2026-12-25当前展讯与关闭状态复核：典藏山河、宸宫·国潮、光影百年、王鹏江书作展、千年一白、李仲元翰墨展及南院临时关闭通知</td><td>2026-12-25核验；多数展览未公布闭幕日</td><td>展览总览与独立展览Tab的展期、地点、换展/闭展待核边界；未公布闭幕日者按“在展线索/待现场确认”处理</td><td><a href="https://www.sypm.org.cn/zhanlan_3/51.html">典藏山河</a>；<a href="https://www.sypm.org.cn/zhanlan_3/134.html">宸宫</a>；<a href="https://www.sypm.org.cn/zhanlan_3/135.html">光影百年</a>；<a href="https://www.sypm.org.cn/zhanlan_3/138.html">王鹏江</a>；<a href="https://www.sypm.org.cn/zhanlan_3/133.html">千年一白</a>；<a href="https://www.sypm.org.cn/zhanlan_3/132.html">李仲元</a>；<a href="https://www.sypm.org.cn/xinwen_1/750.html">南院关闭</a></td></tr>
     <tr><td>A</td><td>沈阳故宫藏品页：努尔哈赤剑、皇太极腰刀、紫气东来匾、甪端、黄玉杯、霁蓝葫芦瓶、金龙袍、王时敏/王鉴书画等</td><td>页面未逐条标注发布日期；2026-12-25核验</td><td>年代、尺寸、形制、铭文、款识、工艺与来源</td><td>见下方逐条链接</td></tr>
     <tr><td>A</td><td>沈阳市文旅局：沈阳故宫博物院2026年度单位预算</td><td>2026年预算公开</td><td>机构运行、宋雨桂艺术馆补贴等关系</td><td><a href="https://wlgd.shenyang.gov.cn/zwgk/fdzdgknr/ysjs/ys/202602/P020260311573093879427.pdf">预算PDF</a></td></tr>
     <tr><td>A</td><td>沈阳市文旅局：沈阳市文博中心2026年度预算及分支机构名单</td><td>2026年预算公开</td><td>本馆、东馆等机构关系</td><td><a href="https://wlgd.shenyang.gov.cn/zwgk/fdzdgknr/ysjs/ys/202602/P020260311573093842554.pdf">预算PDF</a></td></tr>
@@ -477,7 +743,26 @@ function renderCards(){
   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openModal(card.dataset.id)}});
  });
 }
-function switchTab(tab){currentTab=tab;document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));window.scrollTo({top:0,behavior:"smooth"})}
+const EXH_ROUTE={cangdian:"cangdian-shanhe",chengong:"chengong-guochao",guangying:"guangying-bainian",wangpengjiang:"wangpengjiang-shuzuo",qiannian:"qiannian-yibai",shishu:"shishu-huancai"};
+function exhHash(tab){return "#exhibition/"+(EXH_ROUTE[tab]||tab)}
+function hashForTab(tab){if(tab&&tab.startsWith("exh-"))return exhHash(tab.slice(4));return "#"+(tab||"overview")}
+function routeFromHash(){
+  const raw=location.hash.replace(/^#\/?/,"");
+  if(raw.startsWith("exhibition/")){
+    const slug=raw.split("/")[1]||"";
+    const key=Object.keys(EXH_ROUTE).find(k=>EXH_ROUTE[k]===slug);
+    return key?("exh-"+key):"overview";
+  }
+  const allowed=new Set(["overview","current","north","south","east","haishi","route","preference","source"]);
+  return allowed.has(raw)?raw:"overview";
+}
+function switchTab(tab,push){
+  currentTab=tab;
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+  document.querySelectorAll(".section").forEach(sec=>sec.classList.toggle("active",sec.id===tab));
+  if(push!==false) history.replaceState(null,"",hashForTab(tab));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 function openModal(id){
  currentList=numberAnchors(artifacts.concat(EXTRA_GROUP).filter(a=>a.venue===currentTab).map(enrich));
  currentIndex=currentList.findIndex(a=>a.id===id);
@@ -510,13 +795,26 @@ function renderModal(){
  document.querySelector(".modal-panel").scrollTop=0;
 }
 function closeModal(){modal.classList.remove("open");document.body.style.overflow="";document.querySelectorAll(".artifact-card.selected").forEach(c=>c.classList.remove("selected"))}
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab-btn");if(b)switchTab(b.dataset.tab)});
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab-btn");if(b)location.hash=hashForTab(b.dataset.tab)});
+document.addEventListener("click",e=>{
+  const sub=e.target.closest("[data-exh-subtab]");
+  if(sub){
+    const page=sub.closest(".exhibition-page"); if(!page)return;
+    page.querySelectorAll(".exh-subtab").forEach(b=>b.classList.toggle("active",b===sub));
+    page.querySelectorAll("[data-exh-panel]").forEach(p=>p.hidden=p.dataset.exhPanel!==sub.dataset.exhSubtab);
+  }
+  const art=e.target.closest("[data-art-id]"); if(art){openModal(art.dataset.artId);return}
+  const open=e.target.closest("[data-open-exh]"); if(open){location.hash="#exhibition/"+open.dataset.openExh;return}
+  const space=e.target.closest("[data-space-tab]"); if(space){location.hash="#"+space.dataset.spaceTab}
+});
 document.getElementById("closeModal").addEventListener("click",closeModal);
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 document.getElementById("prevItem").addEventListener("click",()=>{if(currentIndex>0){currentIndex--;renderModal()}});
 document.getElementById("nextItem").addEventListener("click",()=>{if(currentIndex<currentList.length-1){currentIndex++;renderModal()}});
 document.addEventListener("keydown",e=>{if(!modal.classList.contains("open"))return;if(e.key==="Escape")closeModal();if(e.key==="ArrowLeft"&&currentIndex>0){currentIndex--;renderModal()}if(e.key==="ArrowRight"&&currentIndex<currentList.length-1){currentIndex++;renderModal()}});
 renderCards();
+switchTab(routeFromHash(),false);
+window.addEventListener("hashchange",()=>switchTab(routeFromHash(),false));
 </script>
 </body>
 </html>

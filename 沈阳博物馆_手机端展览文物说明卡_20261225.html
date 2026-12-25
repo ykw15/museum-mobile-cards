@@ -106,6 +106,17 @@ section[hidden]{display:none}
 .compare{border-left:4px solid var(--blue);background:#eef5f9;border-radius:10px;padding:11px 13px;font-size:13.2px;margin:10px 0}
 .srcchip{display:inline-block;font-size:11px;color:var(--blue);background:#e7f0f6;border-radius:999px;padding:2px 7px;margin:2px 3px 0 0;text-decoration:none}
 
+
+.exh-subtabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.exh-subtabs::-webkit-scrollbar{display:none}
+.exh-subtab{flex:0 0 auto;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12.8px;font-weight:850;cursor:pointer}
+.exh-subtab.active{background:var(--red);border-color:var(--red);color:#fff}
+.exh-subpanel[hidden]{display:none}
+.trip-box{border-left:4px solid var(--blue)!important;background:#eef5f9!important}
+.trip-box .lab{color:var(--blue)}
+.trip-level{display:inline-block;font-size:12px;font-weight:850;color:var(--blue);background:#fff;border:1px solid #cdddea;border-radius:999px;padding:2px 9px;margin-bottom:7px}
+.trip-box ul{margin:6px 0;padding-left:20px}.trip-box li{margin:5px 0;font-size:13.4px}
+
 </style>
 </head>
 <body>
@@ -126,8 +137,7 @@ section[hidden]{display:none}
   <button data-tab="exh-wake">唤醒者</button>
   <button data-tab="exh-sisi">斯文在兹</button>
   <button data-tab="artifacts">文物</button>
-  <button data-tab="pagoda">舍利联动</button>
-      <button data-tab="trip">行程联动</button>
+
   <button data-tab="route">动线避坑</button>
   <button data-tab="sources">来源/偏好</button>
 </nav>
@@ -162,6 +172,7 @@ section[hidden]{display:none}
     <h2>当前展览直达</h2>
     <p>总览只做馆级信息与展览导航；每个展览均有独立 Tab 和 URL hash，可直接跳转、分享或返回。</p>
     <div id="quickExh" class="quick-grid"></div>
+    <div class="notice info"><b>行程关联口径：</b>不再设独立行程页；舍利塔与辽西对照只挂在石函、铜佛、地宫群像及相关辽瓷文物详情的“行程关联”中。广州亲子线仅作海丝/岭南知识准备；本卡未见广州出土海丝或外销瓷文物，不把广州宋迹称为辽代遗迹。</div>
   </div>
 
   <div class="card">
@@ -224,136 +235,12 @@ section[hidden]{display:none}
   <div id="artList"></div>
 </section>
 
-<section data-panel="pagoda" hidden>
-  <div class="card">
-    <h2>舍利塔观前联动</h2>
-    <p>本模块区分<b>沈博直接馆藏/出土关联</b>与<b>到舍利塔、义县奉国寺、朝阳北塔的知识对照</b>。推测性联动均标注“知识对照，非馆藏直接关联”。</p>
-    <div class="pagoda-hero">
-      <img id="pagodaImg" alt="沈阳无垢净光舍利塔外观">
-      <div class="cap">沈阳无垢净光舍利塔外观。来源：中国文物报2025-05-23报道配图（B20）；塔的年代、形制与保护范围见A21。</div>
-    </div>
-    <div class="pagoda-grid">
-      <div class="pagoda-item">
-        <h4>一、沈博可看的直接关联</h4>
-        <ul>
-          <li><b>辽代盝顶式刻纹石函：</b>1985年舍利塔地宫清理出土，B9/B15给出尺寸、4959字与辽重熙十三年等信息；B20称精品在沈博展出、一般文物在考古所库房。当前展柜待核。<button class="art-pill" data-art="stonecoffin">查看石函卡</button></li>
-          <li><b>明代铜鎏金释迦牟尼佛坐像：</b>A4开馆报道列为代表；B20称舍利塔地宫出土明代鎏金铜佛，精品在馆。等级、尺寸与当前展柜待核。<button class="art-pill" data-art="pagoda-buddha">查看铜佛卡</button></li>
-          <li><b>舍利塔地宫其他出土物：</b>B20称共100余件，含舍利、经卷、丝织品、药物、谷物、金银铜铁、瓷器、木器等；塔内壁画仍在塔内，暂无法系统展出。<button class="art-pill" data-art="pagoda-group">查看群像卡</button></li>
-        </ul>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:0">来源：<a class="srcchip" href="https://wlgd.shenyang.gov.cn/zwgk/fdzdgknr/jyta/szxta/202510/t20251016_4920527.html" target="_blank" rel="noopener">A19</a><a class="srcchip" href="http://www.zhongguowenwubao.com/portal/DigitPager/paperDetail/publishdate/2025-05-23/paperId/21520/id/108014" target="_blank" rel="noopener">B20</a><a class="srcchip" href="https://zrzyj.shenyang.gov.cn/ztgz/lswhmcbh/202208/t20220822_4091572.html" target="_blank" rel="noopener">A21</a><a class="srcchip" href="https://city.cri.cn/2026-10-16/b79ecae5-f6b3-4243-9770-151e1933fd47.html" target="_blank" rel="noopener">B28修缮/公园</a><a class="srcchip" href="https://wlgd.shenyang.gov.cn/xxfb/ywbb/202112/t20211221_3874102.html" target="_blank" rel="noopener">A4</a></p>
-      </div>
-      <div class="pagoda-item">
-        <h4>二、到塔下现场要看什么</h4>
-        <ul>
-          <li><b>塔制与砖构：</b>A21称舍利塔为八角十三层密檐砖塔，辽重熙十三年（1044）始建；现场观察塔身收分、密檐层数、砖缝、斗拱/仿木构件、塔刹与后世修补痕迹。</li>
-          <li><b>地宫与舍利供奉：</b>B20记录1985年清理地宫并出土舍利、经卷、供器、丝织品、药物、谷物等；地宫是否开放、能否进入、是否有原位陈列，以现场公告为准。</li>
-          <li><b>造像与壁画：</b>B20明确塔内壁画仍在塔内、暂无法系统展出；若现场可见壁画或拓片，按“原位壁画/拓本/摹本/数字复原”分别记录，不把沈博石函当作塔内原位物。</li>
-          <li><b>后世重修与保护：</b>注意不同时期修缮、碑刻、保护标识和环境整治痕迹；不要把现代修复层直接判断为辽代原构。B28称2023年7月启动舍利塔文化片区改造，2026年报道时古塔本体已完成保护性修缮、塔身恢复历史白色外立面；具体修缮范围与开放状态以官方为准。</li>
-        </ul>
-      </div>
-      <div class="pagoda-item">
-        <h4>三、与辽西行程的知识对照</h4>
-        <div class="compare"><b>知识对照，非馆藏直接关联：</b>以下是参观问题与建筑史坐标，不表示奉国寺、朝阳北塔文物属于沈阳博物馆。</div>
-        <ul>
-          <li><b>义县奉国寺：</b>B26称其始建于辽开泰九年（1020），大雄殿为辽代木构，殿内七佛与彩塑、梁架彩画是观察辽代佛教艺术和建筑制度的重点；可与舍利塔的砖塔/地宫供养体系互证。</li>
-          <li><b>朝阳北塔：</b>B27称其有“五世同体”结构，1988年天宫出土舍利、玛瑙罐、金塔、木胎银棺等；适合对照舍利供奉、天宫/地宫制度与辽代佛教工艺。</li>
-          <li><b>对照问题清单：</b>①砖塔与木构寺院如何共同构成辽代佛教空间？②舍利容器、经卷、供器与壁画如何组成供养系统？③沈博出土物、塔上原位壁画、义县/朝阳现场建筑分别属于“馆藏移动文物”“原位遗存”“建筑与雕塑”哪一类？④后续看北塔时，重点比较塔心结构、天宫/地宫位置、舍利容器组合和重修层。</li>
-        </ul>
-        <p style="font-size:12.5px;color:var(--muted);margin-bottom:0">来源：<a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/ACD2713E45A94C4F83CC43CF61F34AED/" target="_blank" rel="noopener">B26奉国寺</a><a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/4113E70F1E444358B29E201F913162F1/" target="_blank" rel="noopener">B27朝阳北塔</a></p>
-      </div>
-      <div class="pagoda-item">
-        <h4>四、2026-12-27 上午行程提示</h4>
-        <ul>
-          <li>若按计划上午先到塔湾舍利塔，应把“塔下原位观察”和“沈博室内看石函/铜佛”分开安排；沈博当日开放时间、楼层和活动预约以馆方公告为准。</li>
-          <li>若沈博未在同一上午安排，可把舍利塔模块作为观前清单；后续到义县、锦州、朝阳时，再用奉国寺、北塔的现场材料验证辽塔、辽佛与舍利制度。</li>
-          <li>本模块不替代实时交通、门票、开放时间和地宫开放状态核查。</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-  <section class="section" data-panel="trip" id="trip" hidden>
-    <div class="section-head">
-      <h2>行程联动：辽西访古与广州亲子行</h2>
-      <p>2026-12-25 核验。这里是行前知识准备，不是沈博馆藏清单；“知识对照”不等于文物直接关联。</p>
-    </div>
-
-    <div class="notice">
-      <b>先看边界：</b>沈博可直接承接的是辽代舍利制度、佛教造像、辽瓷与沈阳城市史背景；义县、锦州、朝阳、广州现场史迹多数是<b>知识对照</b>，除非馆方资料明确说明其文物由沈博收藏或展出，否则不写成“沈博藏”。广州线是亲子轻量知识准备，不安排高强度考古动线。
-    </div>
-
-    <div class="pagoda-grid">
-      <article class="pagoda-item">
-        <h3>一、辽西线：沈博室内可先看的背景</h3>
-        <ul>
-          <li><b>舍利塔地宫石函：</b>1985年出土，可作为辽代舍利供奉、刻经与塔地宫制度的室内参照；当前展柜待核。<button class="art-pill" data-art="stonecoffin">查看石函卡</button></li>
-          <li><b>明代铜鎏金释迦牟尼佛坐像：</b>有开馆报道与文物报交叉支持，可看佛教造像风格；当前展柜、等级与入藏号待核。<button class="art-pill" data-art="pagoda-buddha">查看铜佛卡</button></li>
-          <li><b>舍利塔地宫其他出土物群像：</b>含舍利、经卷、丝织品、药物、谷物、金银铜铁、瓷器、木器等线索；塔内壁画仍在塔内，不能写成沈博可看壁画。<button class="art-pill" data-art="pagoda-group">查看群像卡</button></li>
-          <li><b>辽瓷与城市史线索：</b>白釉黑彩/褐彩梅瓶、沈州站印、城市遗址群像等，可帮助理解辽金时期沈阳地区的手工业、行政与城市网络；它们不是义县、锦州或朝阳塔的出土品。<button class="art-pill" data-art="meiping">查看梅瓶卡</button> <button class="art-pill" data-art="citygroups">查看城市群像</button></li>
-        </ul>
-        <p class="mini">结论：沈博提供的是“辽金城市史＋佛教艺术＋舍利制度”的预习框架；到辽西后，应以现场塔制、建筑、造像、出土碑刻和博物馆展签为准。</p>
-      </article>
-
-      <article class="pagoda-item">
-        <h3>二、辽西线：到现场重点观察什么</h3>
-        <ul>
-          <li><b>义县奉国寺（知识对照，非沈博馆藏）：</b>始建于辽开泰九年（1020），大雄殿、七佛、彩塑与梁架彩画是观察辽代木构、佛殿布局和佛教艺术的重点。现场可对照沈博石函的“舍利—经卷—供养”观念，但不能把奉国寺建筑或彩塑说成沈博藏品。<a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/ACD2713E45A94C4F83CC43CF61F34AED/" target="_blank" rel="noopener">B26</a></li>
-          <li><b>锦州广济寺塔（知识对照，非沈博馆藏）：</b>官方文物介绍称其建于辽清宁三年（1057），为八角十三层实心密檐式砖塔，1996年维修后通高71.25米；塔身有佛龛、胁侍、飞天、砖雕和铜镜等。可重点看八角平面、密檐叠涩、佛龛布局、砖雕风化与历代维修痕迹。文献称塔为尊藏舍利子而建，但当前舍利是否原位供奉、是否开放，需以现场和官方公告为准。<a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/99E09028D8BC4DCEA8B4C711F1DAA9AE/index.shtml" target="_blank" rel="noopener">A29</a></li>
-          <li><b>朝阳北塔（知识对照，非沈博馆藏）：</b>“五世同体”的多层塔芯结构与1988年天宫出土的舍利容器等，是比较塔体沿革、舍利容器和佛教供奉制度的重要现场；不要与沈阳无垢净光舍利塔的地宫石函混为同一批出土物。<a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/4113E70F1E444358B29E201F913162F1/" target="_blank" rel="noopener">B27</a></li>
-          <li><b>朝阳南塔（知识对照，非沈博馆藏）：</b>官方介绍称其建于辽代，现高42.6米，为方形十三级密檐式砖塔；塔身有八大灵塔榜题、斗栱和后世修补痕迹，2004年石宫出土题记记载舍利供奉。可与锦州八角塔、沈阳八角空心塔比较平面形制、塔檐、斗栱和舍利埋藏方式。<a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/981116DD15F9420396A8FF01D08C4D00/index.shtml" target="_blank" rel="noopener">A30</a></li>
-          <li><b>朝阳古生物化石博物馆（自然史备选，不是辽塔线）：</b>基本陈列系统展示热河生物群，官方报道称展出化石标本万余块，含中华龙鸟、辽宁古果等；若同行者对古生物更感兴趣，可作为辽西行程的独立半天，不要硬并入辽代佛教建筑动线。<a class="srcchip" href="https://www.chaoyang.gov.cn/html/CYSZF/202606/0178062091582534.html" target="_blank" rel="noopener">A31</a></li>
-        </ul>
-        <p class="mini">行程对照问题：沈阳舍利塔是八角空心结构并发现地宫石函；锦州广济寺塔为八角实心密檐塔；朝阳南塔为方形密檐塔，北塔则有多层塔芯。看塔时不要只数层数，要同时记录平面、塔心、塔檐、斗栱、砖雕、题记、维修层和舍利/地宫信息。</p>
-      </article>
-    </div>
-
-    <div class="pagoda-grid">
-      <article class="pagoda-item">
-        <h3>三、广州亲子线：只做海丝与城市史知识准备</h3>
-        <ul>
-          <li><b>年代边界：</b>广州本次优先看的唐宋至宋元史迹属于<b>宋及以后的岭南/海丝城市史</b>，不能称为“辽代遗迹”。辽与北宋大致并立，辽代地方政权主要在北方；广州的宋迹、元迹和明清重修痕迹应按各自年代标注。光孝寺还包含更早的东晋、唐等历史层，也不能把整座寺简单说成“宋代建筑”。<a class="srcchip" href="https://www.yuexiu.gov.cn/attachment/7/7884/7884761/10444623.pdf" target="_blank" rel="noopener">A35</a></li>
-          <li><b>广州博物馆“城标·城史”：</b>官方介绍称基本陈列以镇海楼为空间，通过近千件文物展示广州两千多年城市史；二楼展示南越国及汉代海上贸易，三楼展示隋唐至宋元的商贸与文化交流，四楼展示明清贸易体系。亲子看展可优先找城市沙盘、港口/贸易文物、陶瓷和外销品，不必追求考古现场强度。<a class="srcchip" href="https://www.guangzhoumuseum.cn/website_cn/Web/Exhibition/ExhibitionDetail.aspx?id=72" target="_blank" rel="noopener">A32</a></li>
-          <li><b>宋代外销瓷与海丝：</b>据人民网转中新网报道，西村窑是北宋广州重要外销瓷生产基地；2026年11月24日起，“七秩重光岭海瓷踪——广州唐宋窑业与海上丝绸之路”暨西村窑发掘70周年纪念展在南汉二陵博物馆开放，展出广州窑址和城市遗址出土文物591件（套），不含借展与辅助展品。展期与开放状态需出发前复核。<a class="srcchip" href="http://ent.people.com.cn/n1/2026/1126/c1012-40840787.html" target="_blank" rel="noopener">B33</a></li>
-          <li><b>佛教海路对照：</b>越秀区政府历史文化资料称，光孝寺是佛教通过海路在中国传播的重要见证，也是中外高僧驻锡传法之所；可把它作为“海上丝绸之路的佛教交流”现场，与沈博的辽代佛教造像、舍利制度做跨地域比较，但二者不是同一政权、同一考古系统。<a class="srcchip" href="https://www.yuexiu.gov.cn/attachment/7/7884/7884761/10444623.pdf" target="_blank" rel="noopener">A35</a></li>
-        </ul>
-      </article>
-
-      <article class="pagoda-item">
-        <h3>四、广州线辽代文物核查与亲子节奏</h3>
-        <ul>
-          <li><b>未见公开辽代/契丹专题：</b>本次以广州博物馆《城标·城史》公开页及“辽代、契丹、鸡冠壶”等检索词核查，未检出辽代/契丹文物专章或明确借展信息。这是<b>公开网页检索结论（C级）</b>，不等于广州博物馆馆藏为零；若馆方有特展、借展、考古新发现或官方目录，以馆方为准。<a class="srcchip" href="https://www.guangzhoumuseum.cn/website_cn/Web/Exhibition/ExhibitionDetail.aspx?id=72" target="_blank" rel="noopener">C34</a></li>
-          <li><b>不要误写：</b>不得把广州宋代窑址、海丝遗迹、佛教寺院或明清外销瓷写成“辽代遗存”；也不得把沈博辽瓷、舍利塔文物说成广州出土。若广州博物馆确有辽代/契丹文物，应另建独立文物卡并写明名称、年代、来源、入藏/借展状态和图片授权。</li>
-          <li><b>亲子节奏建议：</b>广州线以“广州博物馆＋一处老城/海丝史迹”为核心即可，例如镇海楼城市史、光孝寺的寺院格局与海路佛教叙事；若孩子兴趣在瓷器，可再核对南汉二陵博物馆西村窑展。不建议把它排成连续考古遗址徒步，也不建议用辽西古塔的观察清单要求孩子完成。</li>
-          <li><b>与沈博的知识对照：</b>沈博代表北方辽金城市、舍利供奉与佛教造像；广州代表岭南港口、海上贸易、外销瓷和海路佛教传播。两者可回答“同一时期不同区域如何与外部世界交流”，但属于跨地域知识对照，不是文物同源或馆藏调拨关系。</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="block">
-      <h3>本模块来源与等级</h3>
-      <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px">A＝馆方/政府/文物主管部门页面；B＝权威媒体或文物报/文旅部门转载；C＝本次公开检索结论，非馆方鉴定。</p>
-      <p style="font-size:12.5px;line-height:2">
-        <a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/99E09028D8BC4DCEA8B4C711F1DAA9AE/index.shtml" target="_blank" rel="noopener">A29 锦州广济寺塔</a>
-        <a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/981116DD15F9420396A8FF01D08C4D00/index.shtml" target="_blank" rel="noopener">A30 朝阳南塔</a>
-        <a class="srcchip" href="https://www.chaoyang.gov.cn/html/CYSZF/202606/0178062091582534.html" target="_blank" rel="noopener">A31 朝阳古生物化石馆</a>
-        <a class="srcchip" href="https://www.guangzhoumuseum.cn/website_cn/Web/Exhibition/ExhibitionDetail.aspx?id=72" target="_blank" rel="noopener">A32 广州博物馆城标城史</a>
-        <a class="srcchip" href="http://ent.people.com.cn/n1/2026/1126/c1012-40840787.html" target="_blank" rel="noopener">B33 西村窑展</a>
-        <a class="srcchip" href="https://www.guangzhoumuseum.cn/website_cn/Web/Exhibition/ExhibitionDetail.aspx?id=72" target="_blank" rel="noopener">C34 辽代文物检索边界</a>
-        <a class="srcchip" href="https://www.yuexiu.gov.cn/attachment/7/7884/7884761/10444623.pdf" target="_blank" rel="noopener">A35 光孝寺海丝资料</a>
-        <a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/ACD2713E45A94C4F83CC43CF61F34AED/" target="_blank" rel="noopener">B26 奉国寺</a>
-        <a class="srcchip" href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/4113E70F1E444358B29E201F913162F1/" target="_blank" rel="noopener">B27 朝阳北塔</a>
-      </p>
-    </div>
-  </section>
-
 <section data-panel="route" hidden>
   <div class="card">
     <h2>建议动线（2.5–3小时）</h2>
     <div class="timeline">
       <div class="step"><b>① 先看当日公告（约10分钟）。</b>确认“三阳开泰”“唤醒者”“斯文在兹”所在楼层、是否需活动预约、当日闭馆时间。</div>
-      <div class="step"><b>② 舍利塔联动（约20–30分钟）。</b>若近期要去塔湾舍利塔，先在“舍利联动”Tab看石函、铜佛等出土物线索；塔内壁画、地宫开放和现场修缮以塔下公告为准。</div>
+      <div class="step"><b>② 舍利塔预习（约20–30分钟）。</b>若近期要去塔湾舍利塔，先在文物卡中打开石函、铜佛、地宫群像的“行程关联”；塔内壁画、地宫开放和现场修缮以塔下公告为准。</div>
       <div class="step"><b>③ 二层通史打底（约60–80分钟）。</b>从“沈阳源流”走到“天眷盛京”“近代风云”，先建立沈阳城市时间线；金面具、梅瓶、青铜短剑、沈州站印等重点若在展，优先在通史脉络里对照。</div>
       <div class="step"><b>④ 三层临展/青花（约45–70分钟）。</b>按当日展览安排看“唤醒者”或其他临展；民窑青花可作为明清城市生活与瓷业脉络的补充。</div>
       <div class="step"><b>⑤ 一层当前书画/专题展（约30–45分钟）。</b>若“斯文在兹”等当前展览在一层，再按当日展签观看；外馆借展文物不默认属于沈博自有藏品。</div>
@@ -850,6 +737,11 @@ const ARTIFACTS = [
     "prove": "S10/S15/S9载同墓出土及尺寸；B10称其为秋捺钵题材首次以图像形式出现在瓷器上，并把釉下黑彩流行年代的认知提前至辽代。",
     "real": "真品与出土背景为B类媒体/馆方报道口径；“海内孤品”是媒体与专家表述，不是本卡独立考古鉴定结论。",
     "caution": "同出的白釉褐彩花卉纹梅瓶常并称“辽瓷双璧”，但本卡未取得其尺寸、等级和当前展柜的A类确认，不展开为确定展品。",
+    trip: `<div class="trip-level">辽西知识对照，非舍利塔直接出土关联（B/A）</div>
+<p>本件出自康平张家窑林场辽墓，不是舍利塔地宫出土物。它可作为辽瓷釉下彩、秋捺钵题材和辽金手工业的室内预习；到辽西看塔寺时，不要把它当作塔下出土瓷器。</p>
+<p>若奉国寺、广济寺塔、朝阳北塔/南塔现场或当地博物馆出现辽代陶瓷、供养器残片，以现场展签和考古资料为准，再与本件做窑业、纹饰和供养制度比较。</p>
+<p class="src">来源：<a href="https://www.syd.com.cn/wenhua/content/2025-02/24/content_151208.html" target="_blank" rel="noopener">B25 辽瓷报道</a>；<a href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/99E09028D8BC4DCEA8B4C711F1DAA9AE/index.shtml" target="_blank" rel="noopener">A29 广济寺塔</a></p>`,
+
     "sources": [
       "S10",
       "S15",
@@ -946,6 +838,12 @@ const ARTIFACTS = [
     "prove": "S9/B15给出石函尺寸、九面/十三面结构、4959字与辽重熙十三年（1044）等信息；B20补充出土文物分藏与塔内壁画仍在塔内的状态。",
     "real": "石函为1985年舍利塔地宫清理出土的辽代刻纹石函，不是塔上原存构件；“在沈博展出”有媒体口径，但实时展柜、借展/回馆状态需以馆方和现场展签复核。",
     "caution": "石函与塔湾无垢净光舍利塔的原址关系可作为参观对照，但本卡不把塔湾现场文物与沈博展陈混同。",
+    trip: `<div class="trip-level">直接出土关联＋辽西知识对照（A/B）</div>
+<p><b>沈博直接关联：</b>本件为1985年塔湾无垢净光舍利塔地宫清理出土的辽代刻纹石函；B20称精品在沈阳博物馆展出，当前展柜、等级与入藏号待核。它是移动出土文物，不是塔上原存构件。</p>
+<p><b>舍利塔现场：</b>2026-12-27上午到塔湾时，重点观察八角十三层密檐砖塔、塔心/地宫位置、舍利与经卷供养、砖雕斗栱、塔刹及后世修缮痕迹；地宫是否开放以现场公告为准。</p>
+<p><b>辽西对照（知识对照，非馆藏直接关联）：</b>义县奉国寺看辽代木构、七佛与彩塑；锦州广济寺塔看八角实心密檐塔与砖雕；朝阳北塔看“五世同体”塔芯和天宫舍利容器，朝阳南塔看方形密檐、榜题与舍利石宫。它们不是沈博藏品，只用于比较辽代舍利制度、塔制和佛教艺术。</p>
+<p class="src">来源：<a href="https://wlgd.shenyang.gov.cn/zwgk/fdzdgknr/jyta/szxta/202510/t20251016_4920527.html" target="_blank" rel="noopener">A19 沈博/文旅局</a>；<a href="http://www.zhongguowenwubao.com/portal/DigitPager/paperDetail/publishdate/2025-05-23/paperId/21520/id/108014" target="_blank" rel="noopener">B20 中国文物报</a>；<a href="https://zrzyj.shenyang.gov.cn/ztgz/lswhmcbh/202208/t20220822_4091572.html" target="_blank" rel="noopener">A21 舍利塔保护资料</a>；<a href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/ACD2713E45A94C4F83CC43CF61F34AED/" target="_blank" rel="noopener">B26 奉国寺</a>；<a href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/4113E70F1E444358B29E201F913162F1/" target="_blank" rel="noopener">B27 朝阳北塔</a></p>`,
+
     "sources": [
       "S9",
       "S15",
@@ -1040,6 +938,9 @@ const ARTIFACTS = [
     "prove": "B25沈阳晚报/沈阳网文章记述2017年发掘、4号墓出土两只梅瓶及纹饰；S10/S15可交叉验证同墓黑彩梅瓶。",
     "real": "出土辽瓷真品；媒体“镇馆之宝”是传播表述，不等同于文物等级或实时在展证明。",
     "caution": "不要把褐彩牡丹纹与黑彩动物纹“秋山图”混为一件；无可靠独立图时不使用黑彩瓶图片冒充褐彩瓶。",
+    trip: `<div class="trip-level">辽西知识对照，非舍利塔直接出土关联（B）</div>
+<p>本件与黑彩梅瓶同出康平辽墓，属于辽瓷与辽金城市手工业线索，不是舍利塔地宫文物。辽西行程中可把它作为“北方辽瓷长什么样”的预习样本，但不能据此推断义县、锦州或朝阳塔寺出土同类器物。</p>`,
+
     "sources": [
       "S10",
       "S15",
@@ -1065,6 +966,11 @@ const ARTIFACTS = [
     "prove": "A4沈阳博物馆开馆报道列举“明代铜鎏金释迦牟尼佛坐像”；B20中国文物报报道舍利塔地宫出土明代鎏金铜佛。",
     "real": "出土真品的可能性有A/B来源支持；但本卡未取得藏品总账，不能断言其为国家一级文物或当前必在柜。",
     "caution": "它是舍利塔地宫出土物，不是塔内仍供奉的造像；不要与塔内壁画、塔砖或后世重修构件混为“塔上原位文物”。",
+    trip: `<div class="trip-level">直接出土关联＋佛教造像知识对照（A/B）</div>
+<p><b>沈博直接关联：</b>A4开馆报道与B20文物报均支持其为舍利塔地宫出土明代铜鎏金释迦牟尼佛坐像；当前展柜、尺寸、等级和入藏号待核。它不是塔内仍供奉的造像。</p>
+<p><b>辽西现场对照：</b>到舍利塔、奉国寺、朝阳北塔/南塔时，可比较辽代佛教造像、后世明代造像、塔内供养与寺院彩塑的时代差异；不要把明代铜佛误称为辽代造像，也不要把奉国寺彩塑说成沈博藏品。</p>
+<p class="src">来源：<a href="https://wlgd.shenyang.gov.cn/xxfb/ywbb/202112/t20211221_3874102.html" target="_blank" rel="noopener">A4 开馆报道</a>；<a href="http://www.zhongguowenwubao.com/portal/DigitPager/paperDetail/publishdate/2025-05-23/paperId/21520/id/108014" target="_blank" rel="noopener">B20 中国文物报</a>；<a href="https://whly.ln.gov.cn/whly/wlzt/lnww/zdwwbhdw/ACD2713E45A94C4F83CC43CF61F34AED/" target="_blank" rel="noopener">B26 奉国寺</a></p>`,
+
     "sources": [
       "S4",
       "S20"
@@ -1090,6 +996,11 @@ const ARTIFACTS = [
     "prove": "B20中国文物报明确“100余件”、分藏状态与壁画留存；S21提供塔的年代、形制和保护范围。",
     "real": "群像中可能包含真品、残件、修复件和塔上原位壁画；未取得逐件真伪/修复状态前不统一写成“完整原件”。",
     "caution": "“塔内文物均在沈阳博物馆展出”的早期媒体说法与B20的分藏口径不完全一致；当前状态以馆方、考古所和现场展签为准。",
+    trip: `<div class="trip-level">直接出土群像＋现场观察边界（B/A）</div>
+<p><b>沈博直接关联：</b>B20称舍利塔地宫出土100余件，含舍利、经卷、丝织品、药物、谷物、金银铜铁、瓷器、木器等；精品在沈博展出，一般文物在沈阳市文物考古研究所库房。未取得逐件清单前，不把群像中每件都写成当前在柜。</p>
+<p><b>现场对照：</b>塔内壁画仍在塔内、暂无法系统展出；到塔下应区分“沈博移动出土文物”“塔上原位壁画/砖构”“考古所库房文物”三类。辽西其他塔寺只作知识对照，不与本群像混为同一出土批次。</p>
+<p class="src">来源：<a href="http://www.zhongguowenwubao.com/portal/DigitPager/paperDetail/publishdate/2025-05-23/paperId/21520/id/108014" target="_blank" rel="noopener">B20 中国文物报</a>；<a href="https://zrzyj.shenyang.gov.cn/ztgz/lswhmcbh/202208/t20220822_4091572.html" target="_blank" rel="noopener">A21 舍利塔资料</a></p>`,
+
     "sources": [
       "S20",
       "S21"
@@ -1230,32 +1141,57 @@ function renderExhDetail(id){
   const img = ex.img && IMAGE_DATA[ex.img] ? `<div class="exh-hero"><img src="data:image/jpeg;base64,${IMAGE_DATA[ex.img]}" alt="${esc(ex.title)}"><div class="cap">${esc(ex.imgCap||'')}</div></div>` : '';
   const units=(ex.units||[]).map(u=>`<div class="unit">${esc(u)}</div>`).join('');
   const highs=(ex.highlights||[]).map(u=>`<li>${esc(u)}</li>`).join('');
-  const arts=(ex.artIds||[]).map(aid=>{const a=ARTIFACTS.find(x=>x.id===aid); return a?`<button class="art-pill" data-art="${esc(a.id)}">${esc(a.name)}</button>`:'';}).join('');
+  const artIds=ex.artIds||[];
+  const arts=artIds.map(aid=>{const a=ARTIFACTS.find(x=>x.id===aid); return a?`<button class="art-pill" data-art="${esc(a.id)}">${esc(a.name)}</button>`:'';}).join('');
+  const noArt='<div class="notice info">本展未取得可逐件核验的文物清单、藏品图或当前展柜状态，因此不生成文物卡；请以官方展讯、现场展签和馆方最新公告为准。</div>';
   box.innerHTML=`
   <div class="card">
-    <div class="exh-hero" style="margin:0 -16px 14px;border-radius:0;border-left:0;border-right:0">${img.replace('<div class="exh-hero">','').replace('</div>','')}</div>
+    ${img}
     <div class="badges"><span class="badge green">${esc(ex.status)}</span><span class="badge blue">独立展览 Tab</span></div>
     <h2 class="exh-title">${esc(ex.title)}</h2>
     <p>${esc(ex.summary)}</p>
-    <div class="exh-meta">
-      <b>展期</b><span>${esc(ex.dates)}</span>
-      <b>地点</b><span>${esc(ex.loc)}</span>
-      <b>票务/预约</b><span>${esc(ex.ticket)}</span>
-      <b>规模/叙事</b><span>${esc(ex.scale||'待核')}</span>
+    <div class="exh-subtabs" role="tablist" aria-label="展览内部分区">
+      <button class="exh-subtab active" data-exh-subtab="overview" type="button">概览</button>
+      <button class="exh-subtab" data-exh-subtab="units" type="button">单元与看点</button>
+      <button class="exh-subtab" data-exh-subtab="arts" type="button">关联文物</button>
+      <button class="exh-subtab" data-exh-subtab="status" type="button">状态与来源</button>
     </div>
-    ${units?`<h3 style="font-size:15px;margin:14px 0 6px">篇章/单元</h3><div class="unit-grid">${units}</div>`:''}
-    ${highs?`<h3 style="font-size:15px;margin:14px 0 6px">重点看点与边界</h3><ul class="pref">${highs}</ul>`:''}
-    ${arts?`<h3 style="font-size:15px;margin:14px 0 6px">关联文物/群像卡</h3><div>${arts}</div>`:''}
-    <div class="block" style="border-left:4px solid var(--gold)"><span class="lab">真复/借展边界</span>${esc(ex.boundary)}</div>
-    <div class="block"><span class="lab">更新记录</span>${esc(ex.update)}</div>
-    <div>${sourceChipList(ex.sources)}</div>
-    <p class="src">${sourceLinks(ex.sources)}</p>
+    <div data-exh-panel="overview">
+      <div class="exh-meta">
+        <b>展期</b><span>${esc(ex.dates)}</span>
+        <b>地点</b><span>${esc(ex.loc)}</span>
+        <b>票务/预约</b><span>${esc(ex.ticket)}</span>
+        <b>规模/叙事</b><span>${esc(ex.scale||'待核')}</span>
+      </div>
+      <div class="block" style="border-left:4px solid var(--gold)"><span class="lab">真复/借展边界</span>${esc(ex.boundary)}</div>
+      <div class="block"><span class="lab">更新记录</span>${esc(ex.update)}</div>
+    </div>
+    <div data-exh-panel="units" hidden>
+      ${units?`<h3 style="font-size:15px;margin:14px 0 6px">篇章/单元</h3><div class="unit-grid">${units}</div>`:''}
+      ${highs?`<h3 style="font-size:15px;margin:14px 0 6px">重点看点与边界</h3><ul class="pref">${highs}</ul>`:'<p class="small">暂无已核到的单元或看点补充。</p>'}
+    </div>
+    <div data-exh-panel="arts" hidden>
+      <h3 style="font-size:15px;margin:14px 0 6px">关联文物/群像卡</h3>
+      ${arts?`<div>${arts}</div>`:noArt}
+    </div>
+    <div data-exh-panel="status" hidden>
+      <div class="block" style="border-left:4px solid var(--gold)"><span class="lab">真复/借展边界</span>${esc(ex.boundary)}</div>
+      <div class="block"><span class="lab">更新记录</span>${esc(ex.update)}</div>
+      <div>${sourceChipList(ex.sources)}</div>
+      <p class="src">${sourceLinks(ex.sources)}</p>
+    </div>
     <button class="btn secondary" data-open-exh="__HUB__" style="margin-top:10px">← 返回展览总览</button>
   </div>`;
+  box.querySelectorAll('.exh-subtab').forEach(btn=>btn.addEventListener('click',()=>{
+    const key=btn.dataset.exhSubtab;
+    box.querySelectorAll('.exh-subtab').forEach(b=>b.classList.toggle('active',b===btn));
+    box.querySelectorAll('[data-exh-panel]').forEach(p=>p.hidden=(p.dataset.exhPanel!==key));
+  }));
   box.querySelector('[data-open-exh="__HUB__"]').addEventListener('click',()=>{location.hash='#exhibitions';});
   box.querySelectorAll('[data-art]').forEach(btn=>btn.addEventListener('click',()=>openArt(btn.dataset.art)));
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
 function filteredArt(){
   const q=artSearch.value.trim().toLowerCase();
   return ARTIFACTS.filter(a=>{
@@ -1302,6 +1238,7 @@ function openArt(idOrIdx){
     <div class="block"><span class="lab">证明</span>${esc(a.prove)}</div>
     <div class="block"><span class="lab">真复/状态判断</span>${esc(a.real)}</div>
     ${(a.stop||a.caution)?`<div class="block" style="border-left:4px solid var(--red)"><span class="lab">现场对照/避坑边界</span>${esc(a.stop||a.caution)}</div>`:''}
+    ${a.trip?`<div class="block trip-box"><span class="lab">行程关联（仅本件可核查关系）</span>${a.trip}</div>`:''}
     <div>${sourceChipList(a.sources)}</div>
     <p class="src">${sourceLinks(a.sources)}</p>`;
   modal.hidden=false; document.body.style.overflow='hidden';
@@ -1329,7 +1266,7 @@ function routeFromHash(){
     const id=Object.keys(EXH_ROUTE).find(k=>EXH_ROUTE[k]===slug);
     return id?('exh-'+id):'overview';
   }
-  const map={overview:'overview',exhibitions:'exhibitions',artifacts:'artifacts',pagoda:'pagoda',trip:'trip',route:'route',sources:'sources'};
+  const map={overview:'overview',exhibitions:'exhibitions',artifacts:'artifacts',route:'route',sources:'sources'};
   return map[raw]||'overview';
 }
 function switchTab(tab,push){
@@ -1382,7 +1319,6 @@ function renderSources(){
   document.getElementById('srcCount').textContent=`本版共 ${SOURCES.length} 条来源：A级 ${counts.A} 条、B级 ${counts.B} 条、C级 ${counts.C} 条。C级仅作交通/现场体验线索，未作为关键事实唯一来源。`;
 }
 renderExhHub(); renderArt(); renderSources();
-const pagodaImg=document.getElementById('pagodaImg'); if(pagodaImg && IMAGE_DATA.pagoda) pagodaImg.src='data:image/jpeg;base64,'+IMAGE_DATA.pagoda;
 switchTab(routeFromHash(),false);
 </script>
 </body>
