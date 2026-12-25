@@ -6,14 +6,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
-  administration: write
 
 concurrency:
   group: museum-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -22,83 +21,34 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Download canonical cards
+      - name: Download final canonical self-contained cards
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p site
-          curl -fL --retry 3 --silent --show-error 'https://aka.doubaocdn.com/s/Ga7k84XJjT' -o 'site/index.html'
-          curl -fL --retry 3 --silent --show-error 'https://aka.doubaocdn.com/s/SbJesQSXAM' -o 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
-          curl -fL --retry 3 --silent --show-error 'https://aka.doubaocdn.com/s/rosm2XDsxk' -o 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
+
+          curl -fL --retry 3 --silent --show-error \
+            'https://aka.doubaocdn.com/s/Ga7k84XJjT' \
+            -o 'site/index.html'
+
+          curl -fL --retry 3 --silent --show-error \
+            'https://aka.doubaocdn.com/s/SbJesQSXAM' \
+            -o 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
+
+          curl -fL --retry 3 --silent --show-error \
+            'https://aka.doubaocdn.com/s/rosm2XDsxk' \
+            -o 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
+
           ls -lh site
 
-      - name: Ensure Pages is enabled for Actions
-        id: pagesapi
-        continue-on-error: true
-        shell: bash
-        run: |
-          set +euo pipefail
-          API="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages"
-          {
-            echo '== POST enable workflow source =='
-            curl -sS -w '\nHTTP_STATUS:%{http_code}\n' -X POST "$API" \
-              -H "Authorization: Bearer ${GITHUB_TOKEN}" \
-              -H 'Accept: application/vnd.github+json' \
-              -d '{"build_type":"workflow"}'
-            echo '== PUT workflow source =='
-            curl -sS -w '\nHTTP_STATUS:%{http_code}\n' -X PUT "$API" \
-              -H "Authorization: Bearer ${GITHUB_TOKEN}" \
-              -H 'Accept: application/vnd.github+json' \
-              -d '{"build_type":"workflow","source":{"branch":"main","path":"/"}}'
-            echo '== GET pages =='
-            curl -sS -w '\nHTTP_STATUS:%{http_code}\n' "$API" \
-              -H "Authorization: Bearer ${GITHUB_TOKEN}" \
-              -H 'Accept: application/vnd.github+json'
-          } > pages-api.txt 2>&1
-          cat pages-api.txt
-          exit 0
-
       - name: Configure GitHub Pages
-        id: configure
-        continue-on-error: true
         uses: actions/configure-pages@v5
-        with:
-          enable: false
 
       - name: Upload Pages artifact
-        id: upload
-        continue-on-error: true
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        continue-on-error: true
         uses: actions/deploy-pages@v4
-
-      - name: Save diagnostics
-        if: always()
-        shell: bash
-        run: |
-          set -euo pipefail
-          {
-            echo '--- pages api ---'
-            cat pages-api.txt 2>/dev/null || true
-            echo '--- action outcomes ---'
-            echo "pagesapi_outcome=${{ steps.pagesapi.outcome }}"
-            echo "configure_outcome=${{ steps.configure.outcome }}"
-            echo "configure_outputs=${{ toJson(steps.configure.outputs) }}"
-            echo "upload_outcome=${{ steps.upload.outcome }}"
-            echo "deployment_outcome=${{ steps.deployment.outcome }}"
-            echo "deployment_outputs=${{ toJson(steps.deployment.outputs) }}"
-          } > diag.txt
-          git config user.name 'Doubao Agent'
-          git config user.email 'doubao-agent@example.com'
-          git add diag.txt pages-api.txt
-          if git diff --cached --quiet; then echo 'No diagnostic changes'; else
-            git commit -m 'Record Pages enablement diagnostics'
-            git push origin main
-          fi
