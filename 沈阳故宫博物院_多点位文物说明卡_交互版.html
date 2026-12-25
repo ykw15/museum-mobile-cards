@@ -53,19 +53,17 @@ h2{font-size:23px;line-height:1.35;margin:0 0 16px;padding-left:12px;border-left
 
 </style>
 
-<style id="ia-layout-override">
-#tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(247,241,230,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
-#tabs::-webkit-scrollbar{display:none}
-#tabs .tab-btn{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:850;white-space:nowrap;cursor:pointer}
-#tabs .tab-btn.active{background:var(--red);border-color:var(--red);color:#fff}
-main section[data-panel]{display:block !important}
-.section{display:block !important}
-[data-exh-panel]{display:block !important}
+<style id="ia-final-layout">
+/* 一级/二级粘性导航：二级栏位于一级栏下方，不遮挡内容 */
+#subtabs{position:sticky;top:58px;z-index:35;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(246,239,227,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none;margin:0 -16px}
+#subtabs::-webkit-scrollbar{display:none}
+#subtabs a{flex:0 0 auto;text-decoration:none}
+/* 展览详情内部：概览/单元看点/关联文物/状态来源纵向连续展示，不设第三级 Tab */
 .exh-subtabs{display:none !important}
-section,.exh-stack-item{scroll-margin-top:70px}
-.exh-stack-item{margin:0 0 24px}
-.exh-stack-item .card{margin-bottom:0}
-@media print{#tabs{display:none}}
+[data-exh-panel]{display:block !important}
+[data-exh-panel][hidden]{display:block !important}
+section{scroll-margin-top:124px}
+@media print{#tabs,#subtabs{display:none}.section{display:block}}
 </style>
 
 <style id="ia-zone-banner-style">
@@ -90,10 +88,11 @@ section,.exh-stack-item{scroll-margin-top:70px}
   </div>
 </header>
 
-<nav class="tabs" id="tabs" aria-label="顶部导航">
-  <a class="tab-btn active" href="#current" data-ia-tab="exhibitions">展览</a>
-  <a class="tab-btn" href="#north" data-ia-tab="zones">博物馆各馆</a>
+<nav class="tabs" id="tabs" aria-label="一级导航">
+  <a class="tab-btn active" id="tab-exhibitions" data-view="exhibitions" href="#exhibition/cangdian-shanhe">展览</a>
+  <a class="tab-btn" id="tab-zones" data-view="zones" href="#north">博物馆各馆</a>
 </nav>
+<nav class="subtabs" id="subtabs" aria-label="二级导航"></nav>
 
 <main>
 <section class="section active" id="overview">
@@ -743,32 +742,100 @@ function renderCards(){
   grids[v].anchor.innerHTML=anchors.map(a=>cardHTML(a,"anchor")).join("") || `<p class="small">本分区暂无独立锚点。</p>`;
   grids[v].single.innerHTML=singles.map(a=>cardHTML(a,"single")).join("") || `<p class="small">本分区暂无单独拎出项；群像与锚点已覆盖可核查重点。</p>`;
   grids[v].group.innerHTML=groups.map(groupRow).join("") || `<p class="small">无额外群像项。</p>`;
-  document.getElementById("count-"+v).textContent=`${list.length}`;
+  const cntEl=document.getElementById("count-"+v); if(cntEl) cntEl.textContent=`${list.length}`;
  });
  document.querySelectorAll(".artifact-card").forEach(card=>{
   card.addEventListener("click",()=>openModal(card.dataset.id));
   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openModal(card.dataset.id)}});
  });
 }
-const EXH_ROUTE={cangdian:"cangdian-shanhe",chengong:"chengong-guochao",guangying:"guangying-bainian",wangpengjiang:"wangpengjiang-shuzuo",qiannian:"qiannian-yibai",shishu:"shishu-huancai"};
-function exhHash(tab){return "#exhibition/"+(EXH_ROUTE[tab]||tab)}
-function hashForTab(tab){if(tab&&tab.startsWith("exh-"))return exhHash(tab.slice(4));return "#"+(tab||"overview")}
-function routeFromHash(){
-  const raw=location.hash.replace(/^#\/?/,"");
+const EXH_TABS=[
+ {slug:"cangdian-shanhe", label:"典藏山河", section:"exh-cangdian"},
+ {slug:"chengong-guochao", label:"宸宫·国潮", section:"exh-chengong"},
+ {slug:"guangying-bainian", label:"光影百年", section:"exh-guangying"},
+ {slug:"wangpengjiang-shuzuo", label:"王鹏江书作展", section:"exh-wangpengjiang"},
+ {slug:"qiannian-yibai", label:"千年一白", section:"exh-qiannian"},
+ {slug:"shishu-huancai", label:"诗书焕彩", section:"exh-shishu"}
+];
+const ZONE_TABS=[
+ {id:"north",label:"北院"},{id:"south",label:"南院"},{id:"east",label:"东馆"},{id:"haishi",label:"还是沈阳"}
+];
+const SHARED_IDS=["route","preference","source"];
+let currentView="exhibitions", currentSlug=EXH_TABS[0].slug, currentZone="north", currentAnchor=null;
+
+function exhBySlug(slug){return EXH_TABS.find(t=>t.slug===slug)}
+
+function resolveHash(){
+  const raw=(location.hash||"").replace(/^#\/?/,"");
+  if(!raw || raw==="current" || raw==="overview"){
+    return {view:"exhibitions",slug:EXH_TABS[0].slug,zone:"north",anchor:null};
+  }
+  if(raw==="exhibition"){
+    return {view:"exhibitions",slug:EXH_TABS[0].slug,zone:"north",anchor:null};
+  }
   if(raw.startsWith("exhibition/")){
     const slug=raw.split("/")[1]||"";
-    const key=Object.keys(EXH_ROUTE).find(k=>EXH_ROUTE[k]===slug);
-    return key?("exh-"+key):"overview";
+    const ex=exhBySlug(slug);
+    return {view:"exhibitions",slug:ex?ex.slug:EXH_TABS[0].slug,zone:"north",anchor:null};
   }
-  const allowed=new Set(["overview","current","north","south","east","haishi","route","preference","source"]);
-  return allowed.has(raw)?raw:"overview";
+  if(ZONE_TABS.some(z=>z.id===raw)){
+    return {view:"zones",slug:currentSlug,zone:raw,anchor:null};
+  }
+  if(SHARED_IDS.indexOf(raw)>=0){
+    return {view:"zones",slug:currentSlug,zone:"north",anchor:raw};
+  }
+  return {view:"exhibitions",slug:EXH_TABS[0].slug,zone:"north",anchor:null};
 }
-function switchTab(tab,push){
-  currentTab=tab;
-  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
-  document.querySelectorAll(".section").forEach(sec=>sec.classList.toggle("active",sec.id===tab));
-  if(push!==false) history.replaceState(null,"",hashForTab(tab));
-  window.scrollTo({top:0,behavior:"smooth"});
+
+function setSectionActive(id,on){
+  const el=document.getElementById(id); if(el) el.classList.toggle("active",on);
+}
+
+function renderSubtabs(){
+  const bar=document.getElementById("subtabs"); if(!bar) return;
+  const list=currentView==="exhibitions"?EXH_TABS:ZONE_TABS;
+  bar.innerHTML="";
+  list.forEach(function(item){
+    const a=document.createElement("a");
+    let isActive,href;
+    if(currentView==="exhibitions"){
+      isActive=item.slug===currentSlug;
+      href="#exhibition/"+item.slug;
+      a.dataset.slug=item.slug;
+    }else{
+      isActive=item.id===currentZone;
+      href="#"+item.id;
+      a.dataset.zone=item.id;
+    }
+    a.className="exh-subtab"+(isActive?" active":"");
+    a.href=href; a.textContent=item.label;
+    bar.appendChild(a);
+  });
+}
+
+function applyState(){
+  const s=resolveHash();
+  currentView=s.view; currentSlug=s.slug; currentZone=s.zone; currentAnchor=s.anchor;
+  document.querySelectorAll("#tabs .tab-btn").forEach(function(b){
+    b.classList.toggle("active",b.dataset.view===currentView);
+  });
+  renderSubtabs();
+  document.querySelectorAll("main section.section").forEach(function(sec){sec.classList.remove("active")});
+  setSectionActive("overview",true);
+  if(currentView==="exhibitions"){
+    setSectionActive("current",true);
+    const ex=exhBySlug(currentSlug); if(ex) setSectionActive(ex.section,true);
+  }else{
+    setSectionActive(currentZone,true);
+    SHARED_IDS.forEach(function(id){setSectionActive(id,true)});
+  }
+  currentTab=currentView==="zones"?currentZone:"";
+  if(currentAnchor){
+    const el=document.getElementById(currentAnchor);
+    if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+  }else{
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
 }
 function openModal(id){
  currentList=numberAnchors(artifacts.concat(EXTRA_GROUP).filter(a=>a.venue===currentTab).map(enrich));
@@ -802,14 +869,17 @@ function renderModal(){
  document.querySelector(".modal-panel").scrollTop=0;
 }
 function closeModal(){modal.classList.remove("open");document.body.style.overflow="";document.querySelectorAll(".artifact-card.selected").forEach(c=>c.classList.remove("selected"))}
-document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab-btn");if(b)location.hash=hashForTab(b.dataset.tab)});
-document.addEventListener("click",e=>{
-  const sub=e.target.closest("[data-exh-subtab]");
-  if(sub){
-    const page=sub.closest(".exhibition-page"); if(!page)return;
-    page.querySelectorAll(".exh-subtab").forEach(b=>b.classList.toggle("active",b===sub));
-    page.querySelectorAll("[data-exh-panel]").forEach(p=>p.hidden=p.dataset.exhPanel!==sub.dataset.exhSubtab);
-  }
+document.getElementById("tabs").addEventListener("click",function(e){
+  const b=e.target.closest(".tab-btn"); if(!b) return;
+  location.hash=b.getAttribute("href").slice(1);
+  e.preventDefault();
+});
+document.getElementById("subtabs").addEventListener("click",function(e){
+  const a=e.target.closest("a.exh-subtab"); if(!a) return;
+  location.hash=a.getAttribute("href").slice(1);
+  e.preventDefault();
+});
+document.addEventListener("click",function(e){
   const art=e.target.closest("[data-art-id]"); if(art){openModal(art.dataset.artId);return}
   const open=e.target.closest("[data-open-exh]"); if(open){location.hash="#exhibition/"+open.dataset.openExh;return}
   const space=e.target.closest("[data-space-tab]"); if(space){location.hash="#"+space.dataset.spaceTab}
@@ -820,41 +890,11 @@ document.getElementById("prevItem").addEventListener("click",()=>{if(currentInde
 document.getElementById("nextItem").addEventListener("click",()=>{if(currentIndex<currentList.length-1){currentIndex++;renderModal()}});
 document.addEventListener("keydown",e=>{if(!modal.classList.contains("open"))return;if(e.key==="Escape")closeModal();if(e.key==="ArrowLeft"&&currentIndex>0){currentIndex--;renderModal()}if(e.key==="ArrowRight"&&currentIndex<currentList.length-1){currentIndex++;renderModal()}});
 renderCards();
-switchTab(routeFromHash(),false);
-window.addEventListener("hashchange",()=>switchTab(routeFromHash(),false));
+applyState();
+window.addEventListener("hashchange",applyState);
 </script>
 
-<script id="ia-stack-override">
-(function(){
-  function ready(fn){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fn); else fn(); }
-  ready(function(){
-    document.querySelectorAll('.section').forEach(function(s){ s.classList.add('active'); });
-    document.querySelectorAll('[data-exh-panel]').forEach(function(p){ p.hidden=false; });
-    document.querySelectorAll('.exh-subtabs').forEach(function(x){ x.remove(); });
-    document.querySelectorAll('img').forEach(function(img){
-      img.loading='lazy'; img.decoding='async';
-    });
-    document.querySelectorAll('#tabs a.tab-btn').forEach(function(a){
-      a.addEventListener('click',function(){
-        document.querySelectorAll('#tabs a.tab-btn').forEach(function(x){x.classList.remove('active');});
-        a.classList.add('active');
-      });
-    });
 
-    var zoneTabs = {north:1,south:1,east:1,haishi:1};
-    window.switchTab = function(tab, push){
-      if(push !== false && typeof hashForTab === 'function') history.replaceState(null,'',hashForTab(tab));
-      if(zoneTabs[tab] && typeof currentTab !== 'undefined') currentTab = tab;
-      var target = document.getElementById(tab) || document.getElementById('overview');
-      if(tab==='overview'||!tab){window.scrollTo({top:0,behavior:'smooth'});} else if(target){target.scrollIntoView({behavior:'smooth',block:'start'});}
-    };
-    window.addEventListener('hashchange', function(){
-      if(typeof routeFromHash === 'function') window.switchTab(routeFromHash(), false);
-    });
-    setTimeout(function(){ if(typeof routeFromHash === 'function') window.switchTab(routeFromHash(), false); }, 350);
-  });
-})();
-</script>
 
 </body>
 </html>
