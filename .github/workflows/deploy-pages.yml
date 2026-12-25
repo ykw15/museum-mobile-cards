@@ -32,15 +32,15 @@ jobs:
           mkdir -p site
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/6H8pRcP2dN' \
+            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XHXdbRuoBoQKHexSHkucaHKRnpc' \
             -o 'site/index.html'
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/icDKSzYeFN' \
+            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HkR7bfH81ofAIkxj4w1c8boKnjc' \
             -o 'site/shenyang-museum.html'
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/40C4irHI0i' \
+            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OPPybGMjWorravxyiR7cjnUense' \
             -o 'site/shenyang-palace.html'
 
           cp 'site/shenyang-museum.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
@@ -52,6 +52,9 @@ jobs:
           cp 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html' './沈阳博物馆_手机端展览文物说明卡_20261225.html'
           cp 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html' './沈阳故宫博物院_多点位文物说明卡_交互版.html'
 
+          test -s site/index.html
+          test -s site/shenyang-museum.html
+          test -s site/shenyang-palace.html
           ls -lh site
 
       - name: Persist canonical cards to repository
