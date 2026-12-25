@@ -86,23 +86,7 @@ jobs:
           grep -q 'shenyang-museum.html#/exhibition/sanyang/overview' site/index.html
           grep -q 'shenyang-palace.html#/exhibition/chengong-guochao/overview' site/index.html
 
-          python3 - <<'PY'
-from pathlib import Path
-import re
-root = Path('site')
-bad = []
-for p in root.glob('*.html'):
-    s = p.read_text(encoding='utf-8', errors='replace')
-    if re.search(r'data:image/[a-zA-Z0-9.+-]+;base64,assets/', s):
-        bad.append(str(p))
-    if 'data:image/jpeg;base64,' in s and 'assets/' in s:
-        # Runtime JS prefixes must not be concatenated with extracted asset URLs.
-        for m in re.finditer(r'data:image/[a-zA-Z0-9.+-]+;base64,["\']\s*\+', s):
-            bad.append(f'{p}:runtime-prefix')
-            break
-if bad:
-    raise SystemExit('invalid extracted image URL prefixes: ' + ', '.join(bad))
-PY
+          python3 check_site.py
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
