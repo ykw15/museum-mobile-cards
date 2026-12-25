@@ -34,6 +34,7 @@ jobs:
           set -euo pipefail
           python3 -m pip install --quiet pillow
           python3 build_site.py
+          cp "博物馆说明卡汇总入口.html" index.html
 
           test -s site/index.html
           test -s site/liaoning-museum.html
@@ -85,6 +86,30 @@ jobs:
           grep -q 'beita-museum.html#/exhibitions/guta/overview' site/index.html
           grep -q 'shenyang-museum.html#/exhibition/sanyang/overview' site/index.html
           grep -q 'shenyang-palace.html#/exhibition/chengong-guochao/overview' site/index.html
+
+          for page in \
+            china-archaeology-museum.html \
+            capital-museum.html \
+            national-zoological-museum.html \
+            chengdu-museum.html \
+            china-arts-craft-museum.html; do
+            test -s "site/$page"
+            ! grep -q 'cdn.jsdelivr.net' "site/$page"
+          done
+
+          for museum in \
+            '中国考古博物馆' \
+            '首都博物馆' \
+            '国家动物博物馆' \
+            '成都博物馆' \
+            '中国工艺美术馆'; do
+            grep -q "$museum" site/index.html
+          done
+          grep -q 'china-archaeology-museum.html#/exhibitions/permanent' site/index.html
+          grep -q 'capital-museum.html#/exhibitions/tongshi' site/index.html
+          grep -q 'national-zoological-museum.html#/museum/overview' site/index.html
+          grep -q 'chengdu-museum.html#/exhibitions/gudai' site/index.html
+          grep -q 'china-arts-craft-museum.html#/exhibitions/wenmai' site/index.html
 
           python3 check_site.py
 
