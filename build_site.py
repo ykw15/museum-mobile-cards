@@ -23,9 +23,11 @@ MAX_WIDTH = 960
 QUALITY = 78
 
 PAGES = [
-    ("沈阳博物馆_手机端展览文物说明卡_20261225.html", "shenyang-museum.html", "museum"),
-    ("沈阳故宫博物院_多点位文物说明卡_交互版.html", "shenyang-palace.html", "palace"),
-    ("liaoning-museum.html", "liaoning-museum.html", "liaobo"),
+    ("liaoning-museum-prompt-rework-20261225.html", "liaoning-museum.html", "liaobo"),
+    ("朝阳博物馆_手机端展览文物说明卡_20261225-prompt-rework-20261225.html", "chaoyang-museum.html", "chaoyang"),
+    ("朝阳北塔博物馆_手机端展览文物说明卡_20261225.html", "beita-museum.html", "beita"),
+    ("沈阳博物馆_手机端展览文物说明卡_20261225-prompt-rework.html", "shenyang-museum.html", "museum"),
+    ("沈阳故宫博物院_多点位文物说明卡_交互版-prompt-rework.html", "shenyang-palace.html", "palace"),
 ]
 
 DATA_URI_RE = re.compile(
@@ -103,6 +105,20 @@ def extract_page(html: str, page_key: str, assets_root: Path) -> tuple[str, int,
     html = re.sub(
         r"data:image/[a-zA-Z0-9.+-]+;base64,\$\{([^}]+)\}",
         lambda m: "${" + m.group(1) + "}",
+        html,
+    )
+    # Some pages concatenate the data-URI prefix with a JS image variable.
+    # After extraction the variable is a same-site asset URL, so the stale
+    # base64 prefix must be removed to avoid an invalid data: URL.
+    html = re.sub(
+        r"data:image/[a-zA-Z0-9.+-]+;base64,(?=assets/)",
+        "",
+        html,
+    )
+    # JS image helpers may prepend a data-URI prefix to an extracted asset URL.
+    html = re.sub(
+        r'(return\s+)["\']data:image/[a-zA-Z0-9.+-]+;base64,["\']\s*\+\s*(IMAGE_DATA\[[^\]]+\]|a\.img)',
+        r"\1\2",
         html,
     )
     html = IMG_TAG_RE.sub('<img loading="lazy" decoding="async"', html)

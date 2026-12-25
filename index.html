@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%237a2e2a'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white'%3E%E5%8D%9A%3C/text%3E%3C/svg%3E">
-<title>博物馆说明卡汇总入口｜沈阳</title>
+<title>博物馆说明卡汇总入口｜辽宁·辽西五馆</title>
 <style>
 :root{
   --ink:#241f1a; --muted:#6f6255; --paper:#f7f1e6; --card:#fffdf8; --line:#e5d8c4;
@@ -46,86 +46,124 @@ code{background:#f1e7d8;padding:1px 5px;border-radius:5px;font-size:11.5px}
 <body>
 <div class="app">
   <header class="hero">
-    <div class="kicker">手机端博物馆说明卡 · 汇总入口</div>
+    <div class="kicker">手机端博物馆说明卡 · 辽宁 / 辽西批次</div>
     <h1>博物馆说明卡汇总入口</h1>
-    <p>点击卡片进入对应说明卡。馆卡顶部一级导航为「展览」「博物馆各馆」，进入后再用二级 Tab 切换具体展览或馆区/文物分区；在线链接使用同域相对路由。</p>
+    <p>点击卡片进入对应说明卡。一级导航仅保留「展览」「博物馆各馆」；当前可访问展览使用独立 hash 路由，展内固定概览、单元看点、关联文物、状态与来源。所有馆均完成镇馆之宝/镇展锚、惊喜出圈/单拎、群像带过三类判断。</p>
   </header>
 
   <div class="notice">
-    最近统一核验：<b>2026-12-25</b>。各馆当前展览、展柜状态、票务与预约规则以对应说明卡和馆方最新公告为准；本入口只做导航，不替代馆方信息。
+    最近统一核验：<b>2026-12-26</b>。各馆当前展览、展柜号、在展状态、票务预约与拍照规则以说明卡内来源及馆方最新公告为准；未核到当前在展的条目统一标为常设/轮换/待核，并给出现场动作，不用“仅名称占位”替代文物介绍。
   </div>
 
   <main class="grid" id="museumGrid" aria-label="博物馆卡片列表"></main>
 
   <div class="codehint">
-    <b>后续新增博物馆：</b>在本文件底部 <code>MUSEUMS</code> 数组中复制一个对象，填写馆名、城市、类型/档位、核验日期、当前亮点、在线链接和本地文件名即可；卡片会自动生成。
+    <b>发布口径：</b>线上卡片使用同域相对路由与 ASCII 文件名；源稿保留中文文件名和内嵌图片，构建时将图片优化为同域 <code>assets/</code> WebP。未使用 jsDelivr、临时 CDN 或跨域图床作为线上依赖。
   </div>
 
   <div class="foot">
-    汇总页为单文件导航页；各博物馆说明卡自身仍为离线单文件 HTML。<br>
-    线上入口与馆卡均部署在同一 GitHub Pages 域名下，卡片跳转使用相对路由和 hash 直达。
+    汇总页为导航页；各馆源 HTML 是可离线打开的单文件底稿，线上构建产物与汇总页部署在同一 GitHub Pages 域名下。<br>
+    候补博物馆文字底稿完成并通过 HTML、交互、图片、来源与发布闸门后，才会继续加入本页。
   </div>
 </div>
 
 <script>
 /*
  * 维护说明：
- * 1. 新增博物馆时，复制一个对象并按字段填写。
- * 2. onlineUrl 填最新上传链接；localFile 填与本汇总页同目录的 HTML 文件名。
- * 3. highlights 只写截至核验日仍可访问、且已在对应说明卡中核过的亮点。
+ * 1. onlineUrl 填线上同域相对路由；localFile 填与汇总页同目录的中文源文件名。
+ * 2. highlights 只写截至核验日已在对应说明卡中核过的内容，不把待核项写成已确认在展。
+ * 3. 新增馆必须同步完成三类判断、覆盖台账、来源分级、避坑/动线/偏好、hash、弹层、懒加载与悬浮返回。
  */
 const MUSEUMS = [
   {
     id: "liaoning-museum",
     name: "辽宁省博物馆",
     city: "沈阳",
-    type: "省级综合博物馆；重建版覆盖馆况楼层、古代辽宁常设主线、当期临展、书画轮换与参观核查",
-    tier: "国家一级博物馆；以官网与权威资料核查为准",
-    verified: "2026-12-25",
+    type: "省级综合博物馆；古代辽宁常设主线、当期临展、书画轮换与参观核查",
+    tier: "国家一级博物馆；具体藏品等级与展陈状态以卡内来源为准",
+    verified: "2026-12-26",
     highlights: [
-      "“展览”下切换何以辽宁、吴哥、风劲弓鸣、大统斯垂书法展；“博物馆各馆”下查看馆况、楼层展厅、古代辽宁15–19号厅主线、必看主线、书画轮换、常设群像、参观服务与核查来源。",
-      "古代辽宁按史前、商周、十六国北燕、辽、元明清五段铺开，每段有本厅看点和文物卡；必看主线整理鸭形玻璃注、铜鎏金木芯马镫、饕餮纹大圆鼎、花树状金步摇、白玉猪龙、元青花八棱罐等。",
-      "28个唯一文物条目、43处卡片实例，其中20个条目配权威来源单件图；无可靠单件图的临展借展或摹本使用紧凑待核占位，不用相似图、AI图或复原图冒充原件。",
-      "“何以辽宁”区分辽博馆藏、外馆借展与复制品；吴哥展为跨国借展收费特展，风劲弓鸣标临期且件数口径并列待核，书法作品按原作、摹本与轮换状态分别标注。"
+      "一级导航仅保留「展览」「博物馆各馆」；展览覆盖何以辽宁、吴哥、风劲弓鸣、大统斯垂书法展，博物馆组覆盖馆况、楼层、古代辽宁主线、书画轮换、群像与来源。",
+      "古代辽宁按史前、商周、十六国北燕、辽、元明清分段展开；鸭形玻璃注、铜鎏金木芯马镫、饕餮纹大圆鼎、花树状金步摇、白玉猪龙、元青花八棱罐等进入重点文物或群像判断。",
+      "源数据为43条文物/线索卡，页面另含锚点与群像实例；构建验收为62个卡片实例、31个唯一图片资产，来源使用110个全局编号并在文内多次引用。",
+      "馆藏、借展、摹本、复制品、数字复原与旧展状态分开标注；风劲弓鸣件数/机构数、部分出土地或尺寸异说、马镫归属、常设B级条目是否进入线索区等冲突在卡内并列保留，不擅自改成单一结论。"
     ],
-    onlineUrl: "liaoning-museum.html#/museum/overview",
-    localFile: "liaoning-museum.html",
-    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/liaoning-museum.html",
-    note: "2026-12-25 推倒重建版：统一一级/二级 Tab、hash 路由、文物弹层、懒加载与返回入口；含28个唯一文物条目、43处卡片实例、20个条目真图与55条来源/数据行。494件一级文物口径、必看文物具体展柜与书画在展状态仍标待核。"
+    onlineUrl: "liaoning-museum.html#/museum/zone",
+    localFile: "liaoning-museum-prompt-rework-20261225.html",
+    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/liaoning-museum-prompt-rework-20261225.html",
+    note: "2026-12-26 返工发布版：统一一级/二级导航、hash 路由、文物弹层、图片资产化、返回汇总与来源台账；未确认在展项保留现场核对动作。"
   },
   {
     id: "shenyang-imperial-palace",
     name: "沈阳故宫博物院",
     city: "沈阳",
-    type: "明清皇宫原址博物馆；清前史文物、清宫旧藏与多点位动线",
-    tier: "A（区域顶级专题）；以最新说明卡内来源分级为准",
-    verified: "2026-12-25",
+    type: "明清皇宫原址博物馆；清前史文物、清宫旧藏、建筑空间与多点位动线",
+    tier: "M3 院区型点位馆；按北院、南院、东馆等空间组织，来源分级见卡内",
+    verified: "2026-12-26",
     highlights: [
-      "一级导航只保留“展览／博物馆各馆”；“展览”下用二级 Tab 切换典藏山河、宸宫·国潮、光影百年、王鹏江书作展、千年一白、诗书焕彩，选中展览的概览、单元看点、关联文物、状态与来源在同一页纵向连续展示。",
-      "光影百年、王鹏江书作展、千年一白、诗书焕彩暂无可靠逐件文物清单时不造卡，明确标为待官方清单或现场展签核实；典藏山河、宸宫·国潮仅关联已核到的代表性文物/群像。",
-      "“博物馆各馆”下用二级 Tab 切换北院、南院、东馆、还是沈阳；南院家具馆临时关闭，“风华共筑”保持已闭幕，不回流为当前展。"
+      "按 M3 院区型结构组织：展览独立 Tab 与 hash，博物馆组按院区/空间合并；展内固定概览、单元看点、关联文物、状态与来源，锚点、群像、单拎、动线、避坑和偏好为页内章节。",
+      "重点覆盖大政殿、崇政殿、清宁宫、凤凰楼、文溯阁等建筑状态，以及清宫旧藏器物、书画、织绣和复制/摹本边界；建筑锚与可移动文物分开介绍。",
+      "暂无可靠逐件清单的临时展览不造文物卡，明确标为待官方清单或现场展签核实；南院家具馆关闭、已闭幕展览不回流为当前展。",
+      "顶部与悬浮按钮均返回本汇总页；线上图片构建为同域 WebP，源稿仍保留内嵌图片。"
     ],
-    onlineUrl: "shenyang-palace.html#exhibition/cangdian-shanhe",
-    localFile: "沈阳故宫博物院_多点位文物说明卡_交互版.html",
-    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/沈阳故宫博物院_多点位文物说明卡_交互版.html",
-    note: "2026-12-25 两级信息架构版：一级为展览/博物馆各馆，二级切换具体展览或馆区；详情内同页纵向展示，南院关闭与风华共筑闭幕口径保留。"
+    onlineUrl: "shenyang-palace.html#/exhibition/chengong-guochao/overview",
+    localFile: "沈阳故宫博物院_多点位文物说明卡_交互版-prompt-rework.html",
+    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/沈阳故宫博物院_多点位文物说明卡_交互版-prompt-rework.html",
+    note: "2026-12-26 返工发布版：修复返回汇总入口，统一展览/馆区 IA、hash、弹层、来源与图片资产化。"
   },
   {
     id: "shenyang-museum",
     name: "沈阳博物馆",
     city: "沈阳",
     type: "沈阳市属城市综合地志博物馆；沈阳通史、辽金考古、明清民窑与近代城市记忆",
-    tier: "2024年报质量等级为“未定级”；日常入馆免预约、免费开放",
-    verified: "2026-12-25",
+    tier: "M2 城市历史综合馆；2024年报质量等级为“未定级”，入馆规则以馆方最新公告为准",
+    verified: "2026-12-26",
     highlights: [
-      "一级导航只保留“展览／博物馆各馆”；“展览”下用二级 Tab 切换三阳开泰、唤醒者、斯文在兹，选中展览的概览、单元看点、关联文物、状态与来源在同一页纵向连续展示。",
-      "行程关联已降级到文物详情弹层：石函、铜佛、地宫群像及相关辽瓷仅在可核查时显示舍利塔/辽西对照；不再设置独立舍利联动或行程联动页。",
-      "广州亲子线只在相关岭南、海丝、佛教或外销瓷文物详情中作知识准备；本卡未见广州出土海丝/外销瓷文物，且明确广州宋迹不是辽代遗迹、2020“契丹印象”已结束。"
+      "展览覆盖三阳开泰、唤醒者、斯文在兹；博物馆组按城市史脉络、考古出土、馆藏研究、参观服务与来源组织，展内保持概览、单元看点、关联文物、状态来源的固定结构。",
+      "正式文物卡覆盖金步摇、辽代白釉黑彩/褐彩梅瓶、石狮茵镇、郑家洼子青铜短剑、元代沈州站印、辽代盝顶式刻纹石函等；线索卡、锚点和群像分别标注，不用待核替代核心介绍。",
+      "构建验收为39条文物/线索（正式35、线索4），另有9个锚点与30个群像实例；46条来源记录、45个唯一URL、94处文内引用，11张图片全部加载且有 alt。",
+      "借展文物、出土文物、馆藏文物和复制品分开；行程关联只在相关文物详情中出现，不把广州海丝文物或已结束展览误写成沈阳博物馆当前展品。"
     ],
-    onlineUrl: "shenyang-museum.html#exhibition/sanyang-kaitai",
-    localFile: "沈阳博物馆_手机端展览文物说明卡_20261225.html",
-    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/沈阳博物馆_手机端展览文物说明卡_20261225.html",
-    note: "2026-12-25 两级信息架构版：一级为展览/博物馆各馆，二级切换具体展览或文物筛选分区；详情内同页纵向展示，行程关联仅在相关文物详情内，图片已压缩并懒加载。"
+    onlineUrl: "shenyang-museum.html#/exhibition/sanyang/overview",
+    localFile: "沈阳博物馆_手机端展览文物说明卡_20261225-prompt-rework.html",
+    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/沈阳博物馆_手机端展览文物说明卡_20261225-prompt-rework.html",
+    note: "2026-12-26 返工发布版：修复构建后 JS 图片前缀拼接，统一来源、弹层、hash、FAB 与同域资产路径。"
+  },
+  {
+    id: "chaoyang-museum",
+    name: "朝阳博物馆",
+    city: "朝阳",
+    type: "三燕春秋与凌河记忆综合陈列；慕容鲜卑、红山玉器、隋唐营州陶俑、辽代陶瓷与清宫旧藏书画",
+    tier: "M1/M2 之间的城市综合馆；以主展文物、考古背景和参观核查为核心，来源分级见卡内",
+    verified: "2026-12-26",
+    highlights: [
+      "展览以凤栖瑶章等当前/轮换专题为入口，博物馆组覆盖参观、馆藏对照、来源与边界；25个唯一文物/组ID在页面中形成53个卡片实例。",
+      "文物详情按“看见→证明→真复状态→行程关联→来源”展开；正式卡不允许只剩现场确认，现场动作只用于补展柜号、最新展签、残损、修复痕迹、拍照规则和当日公告。",
+      "来源表含官方、馆藏研究与REF分组，正文引用和文物条目来源数组分开统计；4张内嵌图片均标注名称、年代与来源，无可靠图时不使用相似图、AI图或复原图冒充原件。",
+      "红山玉器、三燕文物、隋唐陶俑、辽代陶瓷和书画群像按证据等级区分；未确认在展状态标为常设/轮换/待核，并在避坑与扑空面板给出具体核对动作。"
+    ],
+    onlineUrl: "chaoyang-museum.html#/exhibition/fengqi-overview/overview",
+    localFile: "朝阳博物馆_手机端展览文物说明卡_20261225-prompt-rework-20261225.html",
+    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/朝阳博物馆_手机端展览文物说明卡_20261225-prompt-rework-20261225.html",
+    note: "2026-12-26 返工发布版：补齐馆藏对照区、双弹层隔离、来源引用与返回汇总；发布前以最终文件复跑验收。"
+  },
+  {
+    id: "beita-museum",
+    name: "朝阳市北塔博物馆",
+    city: "朝阳",
+    type: "M0 单点遗址/塔寺专题馆；以北塔建筑状态、考古遗存和主展文物为核心",
+    tier: "M0 小馆；博物馆组保持2–3个入口，来源可折叠但不缺失",
+    verified: "2026-12-26",
+    highlights: [
+      "以朝阳北塔建筑、塔基、地宫考古遗存和主展文物为核心；正式文物卡、线索卡、建筑/空间锚点、独立卡和群像分别计数，纯占位正式卡为0。",
+      "构建验收为25个文物/组唯一ID、25个实例，另有5个塔/建筑锚点；14张正式卡、11张线索卡、7个锚点、5张独立卡、10个群像单元按卡内台账呈现。",
+      "5张图片均加载且有 alt，明确标注非2026北塔现场图；建筑遗存、考古出土物、复制/模型和数字复原不混称。",
+      "来源共40个唯一编号、98处引用，分级为A15/B11/C9/A-5；动线、避坑、偏好、现场动作和来源折叠区均保留。"
+    ],
+    onlineUrl: "beita-museum.html#/exhibitions/guta/overview",
+    localFile: "朝阳北塔博物馆_手机端展览文物说明卡_20261225.html",
+    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/朝阳北塔博物馆_手机端展览文物说明卡_20261225.html",
+    note: "2026-12-26 返工发布版：M0 结构、建筑锚、线索卡、来源折叠、hash 与悬浮返回均通过独立验收。"
   }
 ];
 
@@ -134,9 +172,8 @@ function esc(s){
 }
 
 function cardUrl(m){
-  // 本地直接打开时使用同目录中文权威文件名；线上必须使用同域相对 Pages 路由，避免 jsDelivr/临时短链在手机浏览器中异常。
   if (location.protocol === "file:") {
-    return encodeURI(m.localFile || m.onlineUrl);
+    return "./" + encodeURIComponent(m.localFile || m.onlineUrl);
   }
   return m.onlineUrl;
 }
@@ -169,15 +206,15 @@ function renderMuseums(){
       </div>
       <div class="badges">
         <span class="badge green">手机端说明卡</span>
-        <span class="badge blue">单文件 HTML</span>
-        <span class="badge">含来源与待核项</span>
+        <span class="badge blue">hash 路由</span>
+        <span class="badge">含来源与待核动作</span>
       </div>
       <ul class="highlights">
         ${(m.highlights || []).map(h => `<li>${esc(h)}</li>`).join("")}
       </ul>
       <div class="actions">
         <a class="btn primary" href="${esc(url)}" target="_self" data-stop="1">在线打开说明卡</a>
-        <a class="btn local" href="./${encodeURIComponent(m.localFile)}" target="_self" data-stop="1">打开同目录本地文件</a>
+        <a class="btn local" href="./${encodeURIComponent(m.localFile)}" target="_self" data-stop="1">打开同目录中文源文件</a>
       </div>
       <div class="path">本地文件：${esc(m.localFile)}<br>路径：${esc(m.localPath)}</div>
     </article>

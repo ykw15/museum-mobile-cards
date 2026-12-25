@@ -4,11 +4,12 @@
 
 ## 源文件
 
-- `index.html`：汇总入口（与 `博物馆说明卡汇总入口.html` 保持一致）。
 - `博物馆说明卡汇总入口.html`：构建脚本读取的汇总入口源文件。
-- `liaoning-museum.html`：辽宁省博物馆重建版自包含源文件。
-- `沈阳博物馆_手机端展览文物说明卡_20261225.html`：沈阳博物馆自包含源文件。
-- `沈阳故宫博物院_多点位文物说明卡_交互版.html`：沈阳故宫自包含源文件。
+- `liaoning-museum-prompt-rework-20261225.html`：辽宁省博物馆返工版自包含源文件。
+- `沈阳博物馆_手机端展览文物说明卡_20261225-prompt-rework.html`：沈阳博物馆返工版自包含源文件。
+- `沈阳故宫博物院_多点位文物说明卡_交互版-prompt-rework.html`：沈阳故宫返工版自包含源文件。
+- `朝阳博物馆_手机端展览文物说明卡_20261225-prompt-rework-20261225.html`：朝阳博物馆返工版自包含源文件。
+- `朝阳北塔博物馆_手机端展览文物说明卡_20261225.html`：朝阳北塔博物馆自包含源文件。
 
 源 HTML 中的文物图片以 base64 内嵌，可直接离线打开。
 
@@ -23,7 +24,9 @@ python3 build_site.py
 
 - `site/index.html`
 - `site/liaoning-museum.html`
+- `site/chaoyang-museum.html`
+- `site/beita-museum.html`
 - `site/shenyang-museum.html`
 - `site/shenyang-palace.html`
 
-GitHub Actions 在 `main` 分支更新后执行同一构建流程并部署 `site/` 到 GitHub Pages，不再依赖临时 CDN 下载地址。
+GitHub Actions 在 `main` 分支更新后执行同一构建流程并部署 `site/` 到 GitHub Pages，不依赖临时 CDN 下载地址或 jsDelivr。
