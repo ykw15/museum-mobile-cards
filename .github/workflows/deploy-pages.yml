@@ -1,14 +1,28 @@
 name: Deploy museum mobile cards
-on: {push: {branches: [main]}, workflow_dispatch:}
-permissions: {contents: read, pages: write, id-token: write}
-concurrency: {group: museum-pages, cancel-in-progress: false}
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: museum-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: Build optimized site
+        shell: bash
+        run: |
           set -euo pipefail
           python3 -m pip install --quiet pillow
           curl -fL --retry 3 -o build_site.py 'https://aka.doubaocdn.com/s/5q6UIkreBG'
@@ -17,7 +31,3 @@ jobs:
           test -s site/shenyang-museum.html
           test -d site/assets/museum
           test -d site/assets/palace
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: {path: site}
-      - uses: actions/deploy-pages@v4
