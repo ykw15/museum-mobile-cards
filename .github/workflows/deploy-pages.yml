@@ -31,6 +31,7 @@ jobs:
           curl -fL --retry 3 -o liaoning-museum.html 'https://aka.doubaocdn.com/s/1JbHfI1fnu'
           curl -fL --retry 3 -o index.html 'https://aka.doubaocdn.com/s/6tuJ5VhWUl'
           python3 build_site.py
+          cp index.html site/index.html
           test -s site/shenyang-museum.html
           test -s site/shenyang-palace.html
           test -s site/liaoning-museum.html
