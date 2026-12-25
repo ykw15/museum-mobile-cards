@@ -1,7 +1,28 @@
 name: Deploy museum mobile cards
-on: [push]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: museum-pages
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: github-pages
     steps:
-      - run: echo ok
+      - uses: actions/checkout@v4
+      - name: Fetch latest card builds
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --retry-delay 2 -o shenyang-museum.html 'https://aka.doubaocdn.com/s/7KgrsF9wnU'
+          curl -fL --retry 3 --retry-delay 2 -o shenyang-palace.html 'https://aka.doubaocdn.com/s/DBncGFxzHp'
+          cp shenyang-museum.html '沈阳博物馆_手机端展览文物说明卡_20261225.html'
+          cp shenyang-palace.html '沈阳故宫博物院_多点位文物说明卡_交互版.html'
+          test -s shenyang-museum.html
+          test -s shenyang-palace.html
