@@ -719,7 +719,7 @@ function cardHTML(a,kind){
  const refText = a.tier==="anchor" && a.single ? "回指：本页上方镇馆/镇展锚；此处只写入选理由，不重复历史考证。" : "未入镇馆锚；本卡只写入选理由与可核查事实。";
  const extra = kind==="single" ? `<div class="reason-tags">${(a.reasons||[]).map(r=>`<span class="reason-tag">${esc(r)}</span>`).join("")}</div><p>${esc(a.fun||"")}</p><div class="single-ref">${refText}</div>` : `<p class="card-proof">${esc(shortProof(a))}</p>`;
  return `<article class="artifact-card" data-id="${a.id}" tabindex="0" role="button" aria-label="查看${esc(a.name)}详情">
-  <div class="thumb ${a.img?"":"placeholder"}">${a.img?`<img src="${a.img}" alt="${esc(a.name)}配图" loading="lazy">`:"暂无可靠配图"}</div>
+  <div class="thumb ${a.img?"":"placeholder"}">${a.img?`<img src="${a.img}" alt="${esc(a.name)}配图" loading="lazy" decoding="async"`:"暂无可靠配图"}</div>
   <div class="card-body">
    <div class="meta">${badge}<span class="status ${statusClass(a.statusType)}">${esc(a.status)}</span></div>
    <h4>${esc(a.name)}</h4><p>${esc(a.era)}</p>${extra}
@@ -727,7 +727,7 @@ function cardHTML(a,kind){
   </div></article>`;
 }
 function groupRow(a){
- const thumb=a.img?`<div class="group-thumb"><img src="${a.img}" alt="${esc(a.name)}配图" loading="lazy"></div>`:`<div class="group-thumb placeholder">暂无<br>可靠图</div>`;
+ const thumb=a.img?`<div class="group-thumb"><img src="${a.img}" alt="${esc(a.name)}配图" loading="lazy" decoding="async"</div>`:`<div class="group-thumb placeholder">暂无<br>可靠图</div>`;
  return `<article class="group-row artifact-card" data-id="${a.id}" tabindex="0" role="button" aria-label="查看${esc(a.name)}详情">
   ${thumb}
   <div class="group-main"><b>${esc(a.name)}</b><p>${esc(shortProof(a))}</p></div>
