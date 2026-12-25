@@ -47,7 +47,7 @@ code{background:#f1e7d8;padding:1px 5px;border-radius:5px;font-size:11.5px}
 <div class="app">
   <header class="hero">
     <div class="kicker">手机端博物馆说明卡 · 汇总入口</div>
-    <h1>沈阳博物馆说明卡汇总入口</h1>
+    <h1>博物馆说明卡汇总入口</h1>
     <p>点击卡片进入对应说明卡。馆卡顶部一级导航为「展览」「博物馆各馆」，进入后再用二级 Tab 切换具体展览或馆区/文物分区；在线链接使用同域相对路由。</p>
   </header>
 
@@ -75,6 +75,24 @@ code{background:#f1e7d8;padding:1px 5px;border-radius:5px;font-size:11.5px}
  * 3. highlights 只写截至核验日仍可访问、且已在对应说明卡中核过的亮点。
  */
 const MUSEUMS = [
+  {
+    id: "liaoning-museum",
+    name: "辽宁省博物馆",
+    city: "沈阳",
+    type: "省级综合博物馆；重建版覆盖馆况楼层、古代辽宁常设主线、当期临展、书画轮换与参观核查",
+    tier: "国家一级博物馆；以官网与权威资料核查为准",
+    verified: "2026-12-25",
+    highlights: [
+      "“展览”下切换何以辽宁、吴哥、风劲弓鸣、大统斯垂书法展；“博物馆各馆”下查看馆况、楼层展厅、古代辽宁15–19号厅主线、必看主线、书画轮换、常设群像、参观服务与核查来源。",
+      "古代辽宁按史前、商周、十六国北燕、辽、元明清五段铺开，每段有本厅看点和文物卡；必看主线整理鸭形玻璃注、铜鎏金木芯马镫、饕餮纹大圆鼎、花树状金步摇、白玉猪龙、元青花八棱罐等。",
+      "28个唯一文物条目、43处卡片实例，其中20个条目配权威来源单件图；无可靠单件图的临展借展或摹本使用紧凑待核占位，不用相似图、AI图或复原图冒充原件。",
+      "“何以辽宁”区分辽博馆藏、外馆借展与复制品；吴哥展为跨国借展收费特展，风劲弓鸣标临期且件数口径并列待核，书法作品按原作、摹本与轮换状态分别标注。"
+    ],
+    onlineUrl: "liaoning-museum.html#/museum/overview",
+    localFile: "liaoning-museum.html",
+    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/liaoning-museum.html",
+    note: "2026-12-25 推倒重建版：统一一级/二级 Tab、hash 路由、文物弹层、懒加载与返回入口；含28个唯一文物条目、43处卡片实例、20个条目真图与55条来源/数据行。494件一级文物口径、必看文物具体展柜与书画在展状态仍标待核。"
+  },
   {
     id: "shenyang-imperial-palace",
     name: "沈阳故宫博物院",
