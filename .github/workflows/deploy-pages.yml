@@ -31,3 +31,11 @@ jobs:
           test -s site/shenyang-museum.html
           test -d site/assets/museum
           test -d site/assets/palace
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
