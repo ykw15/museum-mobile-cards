@@ -40,7 +40,7 @@ jobs:
             -o 'site/shenyang-museum.html'
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/RQrTRFmvJ1' \
+            'https://aka.doubaocdn.com/s/40C4irHI0i' \
             -o 'site/shenyang-palace.html'
 
           cp 'site/shenyang-museum.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
