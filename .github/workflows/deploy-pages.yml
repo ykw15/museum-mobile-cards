@@ -28,7 +28,7 @@ jobs:
           curl -fL --retry 3 -o build_site.py 'https://aka.doubaocdn.com/s/EVut9LyjCP'
           curl -fL --retry 3 -o '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'https://aka.doubaocdn.com/s/DOtTy4A5x5'
           curl -fL --retry 3 -o '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'https://aka.doubaocdn.com/s/xZybVdqzUw'
-          curl -fL --retry 3 -o liaoning-museum.html 'https://aka.doubaocdn.com/s/6lfEGLiEiY'
+          curl -fL --retry 3 -o liaoning-museum.html 'https://aka.doubaocdn.com/s/Uunfdd1blF'
           curl -fL --retry 3 -o index.html 'https://aka.doubaocdn.com/s/X7wACix06B'
           python3 build_site.py
           cp index.html site/index.html
