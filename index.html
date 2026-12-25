@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>博物馆说明卡汇总入口｜沈阳</title>
+<style>
+:root{
+  --ink:#241f1a; --muted:#6f6255; --paper:#f7f1e6; --card:#fffdf8; --line:#e5d8c4;
+  --red:#7a2e2a; --red2:#a34b3f; --gold:#b8894a; --green:#315c4a; --blue:#365d78;
+  --shadow:0 10px 28px rgba(74,52,31,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#ece2d3;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65;font-size:15px}
+.app{max-width:760px;margin:0 auto;background:var(--paper);min-height:100vh;padding:22px 14px 34px}
+.hero{background:linear-gradient(135deg,#6f2b28,#8a4a35 58%,#a87943);color:#fff8ec;border-radius:22px;padding:22px 20px;box-shadow:var(--shadow)}
+.kicker{font-size:12px;letter-spacing:.16em;opacity:.86;margin-bottom:6px}
+h1{margin:0;font-size:26px;line-height:1.28;letter-spacing:.04em}
+.hero p{margin:9px 0 0;font-size:13px;opacity:.93}
+.notice{background:#fff7e8;border:1px solid #ead7b4;border-left:4px solid var(--gold);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:13px;color:#5d4934}
+.grid{display:grid;gap:14px;margin-top:16px}
+.museum{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:17px 17px 15px;box-shadow:var(--shadow);cursor:pointer;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
+.museum:active{transform:scale(.992)}
+.museum .topline{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.museum h2{margin:0;font-size:21px;line-height:1.3;color:var(--red)}
+.city{flex:0 0 auto;font-size:12px;color:#fff;background:var(--red2);border-radius:999px;padding:3px 9px;margin-top:3px}
+.meta{display:grid;grid-template-columns:72px 1fr;gap:6px 10px;margin:12px 0 8px;font-size:13.2px}
+.meta b{color:#5a4634}.meta span{min-width:0}
+.badges{margin:8px 0 10px}
+.badge{display:inline-block;font-size:11.5px;line-height:1.5;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;background:#f0e4d2;color:#6b4b2f}
+.badge.green{background:#e5f2ea;color:var(--green)}.badge.blue{background:#e7f0f6;color:var(--blue)}
+.highlights{margin:8px 0 12px;padding-left:19px;font-size:13.5px;color:#43362c}
+.highlights li{margin:4px 0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--red);color:#fff}
+.btn.secondary{background:#fffaf1;color:var(--red);border-color:var(--line)}
+.btn.local{background:#eef5f9;color:var(--blue);border-color:#d6e5ee}
+.path{font-size:11.5px;color:var(--muted);word-break:break-all;margin-top:10px;line-height:1.5}
+.foot{font-size:11.8px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.6}
+.codehint{background:#fffdf8;border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin-top:16px;font-size:12.5px;color:#5d4934}
+code{background:#f1e7d8;padding:1px 5px;border-radius:5px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="kicker">手机端博物馆说明卡 · 汇总入口</div>
+    <h1>沈阳博物馆说明卡</h1>
+    <p>点击卡片进入对应 HTML。在线链接可直接打开；本地文件需与本汇总页放在同一目录，或通过交付文件单独打开。</p>
+  </header>
+
+  <div class="notice">
+    最近统一核验：<b>2026-12-25</b>。各馆当前展览、展柜状态、票务与预约规则以对应说明卡和馆方最新公告为准；本入口只做导航，不替代馆方信息。
+  </div>
+
+  <main class="grid" id="museumGrid" aria-label="博物馆卡片列表"></main>
+
+  <div class="codehint">
+    <b>后续新增博物馆：</b>在本文件底部 <code>MUSEUMS</code> 数组中复制一个对象，填写馆名、城市、类型/档位、核验日期、当前亮点、在线链接和本地文件名即可；卡片会自动生成。
+  </div>
+
+  <div class="foot">
+    汇总页为单文件导航页；各博物馆说明卡自身仍为离线单文件 HTML。<br>
+    若平台重新上传会生成新的短链，属于平台行为；本地入口文件名与目录结构保持稳定。
+  </div>
+</div>
+
+<script>
+/*
+ * 维护说明：
+ * 1. 新增博物馆时，复制一个对象并按字段填写。
+ * 2. onlineUrl 填最新上传链接；localFile 填与本汇总页同目录的 HTML 文件名。
+ * 3. highlights 只写截至核验日仍可访问、且已在对应说明卡中核过的亮点。
+ */
+const MUSEUMS = [
+  {
+    id: "shenyang-imperial-palace",
+    name: "沈阳故宫博物院",
+    city: "沈阳",
+    type: "明清皇宫原址博物馆；清前史文物、清宫旧藏与多点位动线",
+    tier: "A（区域顶级专题）；以最新说明卡内来源分级为准",
+    verified: "2026-12-25",
+    highlights: [
+      "2026-12-25新增“当前展讯”Tab：典藏山河、宸宫·国潮、光影百年、王鹏江书作展、千年一白、李仲元翰墨展；未公布闭幕日者均标为在展线索/待现场确认。",
+      "南院家具展示馆自2026-12-23起临时关闭；“风华共筑”保持已闭幕，不回流为当前展。",
+      "已区分沈阳故宫主院、东馆、商业空间“还是沈阳”外展及辽源外出展，避免把外展误并入主院。"
+    ],
+    onlineUrl: "./沈阳故宫博物院_多点位文物说明卡_交互版.html",
+    cdnUrl: "https://aka.doubaocdn.com/s/rtuVjpt17w",
+    localFile: "沈阳故宫博物院_多点位文物说明卡_交互版.html",
+    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/沈阳故宫博物院_多点位文物说明卡_交互版.html",
+    note: "2026-12-25当前展讯审计版：新增当前展讯Tab、南院关闭状态与来源行；在线链接为重新上传后的最新备份。"
+  },
+  {
+    id: "shenyang-museum",
+    name: "沈阳博物馆",
+    city: "沈阳",
+    type: "沈阳市属城市综合地志博物馆；沈阳通史、辽金考古、明清民窑与近代城市记忆",
+    tier: "2024年报质量等级为“未定级”；日常入馆免预约、免费开放",
+    verified: "2026-12-25",
+    highlights: [
+      "三个当前展览已拆成独立 Tab，支持 URL hash 直达：三阳开泰、唤醒者、斯文在兹；本卡默认直达“三阳开泰”。",
+      "新增“舍利联动”和“行程联动”：舍利塔直接出土关联，辽西奉国寺/锦州塔/朝阳塔与广州海丝、佛教史迹均按知识对照标注。",
+      "当前版含15张文物/群像卡、35条来源（A16/B17/C2）；广州线明确未见公开辽代/契丹专题不等于馆藏为零，展期与实时展柜以馆方公告为准。"
+    ],
+    onlineUrl: "./沈阳博物馆_手机端展览文物说明卡_20261225.html#exhibition/sanyang-kaitai",
+    cdnUrl: "https://aka.doubaocdn.com/s/OXRNn0nlfM#exhibition/sanyang-kaitai",
+    localFile: "沈阳博物馆_手机端展览文物说明卡_20261225.html",
+    localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/沈阳博物馆_手机端展览文物说明卡_20261225.html",
+    note: "2026-12-25 最终返工版：独立展览 Tab、舍利联动、辽西/广州行程联动、15张文物卡、35条来源；图片已内嵌，可离线打开。"
+  }
+];
+
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function cardUrl(m){
+  // GitHub Pages 与本地同目录打开时优先仓库内相对链接；
+  // 若汇总页被单独上传到 CDN（没有同目录 HTML），回退到最近一次 CDN 备份。
+  const useRelative = location.hostname.endsWith(".github.io") || location.protocol === "file:";
+  return useRelative ? m.onlineUrl : (m.cdnUrl || m.onlineUrl);
+}
+
+function renderMuseums(){
+  const grid = document.getElementById("museumGrid");
+  grid.innerHTML = MUSEUMS.map(m => {
+    const url = cardUrl(m);
+    return `
+    <article class="museum" role="link" tabindex="0" data-online="${esc(url)}" aria-label="打开${esc(m.name)}说明卡">
+      <div class="topline">
+        <h2>${esc(m.name)}</h2>
+        <span class="city">${esc(m.city)}</span>
+      </div>
+      <div class="meta">
+        <b>类型</b><span>${esc(m.type)}</span>
+        <b>档位</b><span>${esc(m.tier)}</span>
+        <b>核验</b><span>${esc(m.verified)}</span>
+      </div>
+      <div class="badges">
+        <span class="badge green">手机端说明卡</span>
+        <span class="badge blue">单文件 HTML</span>
+        <span class="badge">含来源与待核项</span>
+      </div>
+      <ul class="highlights">
+        ${(m.highlights || []).map(h => `<li>${esc(h)}</li>`).join("")}
+      </ul>
+      <div class="actions">
+        <a class="btn primary" href="${esc(url)}" target="_blank" rel="noopener" data-stop="1">在线打开说明卡</a>
+        <a class="btn local" href="./${encodeURIComponent(m.localFile)}" data-stop="1">打开同目录本地文件</a>
+      </div>
+      <div class="path">本地文件：${esc(m.localFile)}<br>路径：${esc(m.localPath)}</div>
+    </article>
+  `;}).join("");
+
+  grid.querySelectorAll(".museum").forEach(card => {
+    const open = () => { window.open(card.dataset.online, "_blank", "noopener"); };
+    card.addEventListener("click", e => {
+      if (e.target.closest("a[data-stop]")) return;
+      open();
+    });
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+}
+
+renderMuseums();
+</script>
+</body>
+</html>
