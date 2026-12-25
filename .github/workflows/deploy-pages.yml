@@ -34,29 +34,75 @@ jobs:
           set -euo pipefail
           python3 -m pip install --quiet pillow
           python3 build_site.py
-          cp index.html site/index.html
 
+          test -s site/index.html
+          test -s site/liaoning-museum.html
+          test -s site/chaoyang-museum.html
+          test -s site/beita-museum.html
           test -s site/shenyang-museum.html
           test -s site/shenyang-palace.html
-          test -s site/liaoning-museum.html
-          test -s site/index.html
+
+          test -d site/assets/liaobo
+          test -d site/assets/chaoyang
+          test -d site/assets/beita
           test -d site/assets/museum
           test -d site/assets/palace
-          test -d site/assets/liaobo
-          test "$(find site/assets/museum -type f -name '*.webp' | wc -l)" -ge 12
+          test "$(find site/assets/liaobo -type f -name '*.webp' | wc -l)" -ge 30
+          test "$(find site/assets/chaoyang -type f -name '*.webp' | wc -l)" -ge 4
+          test "$(find site/assets/beita -type f -name '*.webp' | wc -l)" -ge 5
+          test "$(find site/assets/museum -type f -name '*.webp' | wc -l)" -ge 10
           test "$(find site/assets/palace -type f -name '*.webp' | wc -l)" -ge 16
-          test "$(find site/assets/liaobo -type f -name '*.webp' | wc -l)" -ge 20
 
-          grep -q 'back-home-fab' site/shenyang-museum.html
-          grep -q 'back-home-fab' site/shenyang-palace.html
-          grep -q 'back-home-fab' site/liaoning-museum.html
-          grep -q '建议尽早看' site/shenyang-museum.html
+          for page in \
+            liaoning-museum.html \
+            chaoyang-museum.html \
+            beita-museum.html \
+            shenyang-museum.html \
+            shenyang-palace.html; do
+            grep -q 'back-home-fab' "site/$page"
+            ! grep -q 'cdn.jsdelivr.net' "site/$page"
+          done
+
           grep -q '吴哥' site/liaoning-museum.html
           grep -q '必看主线' site/liaoning-museum.html
           grep -q '古代辽宁' site/liaoning-museum.html
           grep -q '书画' site/liaoning-museum.html
-          grep -q '辽宁省博物馆' site/index.html
-          grep -q 'liaoning-museum.html' site/index.html
+          grep -q '凤栖瑶章' site/chaoyang-museum.html
+          grep -q '北塔' site/beita-museum.html
+          grep -q '三阳开泰' site/shenyang-museum.html
+          grep -q '宸宫' site/shenyang-palace.html
+
+          for museum in \
+            '辽宁省博物馆' \
+            '沈阳故宫博物院' \
+            '沈阳博物馆' \
+            '朝阳博物馆' \
+            '朝阳市北塔博物馆'; do
+            grep -q "$museum" site/index.html
+          done
+          grep -q 'liaoning-museum.html#/museum/zone' site/index.html
+          grep -q 'chaoyang-museum.html#/exhibition/fengqi-overview/overview' site/index.html
+          grep -q 'beita-museum.html#/exhibitions/guta/overview' site/index.html
+          grep -q 'shenyang-museum.html#/exhibition/sanyang/overview' site/index.html
+          grep -q 'shenyang-palace.html#/exhibition/chengong-guochao/overview' site/index.html
+
+          python3 - <<'PY'
+from pathlib import Path
+import re
+root = Path('site')
+bad = []
+for p in root.glob('*.html'):
+    s = p.read_text(encoding='utf-8', errors='replace')
+    if re.search(r'data:image/[a-zA-Z0-9.+-]+;base64,assets/', s):
+        bad.append(str(p))
+    if 'data:image/jpeg;base64,' in s and 'assets/' in s:
+        # Runtime JS prefixes must not be concatenated with extracted asset URLs.
+        for m in re.finditer(r'data:image/[a-zA-Z0-9.+-]+;base64,["\']\s*\+', s):
+            bad.append(f'{p}:runtime-prefix')
+            break
+if bad:
+    raise SystemExit('invalid extracted image URL prefixes: ' + ', '.join(bad))
+PY
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
