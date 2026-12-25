@@ -28,6 +28,11 @@ PAGES = [
     ("朝阳北塔博物馆_手机端展览文物说明卡_20261225.html", "beita-museum.html", "beita"),
     ("沈阳博物馆_手机端展览文物说明卡_20261225-prompt-rework.html", "shenyang-museum.html", "museum"),
     ("沈阳故宫博物院_多点位文物说明卡_交互版-prompt-rework.html", "shenyang-palace.html", "palace"),
+    ("中国考古博物馆_手机端展览文物说明卡_20261226.html", "china-archaeology-museum.html", "archaeology"),
+    ("首都博物馆_手机端展览文物说明卡_20261226.html", "capital-museum.html", "capital"),
+    ("国家动物博物馆_手机端展览文物说明卡_20261226.html", "national-zoological-museum.html", "zoological"),
+    ("成都博物馆_手机端展览文物说明卡_20261226.html", "chengdu-museum.html", "chengdu"),
+    ("中国工艺美术馆_手机端展览文物说明卡_20261226.html", "china-arts-craft-museum.html", "arts-craft"),
 ]
 
 DATA_URI_RE = re.compile(

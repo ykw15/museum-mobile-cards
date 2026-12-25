@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>国家动物博物馆 · 手机端展览文物说明卡 · 2026-12-26</title>
+<style>
+:root{
+  --paper:#f6f1e7; --card:#fffdf8; --line:#d8cdb8; --ink:#2c2620; --muted:#7a6f60;
+  --accent:#2f6b57; --accent2:#b45a3c; --soft:#ece3d3; --warn:#8a5a17;
+  --shadow:0 2px 10px rgba(60,45,25,.12); --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--paper); color:var(--ink); font-size:14px; line-height:1.6;
+  padding-bottom:84px;
+}
+a{color:var(--accent); text-decoration:none}
+.topbar{position:sticky; top:0; z-index:40; background:var(--paper); border-bottom:1px solid var(--line)}
+.back-home{display:inline-block; padding:10px 14px; font-size:12.5px; color:var(--muted)}
+#tabs{display:flex; gap:8px; padding:0 10px 8px; overflow-x:auto}
+#tabs::-webkit-scrollbar{display:none}
+#tabs .tab-btn{
+  flex:1; text-align:center; padding:9px 6px; border-radius:10px; color:var(--muted);
+  font-size:14px; font-weight:700; border:1px solid transparent; white-space:nowrap;
+}
+#tabs .tab-btn.active{background:var(--accent); color:#fff}
+#tabs .tab-btn:not(.active){background:var(--soft)}
+#subTabs{
+  position:sticky; top:0; z-index:30; background:var(--paper); border-bottom:1px solid var(--line);
+  display:flex; gap:6px; padding:8px 10px; overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+#subTabs::-webkit-scrollbar{display:none}
+#subTabs .subgroup{display:flex; gap:6px; overflow-x:auto}
+#subTabs .subgroup[hidden]{display:none}
+#subTabs button{
+  border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px;
+  padding:7px 12px; font-size:13px; white-space:nowrap; cursor:pointer;
+}
+#subTabs button.active{background:var(--accent2); color:#fff; border-color:var(--accent2)}
+.wrap{max-width:390px; margin:0 auto; padding:12px 12px 20px}
+main section[data-panel]{display:none}
+main section[data-panel]:not([hidden]){display:block}
+.cover{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); margin-bottom:12px}
+.cover h1{font-size:19px; margin-bottom:6px}
+.kicker{font-size:11.5px; color:var(--muted); letter-spacing:.5px}
+.sub{font-size:13px; color:var(--muted); margin:6px 0}
+.meta{display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; color:var(--muted); margin:8px 0}
+.current-note{background:var(--soft); border-left:3px solid var(--warn); border-radius:8px; padding:8px 10px; font-size:12.5px; margin-top:8px}
+section.block{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-bottom:12px; box-shadow:var(--shadow)}
+section.block h2{font-size:16px; margin-bottom:8px; color:var(--accent)}
+section.block h3{font-size:14px; margin:10px 0 6px; color:var(--accent2)}
+p{margin:6px 0}
+.muted{color:var(--muted); font-size:12.5px}
+.tag{display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:8px; padding:1px 7px; margin:2px 4px 2px 0; color:var(--muted); background:var(--soft)}
+.badge{display:inline-block; font-size:11px; border-radius:8px; padding:1px 7px; margin-left:4px}
+.badge.A{background:#e3f0ea; color:var(--accent)}
+.badge.B{background:#fbeee8; color:var(--accent2)}
+.badge.C{background:#f1ece0; color:var(--warn)}
+table{width:100%; border-collapse:collapse; font-size:12.5px; display:block; overflow-x:auto}
+th,td{border-bottom:1px solid var(--line); padding:7px 8px; vertical-align:top; text-align:left}
+th{color:var(--muted); font-weight:700; white-space:nowrap}
+.card-list{display:flex; flex-direction:column; gap:10px; margin-top:8px}
+.art-card,.clue-card{
+  background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px;
+  cursor:pointer; text-align:left; width:100%; font-family:inherit; color:var(--ink);
+}
+.art-card:focus,.clue-card:focus{outline:2px solid var(--accent); outline-offset:2px}
+.art-card .title,.clue-card .title{font-size:14.5px; font-weight:800; margin-bottom:4px}
+.art-card .meta,.clue-card .meta{font-size:12px; color:var(--muted); margin-bottom:6px}
+.art-card .desc,.clue-card .desc{font-size:13px; color:#4d4035; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.clue-card{border-style:dashed}
+.clue-card .flag{font-size:11px; color:var(--warn); font-weight:700}
+.ledger{font-size:12.5px}
+.ledger li{margin:5px 0 5px 18px}
+.noimg{background:var(--soft); border:1px dashed var(--line); border-radius:10px; padding:10px; font-size:12.5px; color:var(--muted); margin:10px 0}
+#sourceStats{font-size:12.5px; background:var(--soft); border-radius:10px; padding:10px; margin:8px 0}
+.src-url{word-break:break-all; font-size:11.5px}
+.modal{position:fixed; inset:0; z-index:100; background:rgba(25,18,12,.58); display:none}
+.modal.open{display:block}
+.modal[hidden]{display:none}
+.sheet{
+  position:absolute; left:0; right:0; bottom:0; max-height:82vh; background:var(--card);
+  border-radius:18px 18px 0 0; padding:16px 16px 20px; overflow-y:auto;
+}
+.sheet h2{font-size:16px; margin-bottom:4px}
+.sheet .modal-meta{font-size:12px; color:var(--muted); margin-bottom:10px}
+.modal-block{margin:10px 0}
+.modal-block h3{font-size:13px; color:var(--accent); margin-bottom:4px}
+.modal-block p{font-size:13px}
+.modal-tools{display:flex; gap:8px; margin:12px 0}
+.modal-tools button{flex:1; border:1px solid var(--line); background:var(--soft); border-radius:10px; padding:9px; font-size:13px; cursor:pointer}
+#modalClose{position:absolute; top:12px; right:12px; border:none; background:var(--soft); border-radius:10px; width:32px; height:32px; font-size:16px; cursor:pointer}
+.back-home-fab{
+  position:fixed; left:14px; bottom:18px; z-index:45; background:var(--accent); color:#fff;
+  border-radius:14px; padding:11px 14px; font-size:12.5px; box-shadow:var(--shadow);
+}
+.backtop{display:block; text-align:center; margin:14px 0; font-size:12.5px; color:var(--muted)}
+.hist{border:1px solid var(--line); border-radius:12px; padding:12px; margin:10px 0; background:#fbf7ef}
+.hist h3{margin-top:0}
+ul.compact{margin:6px 0 6px 18px; font-size:12.5px}
+ul.compact li{margin:4px 0}
+@media print{#tabs,#subTabs,.back-home-fab,.backtop,.modal{display:none}}
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <a class="back-home" id="topHome" href="./index.html">← 返回博物馆汇总页</a>
+  <nav id="tabs" aria-label="一级导航">
+    <a href="#/exhibitions/permanent" data-view="exhibitions" class="tab-btn active" id="navExh">展览</a>
+    <a href="#/museum/overview" data-view="museum" class="tab-btn" id="navMus">博物馆各馆</a>
+  </nav>
+  <nav id="subTabs" aria-label="二级导航">
+    <div class="subgroup" data-subgroup="exhibitions">
+      <button type="button" data-sub="exh:permanent">常设陈列主线（常设/当日状态待核）</button>
+    </div>
+    <div class="subgroup" data-subgroup="museum" hidden>
+      <button type="button" data-sub="museum:overview">馆况总览</button>
+      <button type="button" data-sub="museum:floors">楼层与展厅</button>
+      <button type="button" data-sub="museum:anchors">重点展项与群像</button>
+      <button type="button" data-sub="museum:route">参观动线与避坑</button>
+      <button type="button" data-sub="museum:preference">偏好与现场动作</button>
+      <button type="button" data-sub="museum:verify">核查与来源</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ===================== 展览组：常设陈列主线 ===================== -->
+<section data-panel="exh:permanent" data-view="exhibitions" id="exhPanel">
+
+  <div class="cover">
+    <span class="kicker">国家动物博物馆 · 自然标本 / 动物专业馆 · 核查基准日 2026-12-26</span>
+    <h1>常设陈列主线（常设 / 当日状态待核）</h1>
+    <p class="sub">本馆无 A 级确认的当前临时特展；以下以官方名称作为参观主线的常设陈列组入口。常设展厅结构为长期框架，逐厅最新陈列与标本在位状态未取得官方名录，统一标注“常设 / 待核”，不得理解为临时特展。展内固定四个板块：概览、单元看点、关联文物（展项与线索分层）、状态来源。</p>
+    <div class="meta">
+      <span>城市：北京</span><span>馆型：自然标本 / 动物展示馆</span><span>建议档位：M2</span>
+    </div>
+    <div class="current-note">状态提示：2026-12-26 为周六，按“周一闭馆”规则不属于常规闭馆日；但未取得馆方公众号当日公告，是否正常开放、当日时段、电梯与 4D 影院运行状态均列为待核。官网 nzmc.ioz.ac.cn 本次抓取失败。</div>
+  </div>
+
+  <section class="block" data-exh-section="overview">
+    <h2>展览概览</h2>
+    <p><strong>展示对象：</strong>国内现生野生动物剥制标本、动物模型、自然生态景观模型；辅以图片文字、多媒体、生态环境重现与影像手段。<span class="badge B">B</span> [S6]</p>
+    <p><strong>学科主线：</strong>动物分类学、动物地理学、动物生态学、演化生物学；系统介绍我国野生动物重要类群及研究成果。<span class="badge B">B</span> [S6]</p>
+    <p><strong>展厅框架：</strong>9 个固定（常设）展厅 + 1 个流动 / 交流展厅 + 1 个 4D 动感影院；对外展出标本 6500 余件（套）。<span class="badge A">A</span> [S2][S1]</p>
+    <p><strong>建筑：</strong>展示馆共三层半（地上两层半、地下一层）；建筑面积约 7300–7500 平方米（不同年份口径略有差异），布展面积约 5500 平方米；建筑格局参考法国自然历史博物馆。<span class="badge A">A</span> [S2][S11][S12]</p>
+    <h3>真复 / 展示性质边界（本馆特别口径）</h3>
+    <ul class="compact">
+      <li>展品框架为<strong>剥制标本、骨骼标本、浸制标本、模型 / 铸模、复原场景、多媒体影像与互动展项</strong>，不套用历史文物的断代、定级与“文物”称谓。</li>
+      <li>除馆方或主管部门另有正式定级外，本说明卡不把标本称为“文物”，也不把媒体俗称的“镇馆之宝”改写为官方定级。</li>
+      <li>仿真骨架（如 24 米蓝鲸）为玻璃钢模型，不是真实鲸骨、不是化石，禁止写成“骨骼标本 / 鲸骨化石”。</li>
+    </ul>
+    <div class="noimg">无可靠单件图：无可靠官方单件图片；本卡不使用相似图、AI 图或复原图冒充原件，也不将媒体现场图标注为单件官方藏品图。</div>
+  </section>
+
+  <section class="block" data-exh-section="visit">
+    <h2>开放与参观决策（待核字段未写死）</h2>
+    <table>
+      <thead><tr><th>字段</th><th>底稿记录</th><th>状态 / 依据</th></tr></thead>
+      <tbody>
+        <tr><td>开放时间</td><td>年报：9:00–16:30，周一闭馆；新华网 2025-04-28：旺季 9:00–17:00（16:30 停止售票），淡季 9:00–16:30（16:00 停止售票），周一闭馆</td><td>B 级 [S1][S6]；淡旺季分界与当日时段待官方购票页 / 公众号复核</td></tr>
+        <tr><td>预约方式</td><td>年报与新华网：目前无需预约，可现场购票，或在“国家动物博物馆”微信公众号线上购票</td><td>B 级 [S1][S6]；当日购票通道与是否限流待核</td></tr>
+        <tr><td>收费</td><td>年报：非免费开放；媒体一致记录成人门票 40 元 / 人，半价票 20 元 / 人；4D 电影票 20 元 / 人（无优惠，第三方整理，待官方复核）</td><td>收费事实 A 级 [S1]；票价条目 C 级 [S7][S8]</td></tr>
+        <tr><td>临时闭馆与电梯</td><td>2026-09-14 至 09-21、2026-10-12 至 10-19 分阶段临时闭馆；10-20 至 10-30 电梯调试期间电梯不可用；周一常规闭馆（法定节假日除外）</td><td>B 级 [S5]；为 9–10 月事项，不代表 12 月当日状态</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">适合人群：亲子自然观察、动物学 / 演化科普、濒危物种保护主题观众；展厅以标本观察与场景讲解为主。不适合：寻找出土古生物化石陈列、历史文物器物展示的观众（本次检索未见化石陈列官方记录）。媒体攻略口径建议时长约 2–3 小时；4D 影院视排期加入。[S8]</p>
+  </section>
+
+  <section class="block" data-exh-section="units">
+    <h2>单元看点 · 常设展厅框架（楼层归属待现场平面图复核）</h2>
+    <p class="muted">楼层归属依据动物所官网转载光明日报 / 新华社报道 [S2][S3] 与北京旅游网整理 [S13]；官方未取得逐厅平面图，楼层与展厅在位状态需对照现场说明牌复核。</p>
+    <table>
+      <thead><tr><th>#</th><th>展厅（官方名称）</th><th>楼层（待核）</th><th>展示主线</th><th>展品性质要点</th><th>来源</th></tr></thead>
+      <tbody id="hallRows"></tbody>
+    </table>
+    <h3>大厅序厅锚点（进入展示馆首先看到的展项）</h3>
+    <ul class="compact">
+      <li><strong>24 米蓝鲸仿真骨架（模型，非真实骨骼标本）：</strong>中央大厅空中悬挂；科学网 / 中国科学报明确为玻璃钢材料制成的蓝鲸仿真骨架，长 24 米；蓝鲸为已知地球上体型最大的哺乳动物，成年可超过 30 米。不得写成真实鲸骨标本或化石。[S11][S12]</li>
+      <li><strong>12 米布氏鲸标本及几种海豚标本：</strong>大厅地面 / 蓝色背景展区；央视、新华社记“从毫米大小的虱子到 12 米长的布氏鲸”。布氏鲸展品标本类型（剥制或骨骼）官方说明牌层面本次未取得逐件确认，记为标本（类型待核）。[S3][S16][S12]</li>
+      <li><strong>亚洲象剥制标本：</strong>2009 年开馆报道记进门右手边为陆地体型最大动物亚洲象标本；与空中蓝鲸形成海陆体型对照。现存状态与标本类型待现场核对。[S19]</li>
+    </ul>
+  </section>
+
+  <section class="block" data-exh-section="artifacts">
+    <h2>关联文物（展项与线索分层 · 已核实正式卡 / 权威线索卡 / 名录缺口台账）</h2>
+    <p class="muted">本馆无公开逐件标本名录；以下正式卡为展厅级访谈 / 媒体证据支撑，线索卡证据不足、待补官方确认后再升格。群像带过项以短表呈现，不单独成卡。本馆展品为动物标本、模型与场景，不套用历史文物称谓。</p>
+
+    <section class="block" id="judgment-anchor" style="box-shadow:none">
+      <h2>三类判断 · 镇展锚（重点锚点）</h2>
+      <p class="muted">本馆无官方“镇馆之宝”定级；以下“镇展锚”为展厅记忆点与馆方访谈重点标本判断，不替官方排名。</p>
+      <ul class="compact">
+        <li><strong>白鱀豚 + 长江江豚展柜：</strong>濒危物种保护实证，馆方访谈重点（A001）。</li>
+        <li><strong>大熊猫“良良”标本：</strong>繁育史故事完整，公众认知度高（A002）。</li>
+        <li><strong>24 米蓝鲸仿真骨架：</strong>序厅尺度锚点；必须标注“模型”（A003）。</li>
+        <li><strong>鸟类展厅标本群 + 生态景窗：</strong>类群规模与栖息地场景结合（A004）。</li>
+      </ul>
+    </section>
+
+    <div class="card-list" id="formalCards"></div>
+
+    <section class="block" id="judgment-surprise" style="box-shadow:none">
+      <h2>三类判断 · 惊喜出圈 / 值得单拎</h2>
+      <ul class="compact">
+        <li><strong>受损蛇类标本的科研史故事（线索 C1）：</strong>莽山原矛头蝮发现者陈远辉为寻蛇种被咬伤致中指残疾；标本受损事件使科研史与文明观展成为话题。是否回展待核，回展后可单拎。[S27][S30]</li>
+        <li><strong>1957 年朱鹮“功勋标本”：</strong>临展首展、改变朱鹮命运的标本线索；临展已结束，回归常设后再单列。[S15][S23]</li>
+        <li><strong>凤头麦鸡早期鸟类标本（A004）：</strong>约 152 年采集史的科研史线索；在位状态待核。[S3]</li>
+        <li><strong>蓝鲸模型与真实鲸豚标本的对照认知：</strong>纠正“空中骨架是真骨 / 化石”的常见误解，是适合讲解的反差知识点（A003）。[S11][S12]</li>
+      </ul>
+    </section>
+
+    <section class="block" id="judgment-group" style="box-shadow:none">
+      <h2>三类判断 · 群像带过（不单独成卡）</h2>
+      <table>
+        <thead><tr><th>#</th><th>群像展项</th><th>所在展厅（待核）</th><th>科普要点</th><th>展品性质</th><th>来源</th></tr></thead>
+        <tbody id="groupRows"></tbody>
+      </table>
+    </section>
+
+    <section class="block" style="box-shadow:none">
+      <h2>线索卡（证据不足，待补官方确认后再升格）</h2>
+      <div class="card-list" id="clueCards"></div>
+    </section>
+
+    <section class="block" id="coverageLedger" style="box-shadow:none">
+      <h2>覆盖台账</h2>
+      <table>
+        <thead><tr><th>指标</th><th>数值 / 说明</th><th>来源与状态</th></tr></thead>
+        <tbody>
+          <tr><td>官方总展出标本数</td><td>6500 余件（套）（2021 馆长访谈 / 年报）；另有约 6800 号（件）2025 新华网口径</td><td>[S2][S1][S6]；两套口径并存，最新官方总数待核。总量不等于已核展品数</td></tr>
+          <tr><td>馆藏标本总数</td><td>约 890 余万号（不对外开放）</td><td>[S2][S3]</td></tr>
+          <tr><td>已具名并写入本底稿的展项</td><td>11 项（重点锚点 4 项 + 群像 7 组）</td><td>本底稿统计</td></tr>
+          <tr><td>已写正式卡（可独立成卡）的展项</td><td>4 项（A001–A004）</td><td>本底稿统计</td></tr>
+          <tr><td>线索条目</td><td>6 条（C1–C6）</td><td>本底稿统计</td></tr>
+          <tr><td>未取得名录原因</td><td>未检索到馆方公开的逐件标本清单（编号、学名、采集地、标本类型、在位展柜）；官网 nzmc.ioz.ac.cn 本次抓取失败；公众号历史推送需客户端查看；馆藏标本楼不对外开放</td><td>待补路径见“核查与来源”页待核清单</td></tr>
+        </tbody>
+      </table>
+      <h3>为 0 的类别说明</h3>
+      <ul class="compact">
+        <li><strong>官方定级“镇馆之宝”：0 件。</strong>年报质量等级为未定级，馆方未公布文物式定级标本；媒体“镇馆之宝”称谓仅作访谈背景引用。[S1]</li>
+        <li><strong>出土化石 / 考古文物类展品：0 件（本次检索范围内）。</strong>本馆以现生动物标本、模型与场景为主；未见古生物化石陈列官方记录。</li>
+        <li><strong>已取得官方逐件名录的展品：0 件。</strong>无公开编号清单，重点条目均为展厅级访谈 / 媒体证据支撑。</li>
+      </ul>
+    </section>
+  </section>
+
+  <section class="block" data-exh-section="status">
+    <h2>状态来源 · 当前状态、历史临展档案、机构边界</h2>
+
+    <section class="block" style="box-shadow:none">
+      <h2>当前状态判断（谨慎口径）</h2>
+      <ul class="compact">
+        <li><strong>常设展厅：</strong>9 个固定展厅为常设结构；2021 年以来未见整体撤改官方公告；逐厅最新陈列与标本在位状态未取得官方名录，记为常设 / 待核。[S2]</li>
+        <li><strong>交流展厅当前临展：</strong>截至核验日，未取得当日在展临展的官方确认；已核实的两个近期临展均已结束（见历史档案），不得写成在展。</li>
+      </ul>
+    </section>
+
+    <section class="block hist">
+      <h3>历史临展：“江海潮涌 渔韵千秋”中国渔文化展（已结束）</h3>
+      <p><strong>展期：</strong>2026-02-06 开幕；本地宝汇编记展期至 2026-04-30。[S14][S22]</p>
+      <p><strong>地点：</strong>国家动物博物馆地下一层交流展厅。[S14]</p>
+      <p><strong>主办 / 承办：</strong>中国渔业互保协会与中科院动物研究所联合主办，国家动物博物馆承办，北京市水产技术推广站等三十余家机构协办。[S14]</p>
+      <p><strong>展品构成：</strong>50 余件鱼类剥制标本、20 余件无脊椎动物标本、十余种（品种）活体鱼类，搭配 50 余件特色渔文化展品；覆盖黑龙江、黄河、长江、珠江四大淡水水系及东海、南海、黄渤海与京城地域。[S14]</p>
+      <p><strong>当前状态：</strong>已结束（展期截至 2026-04-30 口径）；活体鱼与临展文化展品应已撤展；不列入 2026-12-26 在展清单。<strong>待核：</strong>是否有延期；撤展后交流展厅现状。</p>
+    </section>
+
+    <section class="block hist">
+      <h3>历史临展：“朱鹮和它的朋友圈”朱鹮主题科普展（已结束）</h3>
+      <p><strong>展期：</strong>2026-07-30 开展；媒体汇编记截至 2026-12-06；2026-11-25 在馆内召开总结会。[S15][S23][S24]</p>
+      <p><strong>地点：</strong>地下一层交流展厅；展览面积约 500 平方米，11–12 个主题分区。[S15][S23]</p>
+      <p><strong>主办 / 承办：</strong>中国绿化基金会、荷兰皇家菲仕兰、中科院动物研究所主办，国家动物博物馆承办。[S24]</p>
+      <p><strong>展品与亮点：</strong>1957 年朱鹮“功勋标本”首次面向公众展出；刘荫增科考队凭该标本线索锁定陕西洋县；历时三年、跋涉 5 万余公里，1981 年在洋县姚家沟发现当时全球仅存的 7 只野生朱鹮。同展展出黑脸琵鹭、苍鹭、东方白鹳及秦岭大熊猫、金丝猴等“朋友圈”物种；设配对游戏、羽色转盘、喙部触感体验、手工活动等互动。[S15]</p>
+      <p><strong>种群背景：</strong>朱鹮由 1981 年 7 只恢复至全球种群逾 1.2 万只（2026 年媒体口径）；2026 年为朱鹮重新发现 45 周年。[S23]</p>
+      <p><strong>当前状态：</strong>已结束（截至 2026-12-06 口径；11-25 已开总结会）；1957 年朱鹮标本应已撤入馆藏，是否回鸟类展厅常规展出待核。<strong>边界提示：</strong>该“功勋标本”为临展展品线索，不写入常设重点卡，除非现场确认其回归常设陈列。</p>
+    </section>
+
+    <section class="block hist">
+      <h3>不在本馆展出的联合特展（避免地点误写）</h3>
+      <p>“深渊海怪——深海生命与新物种特展”由国家自然博物馆、国家海洋博物馆、国家动物博物馆共同发起 / 主办，<strong>展览地点为国家海洋博物馆（天津，三楼东侧高端临展厅）</strong>，展期 2026-12-16 至 2027-10-11；不在北京本馆交流展厅展出。本馆仅为主办单位之一，行程页不得将其列为馆内临展。[S25][S26]</p>
+    </section>
+  </section>
+</section>
+
+<!-- ===================== 博物馆各馆组 ===================== -->
+<section data-panel="museum:overview" data-view="museum" id="musPanelOverview" hidden>
+  <div class="cover">
+    <span class="kicker">博物馆各馆 · 馆况总览</span>
+    <h1>馆况总览</h1>
+  </div>
+  <section class="block">
+    <h2>官方名称与隶属</h2>
+    <p><strong>官方注册名称：</strong>中国科学院动物研究所国家动物博物馆；年报登记另记注册名称为“中国科学院动物研究所标本展示馆”，对外称“国家动物博物馆”。[S1]</p>
+    <p><strong>隶属机构：</strong>中国科学院动物研究所；性质为其他行业国有博物馆，题材类型自然科技，质量等级未定级。[S1][S2]</p>
+    <p><strong>馆址：</strong>北京市朝阳区北辰西路 1 号院 5 号（中科院奥运科技园区），邮编 100101。[S1][S4]</p>
+    <p><strong>联系电话：</strong>010-64806899（参观咨询）。[S1][S5]</p>
+    <p><strong>登记官网：</strong>http://nzmc.ioz.ac.cn（本次抓取失败，待核）；公众号 nzmc_ioz（中科院动物所国家动物博物馆）。[S1]</p>
+    <p><strong>首次开放：</strong>2009-05-17。[S1]</p>
+  </section>
+  <section class="block">
+    <h2>沿革（科普事实，非文物叙事）</h2>
+    <ul class="compact">
+      <li>馆藏标本基础可追溯至 1868 年法国传教士韩伯禄（P. M. Heude）在上海创建的徐家汇博物馆（震旦博物院系统）；后接收原震旦博物院、静生生物调查所、北平研究院动物学研究所、中央研究院自然历史博物馆及故宫博物院等机构所属动物标本。[S2][S9]</li>
+      <li>动物研究所前身包括 1928 年静生生物调查所、1929 年北平研究院动物学研究所、1930 年中央研究院动物研究所；1957 年成立中科院动物所标本馆；2009-05-17 标本展示馆对外开放。[S1][S10]</li>
+      <li>标本馆现为国家动物标本资源库（2019 年经科技部、财政部批准认定的国家科技资源共享服务平台之一），主库依托动物研究所；标本楼集中在独立建筑内，分鱼类及两栖爬行类、无脊椎、兽类、鸟类、昆虫、标本数字化等分馆，不向公众开放参观。[S2][S9]</li>
+    </ul>
+  </section>
+  <section class="block">
+    <h2>机构边界（避免混藏 / 混名）</h2>
+    <ul class="compact">
+      <li><strong>馆藏标本楼 ≠ 参观展厅：</strong>890 余万号馆藏位于不对外开放的标本资源库；公众可看到的是展示馆内约 6500 件（套）展出标本。[S2][S9]</li>
+      <li><strong>本馆 ≠ 北京动物园、国家自然博物馆、国家海洋博物馆：</strong>本馆为动物标本专业展示馆；天津“深渊海怪”特展由三馆联合主办但展出国为国家海洋博物馆。[S25]</li>
+      <li><strong>标本 ≠ 文物：</strong>年报“珍贵文物数量”字段为空；除主管部门另有登记外，展品不称“文物”。[S1]</li>
+      <li><strong>“镇馆之宝”为媒体 / 访谈称谓：</strong>馆方未定级；本说明卡区分“馆方访谈重点标本（镇展锚）”“媒体出圈条目”“群像展柜”。</li>
+    </ul>
+  </section>
+</section>
+
+<section data-panel="museum:floors" data-view="museum" id="musPanelFloors" hidden>
+  <div class="cover">
+    <span class="kicker">博物馆各馆 · 楼层与展厅</span>
+    <h1>楼层与展厅（常设框架 / 当日在位状态待核）</h1>
+    <p class="muted">官方未取得逐厅平面图；楼层归属以 2021 年官方转载报道为基础，需对照现场说明牌与平面图复核。</p>
+  </div>
+  <section class="block">
+    <table>
+      <thead><tr><th>#</th><th>展厅（官方名称）</th><th>楼层（待核）</th><th>展示主线</th><th>展品性质要点</th><th>来源</th></tr></thead>
+      <tbody id="hallRowsMus"></tbody>
+    </table>
+  </section>
+</section>
+
+<section data-panel="museum:anchors" data-view="museum" id="musPanelAnchors" hidden>
+  <div class="cover">
+    <span class="kicker">博物馆各馆 · 重点展项与群像</span>
+    <h1>重点展项与群像</h1>
+    <p class="muted">正式卡点击打开详情弹层（看见 → 证明 / 科普价值 → 真复与展示性质 → 行程关联 → 来源）；线索卡标注已知事实、缺项、原因与现场动作。</p>
+  </div>
+  <section class="block" id="anchorSection">
+    <h2>重点锚点卡</h2>
+    <div class="card-list" id="formalCardsMus"></div>
+  </section>
+  <section class="block">
+    <h2>群像带过</h2>
+    <table>
+      <thead><tr><th>#</th><th>群像展项</th><th>所在展厅（待核）</th><th>科普要点</th><th>展品性质</th><th>来源</th></tr></thead>
+      <tbody id="groupRowsMus"></tbody>
+    </table>
+  </section>
+  <section class="block">
+    <h2>线索卡</h2>
+    <div class="card-list" id="clueCardsMus"></div>
+  </section>
+</section>
+
+<section data-panel="museum:route" data-view="museum" id="musPanelRoute" hidden>
+  <div class="cover">
+    <span class="kicker">博物馆各馆 · 参观动线与避坑</span>
+    <h1>参观动线与避坑</h1>
+  </div>
+  <section class="block" id="route-plan">
+    <h2>动线建议（基于现有展厅框架，待现场复核）</h2>
+    <h3>标准版</h3>
+    <ul class="compact">
+      <li>大厅序厅（蓝鲸模型 → 布氏鲸 / 海豚线索）→ 地下一层（进化、无脊椎、国门生物安全、影院 / 交流展厅）→ 一层（濒危动物、鸟类）→ 二层（动物与人、昆虫、蝴蝶）→ 三层所史厅（视开放安排）。</li>
+    </ul>
+    <h3>亲子精简线（极限压缩版）</h3>
+    <ul class="compact">
+      <li>大厅鲸豚锚点 → 一层濒危动物 + 鸟类景窗 → 二层昆虫 / 蝴蝶；4D 影院视排期加入。</li>
+    </ul>
+    <p class="muted">未知停留时长：本卡不写官方参观时长；媒体攻略口径约 2–3 小时，4D 影院视排期加入。[S8] 建议按现场展厅规模预留，未获官方时长。</p>
+  </section>
+  <section class="block" id="pitfalls">
+    <h2>避坑 / 扑空提示</h2>
+    <ul class="compact">
+      <li>不要把蓝鲸仿真骨架写成真实鲸骨或化石；不要把白鱀豚标本写成“淇淇”。</li>
+      <li>不要把已结束的渔文化展、朱鹮展列为当前在展；不要把天津“深渊海怪”特展写成本馆内展览。</li>
+      <li>标本禁止触摸；临展活体鱼已随展结束撤除；触摸标本后需注意洗手（防腐处理提示）。[S29]</li>
+      <li>票价、4D 排期与禁忌、电梯状态、当日开放时段在现场 / 官方购票页与公众号复核；第三方汇编（C 级）不能单独支撑在展、票价或开放状态。</li>
+    </ul>
+  </section>
+</section>
+
+<section data-panel="museum:preference" data-view="museum" id="musPanelPreference" hidden>
+  <div class="cover">
+    <span class="kicker">博物馆各馆 · 偏好与现场动作</span>
+    <h1>偏好与现场动作</h1>
+  </div>
+  <section class="block" id="preference">
+    <h2>偏好档（无历史偏好记录，待确认）</h2>
+    <table>
+      <thead><tr><th>维度</th><th>当前状态</th></tr></thead>
+      <tbody>
+        <tr><td>偏好门类</td><td>待确认；本馆主线为现生动物标本、模型与栖息地场景，非出土化石 / 历史文物器物。</td></tr>
+        <tr><td>已看馆 / 展</td><td>待确认。</td></tr>
+        <tr><td>明确不喜欢</td><td>待确认。</td></tr>
+        <tr><td>体力 / 时间约束</td><td>待确认；可选标准版或亲子精简线（见“参观动线与避坑”）。</td></tr>
+        <tr><td>当前行程联动</td><td>待确认；本卡不臆测亲子或异地行程；行程关联仅在具体展项详情内区分直接馆藏关联、现场观展对照与知识对照。</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="block">
+    <h2>待核清单与现场动作</h2>
+    <h3>开放与票务（行前必核）</h3>
+    <ul class="compact">
+      <li>打开微信公众号 nzmc_ioz（中科院动物所国家动物博物馆），核对 2026-12-26 当日是否开放、停止售票 / 入场时间、是否限流或需线上购票。[S1]</li>
+      <li>核对成人票、半价票适用人群（学生、老人、教师、军人等）与 4D 影院票价、影片、禁忌提示；第三方票价口径需以官方购票页为准。[S7][S8]</li>
+      <li>核对元旦前后（2027-01-01 至 01-03）开放安排；周一闭馆规则与法定节假日例外。[S5]</li>
+      <li>电梯当前是否可用（2026 年 10 月曾处调试阶段）；无障碍通行安排。[S5]</li>
+    </ul>
+    <h3>陈列与标本（现场核对动作）</h3>
+    <ul class="compact">
+      <li>逐厅拍摄说明牌：展厅全称、标本中文名 / 学名、标本类型（剥制 / 骨骼 / 浸制 / 模型）、采集地、年代、保护级别。</li>
+      <li>核对 A001 白鱀豚 / 江豚展柜在位状态、标签；确认白鱀豚标本不等于“淇淇”。</li>
+      <li>核对 A002 良良标本所在展厅、展柜完整标签（出生、逝世、来源、制作单位）。</li>
+      <li>核对 A003 蓝鲸骨架说明牌是否标注“玻璃钢模型 / 仿真骨架”；核对大厅布氏鲸、海豚标本类型。</li>
+      <li>核对 C1 两件蛇类标本是否已修复回展；若未回展，不在导览中安排寻找。</li>
+      <li>交流（流动）展厅当日临展标题、展期、展品构成与是否另收费；确认渔文化展、朱鹮展确已撤展。</li>
+      <li>所史厅（三层）开放时段、是否对散客开放、讲解安排。</li>
+    </ul>
+    <h3>数据口径（需馆方资料确认）</h3>
+    <ul class="compact">
+      <li>最新对外展出标本总数（6500 件（套）与约 6800 号（件）两套口径统一）。[S1][S2][S6]</li>
+      <li>鸟类、蝴蝶、昆虫展厅最新种数；凤头麦鸡标本是否仍展出。[S3][S11]</li>
+      <li>官方逐件名录（编号、学名、标本类型、展柜）是否可通过标本资源库或馆方科普部门申请获取。</li>
+    </ul>
+  </section>
+</section>
+
+<section data-panel="museum:verify" data-view="museum" id="musPanelVerify" hidden>
+  <div class="cover">
+    <span class="kicker">博物馆各馆 · 核查与来源</span>
+    <h1>核查与来源</h1>
+  </div>
+  <section class="block" id="sourceStats">
+    <h2>来源统计（口径分开）</h2>
+    <p>来源记录数：<strong>30</strong>；唯一 URL 数：<strong>30</strong>；A 级唯一来源：<strong>10</strong>、B 级：<strong>12</strong>、C 级：<strong>8</strong>；文内引用次数（正文实质标签口径）：<strong>174</strong>。</p>
+    <p class="muted">校验报告保留差异：JSON / 全文件口径为 176，正文实质标签口径为 174；差异 2 处来自来源编号区间说明，<strong>区间说明不是两次独立事实引用</strong>。以最后来源清单之前的正文标签复核为准。唯一来源按 URL / 来源记录去重；同一来源在正文多次出现只计一次唯一来源，文内引用次数可重复计数。</p>
+  </section>
+  <section class="block">
+    <div class="noimg">无可靠单件图：无可靠官方单件图片；本卡不使用相似图、AI 图或复原图冒充原件，也不将媒体现场图标注为单件官方藏品图。本次检索未保存任何可授权使用的标本 / 展厅图片字节。</div>
+    <h2>来源表</h2>
+    <table class="source-table">
+      <thead><tr><th>等级</th><th>机构</th><th>标题 / 日期</th><th>核验日</th><th>URL</th><th>支撑字段</th></tr></thead>
+      <tbody id="sourceRows"></tbody>
+    </table>
+  </section>
+  <section class="block">
+    <h2>机构边界与待核汇总</h2>
+    <ul class="compact">
+      <li>馆藏标本楼（国家动物标本资源库，约 890 余万号）不对外开放；与公众参观的展示馆（约 6500 件（套）展出标本）区分。[S2][S9]</li>
+      <li>本馆为动物标本专业展示馆，不等同于北京动物园、国家自然博物馆、国家海洋博物馆。</li>
+      <li>待核：官网当日可访问性与逐件名录；当日开放时段、限流、购票通道、电梯与 4D 影院运行；交流展厅当日临展；大厅鲸豚、亚洲象标本类型与在位状态；展出标本总数两套口径统一。</li>
+    </ul>
+  </section>
+</section>
+
+<a class="backtop" href="#top">回到顶部</a>
+</main>
+
+<a id="fabHome" class="back-home back-home-fab" href="./index.html" aria-label="返回博物馆汇总页">← 汇总页</a>
+
+<!-- ===================== 弹层 ===================== -->
+<div class="modal" id="artifactModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <button id="modalClose" aria-label="关闭">×</button>
+    <h2 id="modalTitle"></h2>
+    <div class="modal-meta" id="modalMeta"></div>
+    <div class="modal-block"><h3>看见</h3><p id="modalSee"></p></div>
+    <div class="modal-block"><h3>证明 / 科普价值</h3><p id="modalProve"></p></div>
+    <div class="modal-block"><h3>真复 / 展示性质与状态</h3><p id="modalRepro"></p></div>
+    <div class="modal-block"><h3>行程关联</h3><p id="modalTravel"></p></div>
+    <div class="modal-block"><h3>来源</h3><p id="modalSources"></p></div>
+    <div class="modal-tools">
+      <button id="modalPrev" type="button">‹ 上一件</button>
+      <button id="modalNext" type="button">下一件 ›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ---------- 数据 ---------- */
+var HALLS = [
+  ["1","动物多样性与进化展厅","地下一层","各类群动物主要特征与演化历程；生命进化时代雕塑（古生代—中生代—新生代）","标本 + 进化雕塑 / 模型 + 图文与多媒体","[S2][S11][S12]"],
+  ["2","无脊椎动物展厅","地下一层","珊瑚、贝壳、蚯蚓、蜘蛛等无脊椎代表类群","多为浸制 / 剥制 / 外壳标本；群像陈列","[S2][S11]"],
+  ["3","国门生物安全展厅","地下一层","外来入侵物种、检疫与生物安全科普","标本、图文、互动展项（具体在位展品待核）","[S2]"],
+  ["4","交流（流动）展厅","地下一层","轮换临展；2026 年先后有渔文化展、朱鹮主题展，均已结束","临展标本 + 文化展品 + 活体（仅渔文化展曾有活体鱼）","[S2][S14][S15]"],
+  ["5","濒危动物展厅","一层","濒危 / 极危哺乳动物：白鱀豚、长江江豚、中华穿山甲、长臂猿、藏羚羊、雪豹、云豹、金猫、林麝、白头叶猴等；蛇类警示展区","剥制标本为主；含骨骼标本；生态景窗复原场景","[S2][S3][S16]"],
+  ["6","鸟类展厅","一层","我国特有鸟类、珍稀鸟类与鸟类多样性；展出鸟类标本 500 余种（2021 年口径）；湿地、海洋、高原三类鸟类生活场景景窗，配鸟鸣音效","剥制标本 + 生态复原场景 + 音效 / 多媒体","[S2][S3][S11]"],
+  ["7","动物与人展厅（人与动物展厅）","二层","动物与人类文化、利用、保护关系","标本、模型、图文（具体展品待核）","[S2][S13]"],
+  ["8","昆虫展厅","二层","昆虫纲（动物界最大类群）微观世界","昆虫针插标本为主；群像陈列","[S2][S3]"],
+  ["9","蝴蝶展厅","二层","蝴蝶多样性；2009 年资料记 2500 种蝴蝶悬吊陈列，配投影营造飞舞效果","蝴蝶标本 + 投影多媒体场景","[S11]；种数为旧口径，待核"],
+  ["10","中科院党员教育基地（所史厅，“信念·传承·奋斗”党员主题教育基地）","三层","动物所发展史、老一辈科学家事迹、珍贵标本、科学家手迹与文献档案；约 150 平方米，2019 年改造开放","史迹文献 + 历史标本 + 图文；常规非团队时段开放安排待核","[S17][S18]"],
+  ["11","4D 动感影院","地下一层","动物题材影片；现场模拟闪电、烟雾、雪花、气味及座椅下坠、震动、喷风、喷水等特效","多媒体影像展项，非标本","[S11]；影片排期与票价待核"]
+];
+
+var GROUPS = [
+  ["G1","中华穿山甲、长臂猿、藏羚羊等珍稀哺乳动物群像","濒危动物展厅","我国珍稀兽类代表类群；保护级别与栖息地讲解","剥制标本为主","[S3]"],
+  ["G2","雪豹、云豹、金猫、林麝、白头叶猴等","濒危动物展厅","食肉目 / 有蹄类 / 灵长类多样性；濒危与极危状态","剥制标本（待核）","[S16]"],
+  ["G3","无脊椎动物：珊瑚、贝壳、蚯蚓、蜘蛛等","无脊椎动物展厅","无脊椎动物形态与类群多样性；小型隐蔽类群观察","外壳 / 浸制 / 剥制标本混合，待说明牌区分","[S11][S2]"],
+  ["G4","昆虫针插标本群","昆虫展厅","昆虫纲为动物界最大类群；形态分类观察","针插标本","[S2][S3]"],
+  ["G5","蝴蝶标本悬吊群 + 投影飞舞场景","蝴蝶展厅","蝴蝶多样性与色彩；旧资料记 2500 种（待核）","蝴蝶标本 + 投影多媒体","[S11]"],
+  ["G6","大厅布氏鲸（约 12 米）及海豚标本","大厅序厅","大型鲸类与海豚体型对照；鲸豚多样性","标本，类型（剥制 / 骨骼）待核","[S3][S16]"],
+  ["G7","所史厅：秉志等科学家手迹、文献档案与历史标本","三层党员教育基地","动物所学术史、科学家精神；约 150 平方米，2019 年改造","史迹文献 + 历史标本 + 图文","[S17][S18]"]
+];
+
+var CARDS = {
+  A001: {
+    name:"白鱀豚 + 长江江豚独立展柜（濒危动物展厅入口，馆方访谈重点标本）",
+    meta:"标本 · 常设 / 待核 · 证据等级 混合 · [S2][S3][S16]",
+    see:"一层濒危动物展厅入口独立展柜，一大一小、一黑一白两件标本；白色大型为白鱀豚（“长江女神”），黑色小型为长江江豚（“长江的微笑”）。[S2][S3]",
+    prove:"白鱀豚被 IUCN 红色名录评估为极危级；我国科学家已宣布其功能性灭绝；2002-07-14 人工饲养个体“淇淇”逝世。标本印证物种衰退与时代变迁，是长江生态与濒危物种保护的实证教具。该白鱀豚标本制作于 20 世纪 50 年代；由安徽渔民捕鱼误捕，先送中科院水生生物研究所（武汉）研究，后赠予中科院动物所。江豚与白鱀豚同框，可用于对比两种长江鲸类的体型、体色与识别特征。[S2][S3]",
+    repro:"两件均为真实剥制标本（馆方报道口径“动物标本”）；置于独立玻璃展柜。白鱀豚不是“淇淇”标本；“淇淇”藏于水生生物研究所体系。馆藏另保存两号上世纪白鱀豚头骨骨骼标本（在标本资源库，不对外展出）。状态：标本在位展柜、标签学名与采集信息需现场核对；2026 年是否仍为独立展柜陈列待核。[S2][S16]",
+    travel:"一层濒危动物展厅第一记忆点；适合作为兽类 / 鲸类保护讲解起点；与大厅布氏鲸、海豚标本（序厅锚点）组成鲸豚观察线索。属现场观展对照与同馆馆藏关联。",
+    sources:"[S2] 动物所官网转载光明日报（含馆长张劲硕访谈）；[S3] 动物所官网转载新华社 / 央视；[S16] 动物所官网转载科普报道（头骨标本线索）。"
+  },
+  A002: {
+    name:"大熊猫“良良”剥制标本（馆方访谈重点标本）",
+    meta:"标本 · 常设 / 待核 · 证据等级 混合 · [S20][S21]",
+    see:"馆方展区内的大熊猫剥制标本；央视《科学动物园·馆长说》专题将其列为参观第一站重点。[S20]",
+    prove:"“良良”1986 年出生；在北京动物园饲养员王万民驯养下，1992 年成为世界上第一只在人工饲养条件下自然配种的雄性大熊猫，破解当时“仅野外大熊猫能自然配种”的难题；其后代谱系与大熊猫迁地保护相关。科普落点：圈养大熊猫繁殖史、迁地保护与动物繁育科学；不是单纯“珍稀动物外形展示”。[S20][S21]",
+    repro:"真实大熊猫剥制标本；制作故事由标本制作人员在电视节目中讲述。[S21] 标本具体所在展厅、展柜标签与出生 / 逝世年份完整信息本次未在官方页面逐字取得，记为待核。称谓边界：“中国功勋大熊猫”为节目 / 媒体表述；本卡写作“功勋繁殖个体大熊猫良良标本”，不写成官方授予的文物或标本定级称号。",
+    travel:"亲子与大熊猫主题观众的高关注条目；可衔接濒危动物展厅其他兽类保护故事。属同馆馆藏关联。",
+    sources:"[S20] 央视网 2024-12-02《科学动物园》；[S21] 网易转载北京卫视《博物馆之城》（标本制作背景）。出生年份两来源需以官方标签复核。"
+  },
+  A003: {
+    name:"24 米蓝鲸仿真骨架（大厅序厅模型锚点；非真实骨骼）",
+    meta:"模型 · 常设 / 待核 · 证据等级 混合 · [S11][S12][S2]",
+    see:"中央大厅空中横向悬挂的巨大骨架；观众进入展示馆首先看到。[S2][S12]",
+    prove:"蓝鲸是已知地球上体型最大的哺乳动物，成年体长可超过 30 米；该 24 米骨架用于直观呈现大型鲸类的体型尺度与骨骼结构。[S11]",
+    repro:"玻璃钢仿真骨架模型，不是真实鲸骨、不是化石；科学网（转中国科学报）明确材料与“仿真”性质。[S11][S12] 写作时禁止出现“蓝鲸骨骼标本 / 鲸骨化石”等表述。待核：模型材质说明牌、是否标注“模型”字样、大厅配套海豚 / 鲸类标本类型，现场核对。",
+    travel:"序厅拍照与体型认知锚点；下接大厅布氏鲸、海豚标本线索与地下一层进化展厅。属现场观展对照。",
+    sources:"[S11] 科学网 / 动物所官网 2009 开馆资料；[S12] 中国国家地理专栏（旁证模型性质）；[S2] 位置与悬挂场景。"
+  },
+  A004: {
+    name:"鸟类展厅 500 余种鸟类标本群像 + 三类生态景窗",
+    meta:"复原场景 + 剥制标本 · 常设 / 待核 · 证据等级 混合 · [S3][S11][S2]",
+    see:"一层鸟类展厅展柜群与湿地、海洋、高原三类鸟类生活场景景窗；标本置于复原栖息地布景中，配流水、波浪与鸟鸣音效。[S3][S11]",
+    prove:"2021 年访谈口径：鸟类展厅展出 500 余种标本，约占我国鸟类物种的三分之一；含白鹤（极危）、东方白鹳、朱鹮、棕尾虹雉、绿尾虹雉、马鸡等中国特有或珍稀鸟类。凤头麦鸡标本采自安徽安庆，为中国最早采集的鸟类标本之一，距今约 152 年（2021 年口径），具科研史价值。景窗用于讲解栖息地类型、鸟类适应性特征与迁徙场景。[S3]",
+    repro:"鸟类真实剥制标本 + 复原场景布景与音效；投影 / 多媒体为辅助手段。具体种数、在位标本清单本次未取得。待核：最新鸟类种数、凤头麦鸡标本是否仍展出、各景窗标题与标签。",
+    travel:"一层与濒危动物展厅相邻；适合“兽类—鸟类”自然观察顺序；亲子可按游禽 / 涉禽 / 鸣禽等类群对照观察。属同馆馆藏关联与现场观展对照。",
+    sources:"[S3] 央视 2021-02-01；[S11] 动物所官网 2009-08-18（景窗与音效）；[S2] 展厅名称与数量框架。"
+  }
+};
+
+var CLUES = {
+  C1: {
+    name:"莽山原矛头蝮、舟山眼镜蛇标本（受损撤展待修复）",
+    meta:"线索 · 已撤展 / 待修复 · [S27][S28][S29]",
+    see:"已知事实：一层濒危动物展厅禁猎展示区两件蛇标本——舟山眼镜蛇、莽山原矛头蝮；莽山原矛头蝮为中国特有、国家一级重点保护野生动物（陈远辉捐赠）。2026-08-28 受损：莽山原矛头蝮标本舌头断裂一截、腹部开裂；眼镜蛇头颈与腹部两侧开裂；两件已撤展等待评估修复。[S27][S28][S29]",
+    prove:"能证明：馆方对珍贵野生动物标本的保护与文明观展诉求；莽山原矛头蝮发现者陈远辉为寻蛇种被咬伤、中指终身残疾，构成科研史线索。不能证明：两件标本截至 2026-12-26 已修复回展。[S30]",
+    repro:"线索状态：已撤展 / 待评估修复；未确认回展前不列入常设重点卡。展品性质为剥制标本（类型以现场说明牌为准）。",
+    travel:"无直接行程关联；未回展前不安排现场寻找该两件标本。回展后可作为文明观展与物种保护讲解条目。",
+    sources:"[S27] 动物所官网转载央视蛇标本受损报道；[S28] 央视新闻客户端；[S29] 央广网；[S30] 新京报（科研史）。现场动作：核对是否回展、展柜号与保护级别标签。"
+  },
+  C2: {
+    name:"大厅亚洲象剥制标本现状",
+    meta:"线索 · 待核 · [S19]",
+    see:"已知事实：2009 开馆报道记进门右手边 3 米高亚洲象标本；与空中蓝鲸形成陆地最大动物与海洋最大动物对照陈列思路。[S19]",
+    prove:"能证明：开馆初期序厅陈列设计思路。不能证明：该标本当前在位、标本类型（剥制 / 骨骼）与标签信息。",
+    repro:"线索状态：待核；现存状态与标本类型需现场说明牌核对。",
+    travel:"序厅对照认知的一部分；现场核对后再决定是否纳入讲解。",
+    sources:"[S19] 南海网 2009-05-13 开馆前瞻。现场动作：核对在位状态、标本类型与标签。"
+  },
+  C3: {
+    name:"蝴蝶展厅 2500 种种数口径",
+    meta:"线索 · 待核 · [S11]",
+    see:"已知事实：2009 年动物所官网资料记蝴蝶 2500 种悬吊陈列，配投影营造飞舞效果。[S11]",
+    prove:"能证明：开馆初期蝴蝶陈列规模与多媒体手段。不能证明：当前最新种数与展品是否调整。",
+    repro:"线索状态：旧口径待核；以展厅现场标签为准。展品性质为蝴蝶标本 + 投影多媒体。",
+    travel:"二层蝴蝶展厅观展对照；现场核对最新种数标签。",
+    sources:"[S11] 动物所官网 2009 开馆资料。现场动作：核对最新种数与展品构成。"
+  },
+  C4: {
+    name:"动物与人展厅具体展品清单",
+    meta:"线索 · 待核 · [S2][S13]",
+    see:"已知事实：展厅名称见官方框架（动物与人 / 人与动物展厅，二层）；主线为动物与人类文化、利用、保护关系。[S2][S13]",
+    prove:"能证明：展厅设置与叙事主线。不能证明：官方逐件展品、模型与互动装置清单。",
+    repro:"线索状态：待核；展品性质待现场说明牌区分标本、模型、图文与互动装置。",
+    travel:"二层动线衔接条目；现场补录展品清单后再细化关联。",
+    sources:"[S2] 动物所官网转载报道；[S13] 北京旅游网楼层汇编。现场动作：逐件拍摄说明牌并登记类型。"
+  },
+  C5: {
+    name:"4D 动感影院排期、票价与适龄限制",
+    meta:"线索 · 影像展项 · 待核 · [S11][S8]",
+    see:"已知事实：2009 资料记动物题材影片与座椅特效（闪电、烟雾、雪花、气味、座椅下坠、震动、喷风、喷水等）；第三方记 4D 票 20 元，心脏病 / 高血压老人、孕妇、1 米以下儿童不宜。[S11][S8]",
+    prove:"能证明：影院展项性质为多媒体影像、非标本；座椅特效形式。不能证明：当前影片排期、官方票价、禁忌提示与当日开放状态。",
+    repro:"线索状态：影像展项 / 待核；第三方票价与禁忌须以官方渠道确认。",
+    travel:"视排期加入动线；当日开放状态未确认前不作为必停点。",
+    sources:"[S11] 动物所官网 2009 资料；[S8] 词汇宝第三方汇编（C 级）。现场动作：核对影片排期、票价、禁忌提示与开放状态。"
+  },
+  C6: {
+    name:"所史厅常规开放安排与公众可进入时段",
+    meta:"线索 · 建筑空间 / 史迹 · 待核 · [S17][S18]",
+    see:"已知事实：基地为党员主题教育基地，约 150 平方米；2019 年改造开放；部分活动日向游客开放；展示动物所发展史、老一辈科学家事迹、珍贵标本、手迹与文献档案。[S17][S18]",
+    prove:"能证明：所史厅设置、规模与展示内容方向。不能证明：散客常规时段是否可进入、是否需预约 / 团队讲解、当前陈列内容。",
+    repro:"线索状态：建筑空间与史迹文献展项；开放安排待核。",
+    travel:"三层动线视开放安排加入；未确认开放前不列为必停点。",
+    sources:"[S17] 动物所官网转载中国科学报；[S18] 动物所官网 2022 科学之夜新闻。现场动作：核对开放时段、预约要求与当前陈列。"
+  }
+};
+
+var SOURCES = [
+  ["S1","A","全国博物馆年度报告信息系统（国家文物局主管）","中国科学院动物研究所国家动物博物馆 2024 年年报基础信息","2024 年度年报（页面未标注单日发布日期）","http://nb.ncha.gov.cn/museumdetail.html?msg=100f9d5c5b5c4cabb532d040f02e08e8&nianfen=2024","官方注册名称、隶属举办者、馆址、联系电话、质量等级（未定级）、首次开放日期、藏品总数、开放时间、非免费开放、预约方式、登记官网、公众号、沿革简述、珍贵文物数量字段为空"],
+  ["S2","A","中国科学院动物研究所官网（转载《光明日报》“走进自然科学博物馆”报道，含馆长张劲硕访谈）","【光明日报】来这里感受动物别样的美","2021-01-12","http://www.ioz.ac.cn/gb2018/xwdt/mtsm/202101/t20210112_5854835.html","隶属动物所、馆址、三层半建筑、9 个固定展厅 +1 流动展厅 +1 影院框架、展厅楼层归属与标本数量框架"],
+  ["S3","B","央视新闻（央视网）","探秘国家动物博物馆 走进动物多样性的宝库","2021-02-01","http://m.news.cctv.com/2021/02/01/ARTIFNfFg6336IQ8mjkWUWKN210201.shtml","馆藏 890 余万号、白鱀豚展柜与馆长表述、馆藏另存两号白鱀豚头骨骨骼标本（不对外展出）、鸟类展厅 500 余种"],
+  ["S4","A","中国科学院动物研究所官网","动物研究所 联系我们（地址、邮编、邮箱、电话）","页面未标注发布日期","http://ioz.cas.cn/gb2018/ztjs/","馆址北辰西路 1 号院 5 号、邮编 100101；所方联系电话与博物馆参观电话区分"],
+  ["S5","B","上观新闻（转载国家动物博物馆 2026-09-06 临时闭馆公告）","临时闭馆！国家动物博物馆公告","2026-09-06","http://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1172008&sid=11","分阶段临时闭馆时段、10-20 至 10-30 电梯调试不可用、周一常规闭馆（法定节假日除外）、咨询电话"],
+  ["S6","B","新华网","国家动物博物馆（机构介绍、开放时间、预约方式、展示对象与学科主线）","2025-04-28","http://education.news.cn/20250428/7f1041ece09e414baf3593d9eff14e54/c.html","展示对象、展出标本约 6800 号（件）口径、学科主线、淡旺季开放时间与停止售票时间"],
+  ["S7","C","腾讯新闻（转载北京日报汇编）","藏着近 2000 件猫咪藏品！这里的博物馆实在太有趣了（票价与地址条目）","2026-12-02","https://news.qq.com/rain/a/20261202A08SZX00","成人门票 40 元 / 人、半价优惠人群条目、地址、朱鹮展截至 2026-12-06 口径"],
+  ["S8","C","词汇宝（第三方知识汇编站）","国家动物博物馆（开放时段、票价、4D 电影票与适龄提示汇编）","2026-12-25（页面标注日期；非官方发布）","https://cihuibao.cn/article/show/64769","淡旺季时段分界汇编、门票 40 元 / 半价 20 元、4D 电影票 20 元无优惠、4D 观影禁忌提示"],
+  ["S9","A","中国科学院动物研究所官网（国家动物标本资源库介绍）","国家动物标本资源库","2020-10-09","https://www.ioz.cas.cn/gb2018/sz/kybm/202010/t20201009_5714343.html","资源库 2019 年获批国家科技资源共享服务平台、标本馆历史追溯至 1868 年徐家汇博物馆、接收各机构馆藏；馆藏标本楼不对外开放"],
+  ["S10","A","中国科学院动物研究所官网（2027 年硕士招生目录沿革段）","动物研究所前身机构沿革（静生生物调查所、北平研究院动物所、中央研究院动物所）","2026-09-29","https://www.ioz.ac.cn/gb2018/jy/zsxx/sszs/jzml/202609/t20260929_8287464.html","动物所前身 1928 静生、1929 北平研究院动物所、1930 中央研究院动物所；单位地址"],
+  ["S11","A","中国科学院动物研究所官网（2009 年开馆时期资料，转载中国科学报 / 馆方介绍）","标本宝库（展厅、蓝鲸骨架、景窗、影院与蝴蝶陈列早期资料）","2009-08-18","http://www.ioz.ac.cn/gb2018/xwdt/mtsm/2009/200908/t20090821_2430482.html","大厅亚洲象标本与蓝鲸 24 米骨架对照、楼梯进化时代雕塑、蝴蝶 2500 种悬吊与投影飞舞效果（旧口径）、鸟类景窗与音效"],
+  ["S12","C","中国国家地理网专栏（买国庆）","国家动物博物馆（大厅蓝鲸骨骼模型、标本馆不对外开放专栏图文）","页面未标注发布日期","http://www.dili360.com/author/15668/picture.htm","24 米蓝鲸为骨骼模型（非真实鲸骨）旁证、标本楼收藏与不对外开放、濒危动物长廊群分区印象"],
+  ["S13","C","北京旅游网（VisitBeijing）","北京遛娃博物馆之一——亚洲最大的动物学专业博物馆（楼层与展厅汇编）","2026-01-04","https://www.visitbeijing.com.cn/article/4PoplZobUYx?device=amp","楼层归属汇编、馆藏与展出数量汇编、建筑面积与布展面积汇编"],
+  ["S14","B","中国渔业互保协会官网（临展主办方）","“江海潮涌 渔韵千秋”中国渔文化展将于 2 月 6 日在京启幕","2026-02-05","http://www.cfmi.org.cn/article/660","渔文化展启幕日期、主办 / 承办与协办机构、展品构成、水系与海域覆盖"],
+  ["S15","B","中工网（中华全国总工会）","朱鹮主题科普展探索社会力量参与生物多样性保护新路径","2026-11-27","https://www.workercn.cn/c/2026-11-27/8951508.shtml","朱鹮展面积与主题分区、1957 功勋标本首展、科考线索叙述、朋友圈物种与互动形式"],
+  ["S16","A","中国科学院动物研究所官网（转载科普报道）","博物馆奇妙之旅丨走！真相就在国家动物博物馆","2021-01-13","https://ioz.cas.cn/kxcbb/kpjcsp/202101/t20210113_5855464.html","馆藏 890 余万号、展出 6500 余件、白鱀豚与江豚标本说明、馆藏珍稀物种举例、海狮 / 海豹辨识知识点"],
+  ["S17","A","中国科学院动物研究所官网（转载《中国科学报》党员主题教育基地报道）","科技报国志 代代永流传——走进中科院“信念·传承·奋斗”党员主题教育基地","2021-06-23","http://www.ioz.ac.cn/gb2018/xwdt/mtsm/202106/t20210623_6115668.html","所史厅改造时间与约 150 平方米、党员主题教育基地属性、秉志先生资料与展品线索"],
+  ["S18","A","中国科学院动物研究所官网（2022 科学之夜活动新闻）","动物研究所承办 2022 年“科学之夜”主场活动","2022-07-30","http://www.ioz.ac.cn/gb2018/xwdt/yw/202207/t20220730_6495574.html","三层基地平时不对游客开放、活动日开放；展示发展史、科学家事迹、珍贵标本、手迹与文献档案"],
+  ["S19","C","南海网（2009 年开馆前报道）","国家动物博物馆将开馆 汇集 5000 多件动物标本","2009-05-13","https://www.hinews.cn/news/system/2009/05/13/010477467.shtml","进门 3 米高亚洲象标本早期记录、24 米蓝鲸空中骨架与大厅贯通空间描述、海陆体型对照陈列思路"],
+  ["S20","B","央视网（CCTV-10《科学动物园·馆长说》）","大熊猫良良，为何被称为“中国功勋大熊猫”？","2024-12-02","https://tv.cctv.com/2024/12/02/ARTIAEyOvDe4j4ari7JkyRCM241202.shtml","良良为节目所述参观第一站重点标本、1992 年首只人工饲养自然配种雄性大熊猫、饲养员驯养背景、节目口径“镇馆之宝”称谓（非官方定级）"],
+  ["S21","C","网易新闻客户端（转载北京卫视《博物馆之城》）","《博物馆之城》走进国家动物博物馆 领略万物有灵续写生态新画卷","2022-08-05","https://c.m.163.com/news/a/HE152HRI0530Q1GM.html","良良 1986 年出生线索、标本制作人员与制作故事节目线索、饲养员赴馆见良良标本节目情节"],
+  ["S22","C","北京本地宝（2026 年 4 月北京博物馆展览汇编）","2026 年 4 月北京地区博物馆展览活动（渔文化展展期与票价条目）","2026-04-01","http://bj.bendibao.com/news/202634/381110.shtm","渔文化展展期汇编、地点地下一层、无需预约 / 门票 40 / 展览不另收费、展品构成复述"],
+  ["S23","B","南方+（南方日报客户端）","改变朱鹮命运的“功勋标本”首展，种群数量如何从 7 只到逾万","2026-11-26","https://www.nfnews.com/content/X3RvGE4d3P.html","1957 功勋标本首展与科考线索、1981 洋县姚家沟 7 只野生朱鹮、种群恢复逾 1.2 万只口径、生态指示物种叙事"],
+  ["S24","B","中国绿化基金会官网（临展联合主办方）","从 7 只到 1.2 万只：朱鹮保护的中国实践——朱鹮主题科普展总结","2026-12-01","https://www.cgf.org.cn/cgforgcn/contents/xwdt/202612016938.html","主办与承办单位、2026 为朱鹮重新发现 45 周年、就地保护 / 人工繁育 / 野化放归 / 栖息地修复路径；总结会佐证临展收官"],
+  ["S25","B","京报网（转载国家动物博物馆微信公众号推送）","国家海洋博物馆《深渊海怪》深海生命与新物种特展即将开展","2026-12-09","https://news.bjd.com.cn/2026/12/09/12061266.shtml","特展地点为国家海洋博物馆（天津）、展期、主办单位含三馆；本馆仅主办方之一，展品不在北京本馆展出"],
+  ["S26","C","新浪财经（转载滨海发布）","全国首个！这场国家级三馆联合大展今起试运行开放","2026-12-16","https://finance.sina.com.cn/wm/2026-12-16/doc-inkekaee6788609.shtml","展品口径与试运行旁证；展品细节属于天津特展，不写入本馆常设展品清单"],
+  ["S27","A","中国科学院动物研究所官网（转载央视蛇标本受损报道）","国家动物博物馆珍贵野生动物标本遭游客损毁（2026-08-28 事件）","2026-09-11","http://www.ioz.ac.cn/gb2018/xwdt/mtsm/202609/t20260911_8280882.html","两件蛇标本位置、莽山原矛头蝮中国特有与国家一级重点保护、陈远辉捐赠、受损表现、馆长现场说明"],
+  ["S28","B","央视新闻（央视新闻客户端）","视频丨博物馆珍贵蛇标本被破坏 馆方：保留依法追究法律责任权利","2026-09-01","https://ysxw.cctv.cn/article.html?item_id=5527934424391233553&toc_style_id=feeds_default","两件受损标本已撤展、等待评估修复；馆方保存全程监控并保留追责权利"],
+  ["S29","B","央广网","珍贵蛇标本被破坏：家长拒不承认，听说可能有防腐液残留赶紧带孩子洗手","2026-08-31","http://news.cnr.cn/native/gd/20260831/t20260831_527799708.shtml","受损细节复述与后续专业标本师修复、摸过标本需洗手的防腐提示、展区禁止触摸提示标语"],
+  ["S30","B","新京报","被“玩坏”的珍贵蛇标本，背后是一段以切指为代价的科研史","2026-08-30","https://m.bjnews.com.cn/detail/1788088245129820.html","莽山原矛头蝮发现者陈远辉被咬伤致中指终身残疾；标本科普价值与文明观展呼吁；保护级别以 S27 口径为准"]
+];
+
+/* ---------- 渲染 ---------- */
+function fillHallRows(id){
+  var tb = document.getElementById(id); if(!tb) return;
+  HALLS.forEach(function(h){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+h[0]+"</td><td>"+h[1]+"</td><td>"+h[2]+"</td><td>"+h[3]+"</td><td>"+h[4]+"</td><td>"+h[5]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+function fillGroupRows(id){
+  var tb=document.getElementById(id); if(!tb) return;
+  GROUPS.forEach(function(g){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td>"+g[0]+"</td><td>"+g[1]+"</td><td>"+g[2]+"</td><td>"+g[3]+"</td><td>"+g[4]+"</td><td>"+g[5]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+function cardHtml(id, data, clue){
+  var cls = clue ? "art-card clue-card" : "art-card";
+  var flag = clue ? '<div class="flag">线索卡（非正式文物 / 标本卡）</div>' : "";
+  return '<button type="button" class="'+cls+'" data-art="'+id+'" data-artifact-id="'+id+'" tabindex="0" aria-label="查看详情：'+data.name+'">'+
+    '<div class="title">'+data.name+'</div>'+flag+
+    '<div class="meta">'+data.meta+'</div>'+
+    '<div class="desc">'+data.see+'</div></button>';
+}
+function fillCards(){
+  var fExh=document.getElementById("formalCards");
+  var fMus=document.getElementById("formalCardsMus");
+  var formalKeys=["A001","A002","A003","A004"];
+  formalKeys.forEach(function(k){
+    var h=cardHtml(k, CARDS[k], false);
+    if(fExh) fExh.insertAdjacentHTML("beforeend", h);
+    if(fMus) fMus.insertAdjacentHTML("beforeend", h);
+  });
+  var cExh=document.getElementById("clueCards");
+  var cMus=document.getElementById("clueCardsMus");
+  Object.keys(CLUES).forEach(function(k){
+    var h=cardHtml(k, CLUES[k], true);
+    if(cExh) cExh.insertAdjacentHTML("beforeend", h);
+    if(cMus) cMus.insertAdjacentHTML("beforeend", h);
+  });
+}
+function fillSources(){
+  var tb=document.getElementById("sourceRows"); if(!tb) return;
+  SOURCES.forEach(function(s){
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td><span class='badge "+s[1]+"'>"+s[1]+"</span></td>"+
+      "<td>"+s[2]+"</td>"+
+      "<td>"+s[3]+"<br><span class='muted'>"+s[4]+"</span><br><span class='muted'>核验日 2026-12-26</span></td>"+
+      "<td>2026-12-26</td>"+
+      "<td class='src-url'>"+s[5]+"</td>"+
+      "<td class='muted'>"+s[6]+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+/* ---------- 路由 ---------- */
+var levelNav=document.getElementById("tabs");
+var subNav=document.getElementById("subTabs");
+var panels=Array.prototype.slice.call(document.querySelectorAll("main section[data-panel]"));
+var VALID_SUBS=new Set(panels.map(function(p){return p.dataset.panel;}));
+var DEFAULT_SUB={exhibitions:"exh:permanent", museum:"museum:overview"};
+
+function parseHash(){
+  var raw=location.hash.replace(/^#\/?/,"");
+  if(!raw) return {view:"exhibitions", sub:DEFAULT_SUB.exhibitions, anchor:null};
+  var hp=raw.split("#");
+  var path=hp[0], anc=hp[1]||null;
+  var parts=path.split("/");
+  var view=parts[0], slug=parts[1];
+  if(view==="exhibitions"||view==="museum"){
+    var prefix=view==="exhibitions"?"exh":"museum";
+    var sub=slug?prefix+":"+slug:DEFAULT_SUB[view];
+    return {view:view, sub:VALID_SUBS.has(sub)?sub:DEFAULT_SUB[view], anchor:anc};
+  }
+  var anchorId=anc||path;
+  var el=document.getElementById(anchorId);
+  if(el){
+    var p=el.closest("section[data-panel]");
+    if(p) return {view:p.dataset.view, sub:p.dataset.panel, anchor:anchorId};
+  }
+  return {view:"exhibitions", sub:DEFAULT_SUB.exhibitions, anchor:null};
+}
+function hashFor(st){
+  if(st.anchor) return "#"+st.anchor;
+  var s=st.sub.split(":");
+  return "#/"+st.view+"/"+s[1];
+}
+function applyView(st){
+  panels.forEach(function(p){ p.hidden=(p.dataset.panel!==st.sub); });
+  levelNav.querySelectorAll(".tab-btn").forEach(function(a){
+    a.classList.toggle("active", a.dataset.view===st.view);
+  });
+  subNav.querySelectorAll(".subgroup").forEach(function(g){
+    g.hidden=(g.dataset.subgroup!==st.view);
+  });
+  subNav.querySelectorAll("button[data-sub]").forEach(function(b){
+    b.classList.toggle("active", b.dataset.sub===st.sub);
+  });
+}
+function render(st){
+  applyView(st);
+  window.scrollTo(0,0);
+}
+function navigate(st){
+  history.pushState(null,"",hashFor(st));
+  render(st);
+}
+levelNav.addEventListener("click", function(e){
+  var a=e.target.closest("a.tab-btn"); if(!a) return;
+  e.preventDefault();
+  navigate({view:a.dataset.view, sub:DEFAULT_SUB[a.dataset.view]});
+});
+subNav.addEventListener("click", function(e){
+  var b=e.target.closest("button[data-sub]"); if(!b) return;
+  var view=b.dataset.sub.indexOf("exh:")===0?"exhibitions":"museum";
+  navigate({view:view, sub:b.dataset.sub});
+});
+window.addEventListener("hashchange", function(){ render(parseHash()); });
+if("scrollRestoration" in history) history.scrollRestoration="manual";
+
+/* ---------- 弹层 ---------- */
+var modal=document.getElementById("artifactModal");
+var formalOrder=["A001","A002","A003","A004"];
+var order=formalOrder.slice();
+var currentIdx=0, lastTrigger=null, originId=null;
+
+function openCard(id, keepOrigin){
+  var data=CARDS[id]||CLUES[id];
+  if(!data) return;
+  order = CARDS[id] ? formalOrder.slice() : [id];
+  currentIdx=order.indexOf(id);
+  if(!keepOrigin) originId=id;
+  document.getElementById("modalTitle").textContent=data.name;
+  document.getElementById("modalMeta").textContent=data.meta;
+  document.getElementById("modalSee").textContent=data.see;
+  document.getElementById("modalProve").textContent=data.prove;
+  document.getElementById("modalRepro").textContent=data.repro;
+  document.getElementById("modalTravel").textContent=data.travel;
+  document.getElementById("modalSources").textContent=data.sources;
+  modal.hidden=false; modal.classList.add("open");
+  document.getElementById("modalClose").focus();
+}
+function closeModal(){
+  modal.hidden=true; modal.classList.remove("open");
+  if(lastTrigger){ lastTrigger.focus(); lastTrigger=null; }
+}
+function nextCard(dir){
+  currentIdx=(currentIdx+dir+order.length)%order.length;
+  openCard(order[currentIdx], true);
+}
+
+document.addEventListener("click", function(e){
+  var card=e.target.closest("button.art-card, [data-art]");
+  if(card){
+    lastTrigger=card;
+    openCard(card.dataset.art);
+  }
+  if(e.target.id==="modalClose") closeModal();
+  if(e.target.id==="modalNext") nextCard(1);
+  if(e.target.id==="modalPrev") nextCard(-1);
+  if(e.target.classList.contains("modal") && e.target===modal) closeModal();
+});
+document.addEventListener("keydown", function(e){
+  if(modal.hidden) return;
+  if(e.key==="Escape"){ closeModal(); }
+  if(e.key==="ArrowRight"){ e.preventDefault(); nextCard(1); }
+  if(e.key==="ArrowLeft"){ e.preventDefault(); nextCard(-1); }
+});
+
+/* ---------- 初始化 ---------- */
+fillHallRows("hallRows"); fillHallRows("hallRowsMus");
+fillGroupRows("groupRows"); fillGroupRows("groupRowsMus");
+fillCards(); fillSources();
+var init=parseHash();
+if(location.hash!==hashFor(init)) history.replaceState(null,"",hashFor(init));
+render(init);
+</script>
+<script>
+/* release-backhome-file-fallback */
+(function () {
+  function isChineseSourceName() {
+    var name = decodeURIComponent(location.pathname.split('/').pop() || '');
+    return location.protocol === 'file:' && /[\u4e00-\u9fff]/.test(name) && name.indexOf('.html') !== -1;
+  }
+  document.querySelectorAll('a.back-home').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!isChineseSourceName()) return;
+      e.preventDefault();
+      location.href = './' + encodeURIComponent('博物馆说明卡汇总入口.html');
+    });
+  });
+})();
+</script>
+</body>
+</html>

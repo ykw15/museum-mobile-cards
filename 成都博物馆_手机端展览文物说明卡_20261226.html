@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>成都博物馆 · 手机端展览文物说明卡 · 核查基准日 2026-12-26</title>
+<style>
+:root{
+  --paper:#fbf7ef; --card:#fffdf8; --bg:#f5ecdc; --ink:#2b2620; --muted:#6f6353;
+  --line:#e3d4bd; --cinnabar:#9c4a35; --ochre:#b9823f; --jade:#4f7a6a; --blue:#365d78;
+  --shadow:0 6px 20px rgba(120,90,50,.12); --radius:18px;
+  --nav-h:46px; --subnav-h:44px;
+  --font-serif:"Noto Serif CJK SC","Source Han Serif SC","Microsoft YaHei",serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-serif);font-size:14.5px;line-height:1.75;}
+a{color:var(--blue)}
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(251,247,239,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab-btn{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:850;white-space:nowrap;cursor:pointer;font-family:var(--font-sans)}
+.tabs .tab-btn.active{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+#subTabs{position:sticky;top:var(--nav-h);z-index:55;display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:rgba(251,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+#subTabs::-webkit-scrollbar{display:none}
+#subTabs .subgroup{display:flex;gap:7px;overflow-x:auto}
+#subTabs .subgroup[hidden]{display:none}
+#subTabs button{flex:0 0 auto;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12.8px;font-weight:850;white-space:nowrap;cursor:pointer;font-family:var(--font-sans)}
+#subTabs button.active{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+header.cover{padding:14px 16px 16px}
+header.cover.compact{padding:10px 16px 12px}
+.cover-inner{max-width:760px;margin:0 auto}
+.back-home{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--cinnabar);text-decoration:none;font-size:13px;font-weight:900;border:1px solid var(--line);box-shadow:0 2px 8px rgba(74,52,31,.08);font-family:var(--font-sans)}
+.back-home-fab{position:fixed;left:14px;bottom:18px;z-index:45;padding:9px 13px;box-shadow:0 8px 24px rgba(74,52,31,.22)}
+.kicker{display:block;margin:6px 0 10px;padding:8px 12px;font-size:12px;line-height:1.5;color:var(--muted);background:var(--bg);border-radius:12px;font-family:var(--font-sans)}
+.cover h1{font-size:21px;margin:6px 0 6px;line-height:1.35}
+.cover .sub{color:var(--muted);margin:6px 0 10px}
+.meta{font-size:12.5px;color:var(--muted);font-family:var(--font-sans)}
+.current-note{margin:10px 0;padding:10px 12px;background:#f7ecd2;border-left:3px solid var(--ochre);border-radius:10px;font-size:13px}
+.stat-line{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;font-family:var(--font-sans);font-size:12px}
+.stat-line .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 10px}
+main.wrap{max-width:760px;margin:0 auto;padding:4px 16px 90px}
+main section[hidden]{display:none}
+section{scroll-margin-top:calc(var(--nav-h) + var(--subnav-h) + 12px)}
+h2,h3,h4{scroll-margin-top:calc(var(--nav-h) + var(--subnav-h) + 14px)}
+h2{font-size:17px;margin:22px 0 10px;padding:8px 12px;background:linear-gradient(90deg,#efe4d4,transparent);border-left:3px solid var(--cinnabar);border-radius:10px}
+h3{font-size:15px;color:var(--jade);margin:16px 0 8px}
+h4{font-size:13.5px;margin:12px 0 6px;color:var(--ink)}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:4px 0}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:12.8px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3e6d0;color:#3c3328;font-family:var(--font-sans);font-size:12px}
+tr:nth-child(even) td{background:#fffaf1}
+.badge{display:inline-block;font-size:11.5px;line-height:1.5;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;background:#f0e4d2;color:#6b4b2f;white-space:nowrap;font-family:var(--font-sans)}
+.badge.green{background:#e5f2ea;color:var(--jade)}
+.badge.blue{background:#e7f0f6;color:var(--blue)}
+.badge.gold{background:#f7ecd2;color:#8a6420}
+.badge.gray{background:#eee9e1;color:#666}
+.art-card{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0;overflow:hidden;margin:12px 0;cursor:pointer;color:inherit;box-shadow:var(--shadow);font-family:var(--font-serif)}
+.art-card .body{padding:12px 14px}
+.art-card .title{font-size:16px;font-weight:800;margin-bottom:4px}
+.art-card .meta{font-size:12px;color:var(--muted);margin-bottom:7px;font-family:var(--font-sans)}
+.art-card .desc{font-size:13.5px;color:#4d4035;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clue-card{border-style:dashed}
+.group-title{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-size:15px;font-weight:800}
+.group-title::after{content:"";height:1px;background:var(--line);flex:1}
+.art-pill{display:inline-block;border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:6px 10px;margin:4px 5px 0 0;font-size:12.5px;cursor:pointer;color:var(--cinnabar);font-family:var(--font-sans)}
+.no-img{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin:8px 0;font-family:var(--font-sans)}
+.src{font-size:12px;color:var(--blue);word-break:break-all}
+.src a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(54,93,120,.35)}
+.srctable{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card);border-radius:14px;overflow:hidden}
+.srctable th,.srctable td{border-bottom:1px solid var(--line);padding:8px 9px;vertical-align:top;text-align:left}
+.srctable th{background:#efe4d4;color:#4b3828;font-size:12px}
+.notice{padding:10px 12px;border-radius:12px;margin:10px 0;font-size:13px}
+.notice.warn{background:#f7ecd2;border:1px solid var(--ochre);color:#8a6420}
+.notice.info{background:#e7f0f6;border:1px solid var(--blue);color:var(--blue)}
+.notice.gray{background:#eee9e1;color:#666}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(25,18,12,.58);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:760px;max-height:92vh;overflow-y:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:16px 16px 28px;position:relative;animation:up .22s ease}
+@keyframes up{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.close{position:absolute;top:12px;right:14px;border:none;background:#fffaf1;border:1px solid var(--line);border-radius:999px;width:32px;height:32px;cursor:pointer;font-size:16px}
+.modal-nav{display:flex;justify-content:space-between;margin:12px 0 4px;gap:8px}
+.modal-nav button{flex:1;border:1px solid var(--line);background:#fffaf1;border-radius:12px;padding:8px;cursor:pointer;font-family:var(--font-sans);font-size:13px}
+.modal-block{margin:14px 0}
+.modal-block h4{color:var(--cinnabar);margin-bottom:6px}
+.backtop{display:inline-block;margin:24px 0 10px;color:var(--cinnabar);text-decoration:none;font-family:var(--font-sans);font-weight:800}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toc a{font-size:12px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:#fffaf1}
+.foot-note{font-size:12px;color:var(--muted);margin:8px 0}
+@media(max-width:760px){table{display:block;overflow-x:auto;white-space:normal}}
+@media print{#tabs,#subTabs,.back-home-fab,.backtop,.modal{display:none}}
+</style>
+</head>
+<body id="top">
+<nav class="tabs" id="tabs" aria-label="一级导航">
+  <a class="tab-btn active" href="#/exhibitions" data-view="exhibitions">展览</a>
+  <a class="tab-btn" href="#/museum" data-view="museum">博物馆各馆</a>
+</nav>
+<nav id="subTabs" aria-label="二级导航">
+  <div class="subgroup" data-subgroup="exhibitions">
+    <button type="button" data-sub="exh:gudai">古代篇</button>
+    <button type="button" data-sub="exh:jinshi">近世篇</button>
+    <button type="button" data-sub="exh:minsu">民俗篇·待核</button>
+    <button type="button" data-sub="exh:piying">皮影木偶</button>
+    <button type="button" data-sub="exh:beilin">贝林标本</button>
+    <button type="button" data-sub="exh:zhuji">珠玑玉佩</button>
+    <button type="button" data-sub="exh:wedgwood">威基伍德·临期</button>
+  </div>
+  <div class="subgroup" data-subgroup="museum" hidden>
+    <button type="button" data-sub="museum:overview">馆况总览</button>
+    <button type="button" data-sub="museum:floor">楼层展厅</button>
+    <button type="button" data-sub="museum:permanent">常设主干</button>
+    <button type="button" data-sub="museum:special">专题轮换</button>
+    <button type="button" data-sub="museum:artifacts">重点文物与群像</button>
+    <button type="button" data-sub="museum:visit">参观决策与来源</button>
+  </div>
+</nav>
+
+<header class="cover" id="coverHead">
+  <div class="cover-inner">
+    <a class="back-home" href="./index.html">← 返回博物馆汇总页</a>
+    <a class="back-home back-home-fab" href="./index.html" aria-label="返回博物馆汇总页">← 汇总页</a>
+    <span class="kicker">成都博物馆（加挂成都中国皮影博物馆牌子；英文 CHENGDU MUSEUM）· 手机端说明卡 · 核查基准日 2026-12-26 · 建议档位 M2</span>
+    <div id="heyiCover">
+      <h1>花重锦官城 · 成都博物馆通史陈列与专题临展说明卡</h1>
+      <p class="sub">西南地区规模较大的城市综合地志类博物馆；常设通史主干 2F—4F，5F 皮影木偶专题、B1F 自然标本专题；核验日在展临展 2 个。</p>
+      <div class="meta">馆址：成都市青羊区小河街 1 号（天府广场西侧）｜常设免费；两临展当前免费｜周一闭馆（法定节假日除外）｜不预设动线</div>
+      <div class="current-note">状态提示：威基伍德陶瓷展闭幕日 2026-12-27，核验日次日即闭幕，行程晚于该日视为已撤展；民俗篇自 2025-10-16 闭展改造，预告 2026 春季重开，核验日未见重开公告，保留“待核”。珠玑玉佩 620 件（套）为国博借展，威基伍德 202 件为 V&A、川博、成博三方馆藏，均不计入成博馆藏台账。</div>
+      <div class="stat-line">
+        <span class="chip">唯一来源 33（A24 / B7 / C2）</span>
+        <span class="chip">文内引用 312 次</span>
+        <span class="chip">正式卡 5 · 线索卡 9</span>
+        <span class="chip">锚 5 · 惊喜 5 · 群像 7</span>
+      </div>
+      <nav class="toc" aria-label="页面目录">
+        <a href="#/museum/overview">馆况总览</a>
+        <a href="#/museum/floor">楼层展厅</a>
+        <a href="#/museum/permanent">常设主干</a>
+        <a href="#/museum/special">专题轮换</a>
+        <a href="#/museum/artifacts">重点文物与群像</a>
+        <a href="#/museum/visit">参观决策与来源</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- EX07 威基伍德 临期 -->
+<section data-panel="exh:wedgwood" data-view="exhibitions" hidden>
+  <h2>窑火中的艺术匠心：V&A 博物馆珍藏威基伍德陶瓷 <span class="badge gold">临期 · 2026-12-27 闭幕</span></h2>
+  <span class="badge blue">1F 特展厅</span>
+  <p class="meta">展期 2026-09-30 — 2026-12-27 · 来源：[S010][S029]。</p>
+
+  <h3>概览</h3>
+  <div class="notice warn">临期提示：闭幕日 2026-12-27，核验日次日即闭幕；若无延期 A 级确认，行程晚于该日视为已撤展，不得写成长期在展。成都博物馆、英国维多利亚与艾尔伯特博物馆（V&A）主办；展出 V&A 博物馆、四川博物院、成都博物馆馆藏珍品共 202 件；成博为全国巡展首站 [S010][S029]。</div>
+  <p>叙事主线：从中国瓷器东风西渐、欧洲瓷器历史格局开篇，进入英国威基伍德陶瓷 18 世纪实验性作品到当代设计各类陶瓷，呈现 260 余年陶瓷艺术与工业碰撞历程 [S010]。</p>
+
+  <h3>单元看点</h3>
+  <ul>
+    <li>中国瓷器对欧洲陶瓷的影响（策展开篇线索）。</li>
+    <li>威基伍德 18 世纪实验性作品至当代设计陶瓷。</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <button class="art-card clue-card" data-art="C007" type="button">
+    <div class="body">
+      <div class="title">C007 威基伍德陶瓷三方馆藏群</div>
+      <div class="meta">18 世纪—当代 · 1F 特展厅 · <span class="badge blue">三方馆藏 · 借展件与成博馆藏件混陈</span></div>
+      <div class="desc">202 件来自 V&A、川博、成博；逐件藏馆归属、器名、年代与成博馆藏件范围待现场展签核对。</div>
+    </div>
+  </button>
+
+  <h3>状态来源</h3>
+  <p>临展页（展期、1F 特展厅、三方 202 件、策展主线）[S010]；三方件数、巡展首站与陶瓷历程交叉验证：B 级人民网四川频道 [S029]。</p>
+  <div class="no-img">无可靠单件图：陶瓷展品单件官方图待图录；现场工艺演示/图像为辅助展项，不充当藏品图。</div>
+</section>
+
+<!-- museum:visit -->
+<section data-panel="museum:visit" data-view="museum" hidden>
+  <h2>参观决策与来源</h2>
+  <button class="art-card" data-art="A001" type="button">
+    <div class="body">
+      <div class="title">重点锚速览 · A001 石犀</div>
+      <div class="meta">战国晚期至汉 · 古代篇先秦厅 2F · <span class="badge green">馆藏原件 · 在展</span></div>
+      <div class="desc">本馆重点锚与线索卡详情见“重点文物与群像”分区；点击查看弹层五块（看见 / 证明 / 真复状态 / 行程关联 / 来源）。</div>
+    </div>
+  </button>
+
+  <h3>开放时间、预约与票务（A 级官网口径）</h3>
+  <ul>
+    <li><strong>开放时间</strong> [S002]：周二—周四、周日 9:00—17:00（16:30 停止入馆）；周五、周六（周末儿童博物馆）9:00—20:30（20:00 停止入馆）；周一闭馆（法定节假日除外）。</li>
+    <li><strong>票务</strong>：常设陈列免费；临展当前亦免费向公众开放（珠玑玉佩、威基伍德均标注免费 [S009][S010][S018]）。是否未来临展收费，以官方购票页为准，本卡不预判。</li>
+    <li><strong>预约</strong>：经官网/“成都博物馆”官方微信公众号实名预约；预约周期、放票时点与免预约规则属第三方整理口径 [S032]，线上未取得 A 级预约细则页面定稿，出发前须以官网公众号预约页为准；60 周岁及以上长者凭身份证走专属通道的说法来自第三方转述 [S032]，现场规则待官方须知复核。</li>
+    <li><strong>限流</strong>：官网参观须知称每日限流 20000 人，10:00—12:00、14:00—16:00 为高峰 [S002]。</li>
+    <li><strong>咨询/寄存</strong>：一楼咨询台问询、导览、讲解；南楼寄存包裹；咨询电话 028-68277011 [S002]。</li>
+    <li><strong>拍照规则</strong>：允许拍照的展览不得使用闪光灯、自拍杆和脚架 [S002]。</li>
+  </ul>
+
+  <h3>动线</h3>
+  <h4>标准版（约 2.5—3 小时）</h4>
+  <p>1F 咨询存包 → 2F 古代篇先秦—汉（石犀、汉碑、俳优俑、画像砖、织机/医简线索）→ 3F 古代篇五代—明清（伎乐俑组）+ 珠玑玉佩临展 → 4F 近世篇（民俗篇视开放状态）→ 5F 皮影木偶 → B1F 贝林标本；威基伍德展视闭幕日安排在 1F 穿插。</p>
+  <h4>极限压缩（60—75 分钟）</h4>
+  <p>保 A001 石犀、A002 俳优俑、A003 天府汉碑；砍近世篇群像、贝林标本与非重点临展；保底预案：民俗篇闭展则跳过 4F 北侧，古代篇与 5F 专题优先。</p>
+
+  <h3>避坑与扑空</h3>
+  <ul>
+    <li>勿把国博借展品（珠玑玉佩 620 件套）当成成博馆藏；展期结束展品回国博 [S009][S018][S021]。</li>
+    <li>勿把贝林模型（含仿制白犀牛）当真实标本；真实剥制标本、本地物种标本、模型与复原场景须现场区分 [S017]。</li>
+    <li>旧临展（金线——从北非到东亚的黄金服饰风尚等）不写成当前在展。</li>
+    <li>威基伍德 12-27 闭幕，迟到行程视为撤展；出发前 1—3 天复核官网公告栏与官方公众号是否延期。</li>
+    <li>老官山织机模型、经穴漆人、医简存在分藏/复制件关系；逐件状态降级为线索，待现场展签核对；注意与成都考古中心展品区分 [S026]。</li>
+    <li>扶梯施工：公告预计 2026-12-15 完成 [S008]；核验日未见后续完工公告；现场 B1F—2F 扶梯与直梯指示以现场为准，施工期按指引乘直梯。</li>
+  </ul>
+
+  <h3>偏好档</h3>
+  <ul>
+    <li><strong>偏好门类（待用户确认排序）</strong>：城市考古、汉代陶俑与画像砖、古代纺织/医学技术史、碑刻金石、皮影木偶民间戏剧、陶瓷中外交流。</li>
+    <li><strong>已看馆/展</strong>：待补。</li>
+    <li><strong>明确不喜欢</strong>：待补；本馆避雷重点为借展件被误记为馆藏、模型/复制件被误标为真品。</li>
+    <li><strong>体力/时间约束</strong>：待结合出行日期与同行人填写。</li>
+    <li><strong>当前行程联动</strong>：本卡不预设辽西或广深行程关联；单件文物的直接馆藏/出土关系仅在各卡“行程关联”内客观标注，未发现直接跨行程馆藏联系。</li>
+    <li><strong>待确认项</strong>：兴趣命中、跨馆联动、是否专程、是否愿为收费临展付费（当前两临展免费）。</li>
+  </ul>
+
+  <h3>待核清单与现场动作</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>待核事实</th><th>线上未闭环原因</th><th>优先级</th><th>现场动作 / 渠道</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>民俗篇（4F 北侧）当前是否开放；开放后为恢复民俗陈列还是轮换临时展</td><td>官网常设页与改造公告口径并存；核验日无重开公告 [S006][S007]</td><td>高</td><td>现场 4F 北侧展厅门、入口展签与导览牌日期；官方公众号/官网公告栏出发前复核</td></tr>
+      <tr><td>2</td><td>老官山织机模型、经穴漆人、医简在成博展柜的原件/复制/模型状态</td><td>官网无逐件真复标注；考古中心存在复制件线索 [S026]</td><td>高</td><td>古代篇汉代厅展签“出土单位/收藏单位/原件·复制·模型”；记录藏品号与尺寸</td></tr>
+      <tr><td>3</td><td>珠玑玉佩逐件藏馆归属与原件状态；是否有成博配套馆藏件</td><td>临展页只给总数与叙事，无图录级清单</td><td>中</td><td>3F 特展厅展签藏馆标签；官方图录/讲解器；遵守拍照禁闪光灯、脚架规则 [S002]</td></tr>
+      <tr><td>4</td><td>威基伍德 202 件三方归属清单（V&A / 川博 / 成博各多少）</td><td>官网临展页无逐件清单</td><td>中</td><td>1F 特展厅展签藏馆；注意闭幕日 2026-12-27</td></tr>
+      <tr><td>5</td><td>常设展在展品完整名录、藏品号、出土地</td><td>官网未公开线上藏品数据库逐件名录</td><td>中</td><td>现场咨询台/官方讲解；官方图录；后续线上数据库</td></tr>
+      <tr><td>6</td><td>贝林展真实标本与模型逐件区分、本地物种标本清单</td><td>展厅场景叙事为主，无逐件名录</td><td>中</td><td>B1F 展签材质标签；模型单独标识</td></tr>
+      <tr><td>7</td><td>皮影木偶逐件原件/复制件、道具与收藏实物区分</td><td>官方专稿为收藏综述</td><td>低—中</td><td>5F 展签材质与用途说明；互动装置标注数字展项</td></tr>
+      <tr><td>8</td><td>预约周期、放票时点、长者免预约细则的 A 级定稿</td><td>现有规则来自第三方整理 [S032]，官网预约细则页未取得定稿</td><td>中</td><td>出发前官网预约页/官方公众号须知；现场专属通道标识</td></tr>
+      <tr><td>9</td><td>扶梯施工收尾状态（公告预计 2026-12-15 完成）[S008]</td><td>核验日未见后续完工公告</td><td>低</td><td>现场 B1F—2F 扶梯与直梯指示；施工期按指引乘直梯</td></tr>
+      <tr><td>10</td><td>6F 空中艺术沙龙开放状态与活动内容</td><td>仅展厅编号文献提及 [S028]</td><td>低</td><td>现场楼层导览；官方活动预告</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>图片政策</h3>
+  <p>本轮底稿未下载图片；本卡不联网搜图、不生成图片、不用相似图或 AI 图。无可靠单件图时在对应卡片与图片区写明“无可靠单件图”。若后续以内联 data: URI 使用真实图片字节，须加 loading、有意义 alt、图注、图片类型、来源等级和 URL；媒体现场图不得标成单件官方藏品图。</p>
+
+  <h3>A/B/C 来源表（唯一来源 33；文内引用 312 次；两者分开统计）</h3>
+  <div class="table-scroll">
+  <table class="srctable">
+    <thead><tr><th>ID</th><th>等级</th><th>机构</th><th>标题</th><th>日期</th><th>URL / 支撑字段</th></tr></thead>
+    <tbody id="sourceRows"></tbody>
+    </tbody>
+  </table>
+  </div>
+  <p class="foot-note">C 级只能用于体验线索，不能单独支撑官方定级、当前展期、票价或在展状态。S027 列入来源表备查，正文未直接标注（cited_in_body=false）。来源清单本身不计入正文引用次数；正文 [S###] 标签计数 312 次，与唯一来源数 33 分开统计。</p>
+</section>
+
+
+<!-- ============ 展览组 ============ -->
+
+<!-- EX01 古代篇 -->
+<section data-panel="exh:gudai" data-view="exhibitions">
+  <h2>花重锦官城：成都历史文化陈列 · 古代篇</h2>
+  <span class="badge green">常设通史 · 当前在展</span>
+  <span class="badge blue">2F—3F</span>
+  <p class="meta">来源：[S004][S013][S025][S028]；状态置信度 A 级官网常设页。</p>
+
+  <h3>概览</h3>
+  <p>古代篇以成都城市发展节点勾勒文明进程：先秦（宝墩古城址群—三星堆—金沙—商业街船棺葬—巴蜀图语）→ 两汉魏晋南北朝 → 隋唐五代宋元 → 明清城市发展；考古发现与文献互证。官网先秦厅介绍称以 240 余件精品文物表现先秦古蜀文明；B 级方志材料称古代篇展陈面积约 4230 平方米、展出文物 1480 件（套）[S013][S025]。</p>
+  <div class="notice info">真复边界：通史展品以成都本地考古出土与馆藏为主；同一汉墓出土文物可能分藏成博与成都考古中心，原件/复制状态逐件待现场展签核对；展厅内场景复原、沙盘模型、多媒体为展陈辅助，不充当出土原件证据。</div>
+
+  <h3>单元看点</h3>
+  <ul>
+    <li>先秦厅（2F）：石犀、先秦古蜀脉络重点文物 [S004][S011][S012]。</li>
+    <li>两汉魏晋南北朝厅（2F）：陶俳优俑、天府汉碑（裴君碑/李君碑）、弋射收获画像砖群；线索层为老官山织机模型、经穴漆人、天回医简 [S013][S014][S015]。</li>
+    <li>隋唐五代宋元明清段（3F）：后蜀赵廷隐墓彩绘伎乐俑组等 [S031]。</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <div class="group-title">正式卡（馆藏重点锚）</div>
+  <button class="art-card" data-art="A001" type="button">
+    <div class="body">
+      <div class="title">A001 石犀</div>
+      <div class="meta">战国晚期至汉 · 古代篇先秦厅 2F · <span class="badge green">馆藏原件 · 在展</span></div>
+      <div class="desc">红砂石圆雕立兽，长 3.31 米、宽 1.38 米、高 1.93 米，重约 8.5 吨；2012 年天府广场东侧工地出土。</div>
+    </div>
+  </button>
+  <button class="art-card" data-art="A002" type="button">
+    <div class="body">
+      <div class="title">A002 陶俳优俑（说唱俑）</div>
+      <div class="meta">东汉 · 古代篇汉代厅 2F · <span class="badge green">馆藏原件 · 在展</span></div>
+      <div class="desc">陶质高 60、宽 40 厘米；2006 年金堂李家梁子汉墓出土；执鼓握拳、仰面大笑。</div>
+    </div>
+  </button>
+  <button class="art-card" data-art="A003" type="button">
+    <div class="body">
+      <div class="title">A003 天府汉碑 · 裴君碑 / 李君碑</div>
+      <div class="meta">东汉 · 古代篇展厅 2F · <span class="badge green">馆藏原件 · 在展</span></div>
+      <div class="desc">2010 年 11 月天府广场东御街出土；汉隶碑文两千余字，含“列备五都”等字样；入选《第一批古代名碑名刻文物名录》。</div>
+    </div>
+  </button>
+  <button class="art-card" data-art="A004" type="button">
+    <div class="body">
+      <div class="title">A004 弋射收获画像砖（汉代画像砖群代表件）</div>
+      <div class="meta">东汉 · 古代篇汉代厅 2F · <span class="badge green">馆藏原件 · 在展</span></div>
+      <div class="desc">砖分上下两层：上层弋射（荷塘猎手张弓、野鸭惊飞），下层收获（割禾、拾穗、挑担提篮）。</div>
+    </div>
+  </button>
+  <button class="art-card" data-art="A005" type="button">
+    <div class="body">
+      <div class="title">A005 后蜀赵廷隐墓彩绘伎乐俑组</div>
+      <div class="meta">五代后蜀 · 古代篇五代段 3F · <span class="badge green">馆藏原件组 · 在展</span></div>
+      <div class="desc">20 余件站立姿态彩绘陶俑；含横抱琵琶俑、花冠女舞俑及吹排箫等乐器俑；部分器物由碎片拼接修复。</div>
+    </div>
+  </button>
+
+  <div class="group-title">线索卡（真复/分配待现场展签核对）</div>
+  <button class="art-card clue-card" data-art="C001" type="button">
+    <div class="body">
+      <div class="title">C001 老官山西汉提花织机模型</div>
+      <div class="meta">西汉 · 古代篇汉代厅 · <span class="badge gold">待核 · 原件/模型/复制件</span></div>
+      <div class="desc">世界最早提花织机模型之一；成博展柜内每件真复状态与在成博/考古中心之间的分配，线上未取得逐件清单。</div>
+    </div>
+  </button>
+  <button class="art-card clue-card" data-art="C002" type="button">
+    <div class="body">
+      <div class="title">C002 西汉经穴漆人</div>
+      <div class="meta">西汉 · 古代篇 · <span class="badge gold">待核 · 原件/复制件</span></div>
+      <div class="desc">老官山 3 号墓出土；通体髹漆，体表刻绘经络线与腧穴点；须与考古中心展出的经穴漆俑复制件区分。</div>
+    </div>
+  </button>
+  <button class="art-card clue-card" data-art="C003" type="button">
+    <div class="body">
+      <div class="title">C003 天回医简（老官山汉墓医学竹简）</div>
+      <div class="meta">西汉 · 古代篇 · <span class="badge gold">待核 · 原件/复制简/影像</span></div>
+      <div class="desc">M3 出土 920 余支（编号数量）竹简，内容与失传扁鹊脉书相关；展柜内材质形式待现场核对。</div>
+    </div>
+  </button>
+
+  <h3>状态来源</h3>
+  <p>当前在展依据：官网常设陈列古代篇单元页 [S004]；通史综述官方新闻 [S013]；楼层与展厅编号辅助见学术期刊 [S028]；沿革、面积与件数交叉验证见 B 级方志转载 [S025]。古代篇未见整体撤展或更换公告。</p>
+  <div class="no-img">无可靠单件图：本卡未对天府汉碑、画像砖、伎乐俑组、织机模型、医简漆人使用外部单件官方图；不使用相似图、AI 图或复原图冒充原件。石犀、俳优俑的官方藏品图待现场图录或官网藏品页复核后再补。</div>
+</section>
+
+<!-- EX02 近世篇 -->
+<section data-panel="exh:jinshi" data-view="exhibitions" hidden>
+  <h2>花重锦官城：成都历史文化陈列 · 近世篇</h2>
+  <span class="badge green">常设通史 · 当前在展</span>
+  <span class="badge blue">4F（5 号展厅）</span>
+  <p class="meta">来源：[S005][S025]；状态置信度 A 级官网陈列页。</p>
+
+  <h3>概览</h3>
+  <p>近世篇以 19 世纪中叶以后成都为切入点，三条主线：保路运动重要策源地、抗战大后方战略重镇、解放大西南主要战场。B 级材料称展陈面积约 880 平方米、展出实物资料 485 件（套）[S025]。叙事主线：晚清变局 → 辛亥保路运动 → 川军抗战与后方支援 → 成都和平解放与解放大西南 [S005]。</p>
+
+  <h3>单元看点</h3>
+  <ul>
+    <li>保路运动：集股章程、股票、保路同志会报告等纸质史料线索。</li>
+    <li>川军抗战：枪支弹药、照片、生活用品（“抗战到底”瓷杯类实物）线索。</li>
+    <li>和平解放：欢迎解放军入城相关实物线索。</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <button class="art-card clue-card" data-art="C004" type="button">
+    <div class="body">
+      <div class="title">C004 近世篇实物史料群（G03）</div>
+      <div class="meta">晚清—民国 · 近世篇 4F · <span class="badge gold">线索 · 逐件名录待核</span></div>
+      <div class="desc">纸质史料、武器器具、生活实物与照片；逐件名称、年代、原件/复制状态、藏品号与是否借展待现场展签核对。</div>
+    </div>
+  </button>
+  <div class="group-title">群像带过</div>
+  <p>近世篇纸质史料与生活用品群为馆藏原件为主，复原场景、照片影像、多媒体为辅助展项；借展情况待现场核对 [S005]。</p>
+
+  <h3>状态来源</h3>
+  <p>当前在展依据：官网近世篇陈列页 [S005]；面积与件数交叉验证见 B 级方志转载 [S025]。近代纸质史料与生活用品多为馆藏原件；复原场景、照片影像、多媒体为辅助展项。</p>
+  <div class="no-img">无可靠单件图：近世篇单件实物未取得可核验官方高清图；本卡不以他馆同类器物照片填充。</div>
+</section>
+
+<!-- EX03 民俗篇 待核 -->
+<section data-panel="exh:minsu" data-view="exhibitions" hidden>
+  <h2>花重锦官城：成都历史文化陈列 · 民俗篇 <span class="badge gold">待核 · 改造闭展</span></h2>
+  <span class="badge blue">4F 北侧（6 号展厅）</span>
+  <p class="meta">来源：[S006][S007][S025][S033]；闭展事实 A 级公告；重开状态未闭环。</p>
+
+  <h3>概览</h3>
+  <div class="notice warn">待核状态：官网常设列表仍列该展于 4F [S006]；官方公告自 2025-10-16（周四）起四层民俗展厅临时闭展改造提升，预计 2026 年春季以全新面貌开放，改造后定位为灵活多变的展览空间，可举办文物、书画、数字光影等展览；公告明确“除民俗展厅外，其他展厅均正常开放” [S007]。核验日官网公告页未见重开通知；第三方 2026-11 攻略亦称未见恢复开放公告 [S033]。本卡不得写成当前开放。</div>
+  <p>改造前口径（历史信息，不代表当前展陈）：B 级方志材料称民俗篇展陈面积约 1300 平方米、展出文物 728 件，围绕老成都生活方式、民生百业、饮食茶事等 [S025]。</p>
+
+  <h3>单元看点（改造前历史口径，现场以新展为准）</h3>
+  <ul>
+    <li>老成都生活方式、民生百业、饮食茶事等主题线索。</li>
+    <li>改造后空间可轮换文物、书画、数字光影等展览；当前具体内容未取得 A 级公告。</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <button class="art-card clue-card" data-art="C005" type="button">
+    <div class="body">
+      <div class="title">C005 民俗篇陈列（改造闭展待核）</div>
+      <div class="meta">4F 北侧 · <span class="badge gold">待核 · 现场先看展厅门状态</span></div>
+      <div class="desc">已知事实、缺项、未闭环原因与现场动作见弹层；未开放时本卡保留“改造中/待核”，不编造当前展品。</div>
+    </div>
+  </button>
+
+  <h3>状态来源</h3>
+  <p>常设列表位置：官网民俗篇页 [S006]；闭展改造公告：官网公告 2025-10-11 [S007]；改造前面积件数：B 级方志转载 [S025]；现场观感与待确认氛围线索：C 级游记 [S033]（仅供参考，不作事实定级依据）。</p>
+  <div class="no-img">无可靠单件图：改造后新展展品未公开；本卡不展示旧展单件图冒充当前陈列。</div>
+</section>
+
+<!-- EX04 皮影木偶 -->
+<section data-panel="exh:piying" data-view="exhibitions" hidden>
+  <h2>影舞万象 · 偶戏大千 —— 中国皮影木偶展</h2>
+  <span class="badge green">常设专题 · 当前在展</span>
+  <span class="badge blue">5F（7、8 号展厅）</span>
+  <p class="meta">来源：[S016][S025][S028]；状态置信度 A 级官网专稿。</p>
+
+  <h3>概览</h3>
+  <p>成博汇集全国 30 个省市区皮影木偶精品，形成世界上藏品数量最多、年代最久、种类最全、品质最优的皮影木偶收藏之一；展厅分皮影厅与木偶厅，木偶部分涵盖提线、杖头、铁枝、布袋、扁担戏等品类 [S016]。B 级方志材料称展出皮影精品 2027 件、木偶 233 件，并提供约 30000 件馆藏皮影查询服务 [S025]。</p>
+  <div class="notice info">边界：皮影、木偶为馆藏民俗/表演文物；展厅 AR/影像互动为数字展项，不充当文物原件；逐件是否含复制件、演出道具与收藏实物的区分，待现场展签核对。成都皮影为南派影戏代表之一，结构复杂、关节众多 [S016]。</div>
+
+  <h3>单元看点</h3>
+  <ul>
+    <li>皮影厅：陕西、唐山、成都、云南、浙江、湖南纸影等风格线索对比。</li>
+    <li>木偶厅：提线、杖头、铁枝、布袋、扁担戏等木偶实物与造型。</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <div class="group-title">状态锚</div>
+  <button class="art-card" data-art="AX01" type="button">
+    <div class="body">
+      <div class="title">A004 中国皮影木偶专题陈列（状态锚）</div>
+      <div class="meta">近现代民俗表演文物 · 5F · <span class="badge green">常设在展 · 馆藏实物为主</span></div>
+      <div class="desc">皮影厅与木偶厅专题陈列；馆藏实物为主，逐件复制状态待现场展签核对；影像、AR 与互动装置为数字展项。</div>
+    </div>
+  </button>
+  <button class="art-card clue-card" data-art="C008" type="button">
+    <div class="body">
+      <div class="title">C008 皮影木偶馆藏群（G04 / G05）</div>
+      <div class="meta">明清—近现代 · 5F · <span class="badge gold">线索 · 逐件名录待核</span></div>
+      <div class="desc">覆盖全国 30 个省市区；展厅逐件藏品号、原件/复制件、演出道具与收藏实物区分待现场核对。</div>
+    </div>
+  </button>
+
+  <h3>状态来源</h3>
+  <p>收藏规模、地域构成与展厅结构：官网“十大”系列专稿 [S016]；件数口径交叉验证：B 级方志转载 [S025]；展厅编号辅助：学术期刊 [S028]。</p>
+  <div class="no-img">无可靠单件图：单件影偶图须另配官方藏品图；本卡不使用其他馆皮影木偶图片填充。</div>
+</section>
+
+<!-- EX05 贝林 -->
+<section data-panel="exh:beilin" data-view="exhibitions" hidden>
+  <h2>人与自然：贝林捐赠展</h2>
+  <span class="badge green">常设自然专题 · 当前在展</span>
+  <span class="badge blue">B1F（9 号展厅）</span>
+  <p class="meta">来源：[S017][S025][S028]；状态置信度 A 级官网试运行稿。</p>
+
+  <h3>概览</h3>
+  <p>以美国环球健康与教育基金会前主席肯尼斯·尤金·贝林捐赠的动物标本为基础，结合馆藏成都及周边地区特有物种标本；官网试运行稿称 300 余件动物标本；B 级方志口径为 371 件野生动物标本和模型（含 60 余件列入 CITES 与国家级重点保护物种）[S017][S025]。曾因标本养护临时闭展单日（2025-11-04 闭展、11-05 恢复），养护期间其他展厅正常开放。</p>
+  <div class="notice warn">重要边界：本展为自然标本/模型专题，不是文物陈列。展品分真实剥制标本、馆藏本地物种标本、模型/复原场景三类；官网试运行稿明确提及最大动物之一为仿制白犀牛（模型），河马等为标本；须现场区分标本与模型，不得把模型计入真实标本 [S017]。AR 动画为影像展项。</div>
+
+  <h3>单元看点</h3>
+  <ul>
+    <li>分大洲生态场景陈列：河马、北极熊、美洲狮、袋鼠、考拉、牦牛、雪豹等线索物种。</li>
+    <li>仿制白犀牛为模型；模型件不得标为真实动物标本。</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <button class="art-card" data-art="AX02" type="button">
+    <div class="body">
+      <div class="title">A005 贝林捐赠自然标本专题（状态锚 · 非文物）</div>
+      <div class="meta">自然标本与模型 · B1F · <span class="badge green">常设在展 · 标本+模型混合</span></div>
+      <div class="desc">分大洲生态场景；真实剥制标本、馆藏本地物种标本、模型与复原场景须现场区分；AR 动画为影像展项。</div>
+    </div>
+  </button>
+  <button class="art-card clue-card" data-art="C009" type="button">
+    <div class="body">
+      <div class="title">C009 贝林标本与模型群（G06）</div>
+      <div class="meta">现代 · B1F · <span class="badge gold">线索 · 标本/模型逐件待核</span></div>
+      <div class="desc">每件真实标本/模型归属、本地物种标本清单、CITES 与重点保护物种件数官方口径待现场展签复核。</div>
+    </div>
+  </button>
+
+  <h3>状态来源</h3>
+  <p>标本来源、物种线索、仿制白犀牛模型与 AR 展项：官网试运行稿 [S017]；件数交叉验证：B 级方志转载 [S025]；展厅编号辅助：学术期刊 [S028]。</p>
+  <div class="no-img">无可靠单件图：标本/模型区分以展签为准，图片不替代材质判断；本卡不下载现场媒体图作为单件藏品图。</div>
+</section>
+
+<!-- EX06 珠玑玉佩 -->
+<section data-panel="exh:zhuji" data-view="exhibitions" hidden>
+  <h2>珠玑玉佩的时光叙事 <span class="badge blue">临时特展 · 国博借展</span></h2>
+  <span class="badge blue">3F 特展厅（3 号临展厅）</span>
+  <p class="meta">展期 2026-11-27 — 2027-04-05 · 免费开放 · 来源：[S009][S018][S021][S030]。</p>
+
+  <h3>概览</h3>
+  <p>中国国家博物馆、成都博物馆联合主办；甄选中国国家博物馆馆藏 620 件（套）珠玉珍品巡展至此。循时间与文明演进双重脉络，从文明基因凝结、多元血脉汇通到古典审美巅峰，铺展近万年中国珠玑玉佩发展脉络 [S009][S018][S021]。</p>
+  <div class="notice warn">借展边界（关键）：展品为国家博物馆借展藏品，不是成都博物馆馆藏；展期结束后回国博。逐件原件/复制状态、出土地、藏馆以现场展签与图录为准；本卡不把国博展品计入成博馆藏台账。已知线索件：西周至春秋串饰（河南三门峡上村岭虢国墓地出土）、元代嵌松石累丝金项链（上海青浦任氏家族墓群出土）[S021]。</div>
+
+  <h3>单元看点</h3>
+  <ul>
+    <li>文明基因凝结：早期珠玉饰件与礼仪脉络。</li>
+    <li>多元血脉汇通：跨区域交流线索。</li>
+    <li>古典审美巅峰：串饰、玉佩、金项链、头饰等品类。</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <button class="art-card clue-card" data-art="C006" type="button">
+    <div class="body">
+      <div class="title">C006 珠玑玉佩借展珠玉文物群（G07）</div>
+      <div class="meta">新石器—明清 · 3F 特展厅 · <span class="badge blue">国博借展 · 非成博馆藏</span></div>
+      <div class="desc">620 件（套）借展；逐件名称、年代、出土信息、原件/复制状态与成博是否有配套馆藏件待现场展签/图录核对。</div>
+    </div>
+  </button>
+
+  <h3>状态来源</h3>
+  <p>临展页（展期、展厅、620 件套、叙事脉络）[S009]；开幕官方新闻（开幕日、免费开放、联合主办）[S018]；国博官网（地点、重点展品线索、主办）[S021]；开幕交叉验证：B 级新华网 [S030]。</p>
+  <div class="no-img">无可靠单件图：借展品单件高清图待官方图录；媒体现场图仅 B 级辅助，本卡不以其冒充单件原件图。</div>
+</section>
+
+
+
+<!-- ============ 博物馆组 ============ -->
+
+<!-- museum:overview -->
+<section data-panel="museum:overview" data-view="museum" hidden>
+  <h2>馆况总览</h2>
+
+  <h3>官方名称与基本信息</h3>
+  <ul>
+    <li><strong>官方全称</strong>：成都博物馆（加挂“成都中国皮影博物馆”牌子；英文 CHENGDU MUSEUM）[S001][S025]。</li>
+    <li><strong>常用简称</strong>：成博、成都博物馆。避免误称“四川博物馆”“成都考古博物馆”。</li>
+    <li><strong>主管/主办</strong>：成都市文化广电旅游局（成都市文物局）所属公益一类事业单位；独立法人，财政补助 [S022]。</li>
+    <li><strong>馆址</strong>：成都市青羊区小河街 1 号（天府广场西侧）[S002]。</li>
+    <li><strong>交通锚</strong>：地铁 1 号线、2 号线天府广场站西 1（北）/西 1（南）出口；公交 13、30、43、47、64、78 路至西御街站；天府广场地下停车场 24 小时开放 [S002]。</li>
+    <li><strong>级别与定位</strong>：国家一级博物馆（2020 年评定）；西南地区规模较大的城市综合地志类博物馆；2016-06-01 试运行、2016-09-15 正式开馆 [S001][S025]。</li>
+    <li><strong>体量</strong>：官网简介称占地约 17 亩、总建筑面积约 6.5 万平方米、展陈面积约 2 万平方米 [S001]。</li>
+  </ul>
+
+  <h3>藏品门类概览</h3>
+  <p>馆藏类型涵盖青铜器、金银器、画像砖、石刻、陶瓷器、书画、家具、皮影、木偶、道场画、面具、木雕、动植物标本等；皮影收藏为特色专题。藏品时序上起新石器时代、下迄近现代 [S001][S013]。</p>
+
+  <h3>与易混淆机构的边界</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>机构</th><th>性质与定位</th><th>与成都博物馆的边界</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>四川博物院（成都浣花溪）</td><td>省级综合博物馆，馆藏规模大、书画/陶瓷/民族文物为强项</td><td>两馆独立法人、独立馆址；永乐宫建筑艺术展 2026-07-09 至 12-06 在四川博物院一层临展厅，不在成都博物馆，不得写成成博临展；威基伍德展三方藏品中含川博馆藏件，属跨馆借展组成部分。</td><td>[S024][S029]</td></tr>
+      <tr><td>成都考古中心</td><td>考古出土文物整理、修复与考古成果展示；展有老官山汉墓织机模型之一、经穴漆俑复制件等</td><td>成博通史陈列中的老官山展品与考古中心展品可能为同墓出土的不同件，或原件/复制件关系；线上未取得逐件分配清单，须现场按展签“出土单位/收藏单位/真复标识”核对，不得把考古中心展品说成成博原件。</td><td>[S013][S026]</td></tr>
+      <tr><td>金沙遗址博物馆</td><td>古蜀遗址专题博物馆，依托金沙考古遗址</td><td>成博古代篇先秦厅展示宝墩—三星堆—金沙—商业街船棺葬脉络中的相关文物与对比件；金沙遗址出土主体文物藏金沙遗址博物馆；三星堆主体文物藏三星堆博物馆（广汉）。</td><td>[S004]</td></tr>
+      <tr><td>成都张大千艺术博物馆</td><td>2026 年部门预算职能表述中，成博预算口径同时负责两馆馆藏文物保管展示等</td><td>两者为并列场馆；张大千相关书画作品陈列不在本卡通史主线内，单独场馆信息待核，不得并入成博常设展描述。</td><td>[S022]</td></tr>
+      <tr><td>同名文物分藏风险</td><td>东汉陶俳优俑（说唱俑）在四川多地汉墓出土，分藏国家博物馆、四川博物院、成都博物馆等；天回山俳优俑藏国家博物馆</td><td>本卡只写成博藏金堂李家梁子汉墓出土件；引用其他馆藏俳优俑仅作知识对照，不混为一件。</td><td>[S015][S020]</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>适合 / 不适合人群与建议时长</h3>
+  <ul>
+    <li><strong>适合</strong>：通史城市史爱好者；汉画像砖、汉代陶俑、中医史（医简、经穴漆人）、古代织机技术史兴趣者；皮影木偶与民间戏剧爱好者；亲子自然标本参观（贝林展造型直观、故事性强）。</li>
+    <li><strong>不适合 / 需调整预期</strong>：期待大量书画真迹专门陈列者（书画为馆藏门类之一，常设通史主线不以书画为主展）；只有 30 分钟且只想看精品锚点者可走极限压缩动线；对借展原件归属敏感者，须预留现场核对时间。</li>
+    <li><strong>建议时长</strong>：标准版 2.5—3 小时（通史古代篇 + 近世篇 + 一个专题 + 一个临展）；深看半天；极限压缩 60—75 分钟。</li>
+  </ul>
+</section>
+
+<!-- museum:floor -->
+<section data-panel="museum:floor" data-view="museum" hidden>
+  <h2>楼层展厅</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>楼层</th><th>主要空间</th><th>状态与依据</th></tr></thead>
+    <tbody>
+      <tr><td>B1F（负一层）</td><td>人与自然：贝林捐赠展（自然标本专题）；学术与展厅编号文献称 9 号展厅</td><td>常设专题 [S017][S028]</td></tr>
+      <tr><td>1F</td><td>特展厅（1 号展厅）；咨询台；南楼存包</td><td>威基伍德陶瓷当前在 1F 特展厅 [S010][S028]</td></tr>
+      <tr><td>2F</td><td>古代篇·先秦至南北朝段（先秦厅、两汉魏晋南北朝厅）；天府汉碑陈列于古代篇展厅内</td><td>常设 [S004][S031 交叉]</td></tr>
+      <tr><td>3F</td><td>古代篇·隋唐五代宋元明清段；3 号临展厅（珠玑玉佩当前在 3F 特展厅）</td><td>常设 + 临展同层 [S009][S018][S028]</td></tr>
+      <tr><td>4F</td><td>近世篇（5 号展厅）；民俗篇（6 号展厅，改造闭展待核）</td><td>近世篇常设；民俗篇状态待核 [S005][S006][S007]</td></tr>
+      <tr><td>5F</td><td>影舞万象·偶戏大千——中国皮影木偶展（7、8 号展厅）</td><td>常设专题 [S016][S028]</td></tr>
+      <tr><td>6F</td><td>空中艺术沙龙（文献提及，具体开放与活动待核）</td><td>状态待核 [S028]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="foot-note">展厅编号来自学术期刊对馆内分区的整理 [S028]，属 B 级辅助；现场以地面楼层导览牌为准。</p>
+
+  <h3>当前在展展览清单（核验日 2026-12-26）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>展览</th><th>性质</th><th>楼层/展厅</th><th>展期</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>花重锦官城·古代篇</td><td>常设通史</td><td>2F—3F</td><td>长期常设</td><td><span class="badge green">当前在展</span> [S004]</td></tr>
+      <tr><td>花重锦官城·近世篇</td><td>常设通史</td><td>4F</td><td>长期常设</td><td><span class="badge green">当前在展</span> [S005]</td></tr>
+      <tr><td>花重锦官城·民俗篇</td><td>常设通史（改造中）</td><td>4F</td><td>2025-10-16 起闭展改造；预告 2026 春季重开；核验日未见重开公告</td><td><span class="badge gold">待核</span> [S006][S007]</td></tr>
+      <tr><td>影舞万象·偶戏大千——中国皮影木偶展</td><td>常设专题</td><td>5F</td><td>长期常设</td><td><span class="badge green">当前在展</span> [S016]</td></tr>
+      <tr><td>人与自然：贝林捐赠展</td><td>常设自然专题</td><td>B1F</td><td>长期常设</td><td><span class="badge green">当前在展</span>（标本养护临时闭展除外）[S017]</td></tr>
+      <tr><td>珠玑玉佩的时光叙事</td><td>临时特展（国博借展）</td><td>3F 特展厅</td><td>2026-11-27 — 2027-04-05</td><td><span class="badge green">当前在展</span> [S009][S018][S021]</td></tr>
+      <tr><td>窑火中的艺术匠心：V&A 珍藏威基伍德陶瓷</td><td>临时特展（三方馆藏）</td><td>1F 特展厅</td><td>2026-09-30 — 2026-12-27</td><td><span class="badge gold">临期 · 闭幕日临近</span> [S010][S029]</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>历史 / 已闭幕展览口径（不得写成当前在展）</h3>
+  <div class="notice gray">“金线——从北非到东亚的黄金服饰风尚”（与法国凯布朗利博物馆联合主办）：展期 2025-11-30 — 2026-03-29，已闭幕 [S013 交叉；展期见 iMuseum 转引，属待 A 级复核的历史口径]。仅作历史档案，不进入当前展览 Tab。早年专题轮换展、其他临展，未在官网当前临展列表者，一律不补录为当前在展。</div>
+</section>
+
+<!-- museum:permanent -->
+<section data-panel="museum:permanent" data-view="museum" hidden>
+  <h2>常设主干</h2>
+
+  <h3>古代篇（2F—3F，常设）</h3>
+  <p>状态：常设，当前在展 [S004]。地点：2F 先秦—南北朝段；3F 隋唐五代宋元明清段 [S004][S028]。叙事主线：九天开出一成都（先秦）→ 西蜀称天府（两汉魏晋南北朝）→ 喧然名都会（隋唐五代宋元）→ 明清城市发展；考古发现与文献互证 [S013]。真复/借展边界：通史展品以成都本地考古出土与馆藏为主；同一汉墓出土文物可能分藏成博与考古中心，原件/复制状态逐件待现场展签核对；场景复原、沙盘模型、多媒体为辅助展项。</p>
+
+  <h3>近世篇（4F，常设）</h3>
+  <p>状态：常设，当前在展 [S005]。地点：4F（5 号展厅）[S005][S028]。三条主线：保路运动重要策源地、抗战大后方战略重镇、解放大西南主要战场 [S005]。已知展项为线索层，逐件名录待核；近代纸质史料与生活用品多为馆藏原件；复原场景、照片影像、多媒体为辅助展项；借展情况待现场核对。</p>
+
+  <h3>民俗篇（4F，改造闭展待核）</h3>
+  <p>状态：<span class="badge gold">待核</span>。官网常设列表仍列该展于 4F [S006]；官方公告自 2025-10-16 起四层民俗展厅临时闭展改造提升，预计 2026 年春季以全新面貌开放 [S007]。核验日官网公告页未见重开通知；第三方攻略亦称未见恢复开放公告 [S033]。现场核对动作：① 到 4F 北侧看展厅门是否开放、门口是否有新展标识；② 若开放，记录当前是恢复后的民俗陈列还是轮换中的书画/数字光影临时展；③ 拍摄入口展签与导览牌日期；④ 若仍闭展，本卡保留名称与“改造中/待核”状态，不编造当前展品。</p>
+
+  <h3>覆盖台账（常设主干与临展借展边界）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>项目</th><th>数值 / 口径</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>登记在册藏品总量</td><td>217,341 件（套）（至 2022 年末决算口径）</td><td>[S023][S025]</td></tr>
+      <tr><td>珍贵文物</td><td>1,399 件（套）；一级 287、二级 194、三级 918</td><td>[S023][S025]</td></tr>
+      <tr><td>非文物藏品</td><td>948 件（套）</td><td>[S023][S025]</td></tr>
+      <tr><td>简介概数口径</td><td>官网简介称“现有藏品近 30 万件”；该概数与 2022 决算登记数并存，台账以决算登记数为准，概数仅作背景</td><td>[S001][S023]</td></tr>
+      <tr><td>已具名 / 已分组对象数</td><td>14（正式卡 5 + 线索卡 9；群像行回指其中组别，不重复计数）</td><td>本底稿 §6.2</td></tr>
+      <tr><td>临展借展品台账边界</td><td>珠玑玉佩 620 件（套）为国博借展、威基伍德 202 件为三方馆藏，不计入成博馆藏总量；仅在展览章节记录</td><td>[S009][S010][S018][S029]</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="foot-note">总量不等于已核展品数：217,341 件（套）是馆藏登记总量；本卡核验的是通史陈列与当前临展中线上可检索到的具名展品，未公开在展品名录，二者不可混算。未取得逐件名录的原因：官网常设展厅页与官方新闻提供单元叙事和少量重点具名文物；完整在展品名录、藏品号、逐件出土地与真复标注未在线公开；临展图录级清单亦未发布。</p>
+</section>
+
+<!-- museum:special -->
+<section data-panel="museum:special" data-view="museum" hidden>
+  <h2>专题轮换</h2>
+
+  <h3>皮影木偶专题（5F，常设专题）</h3>
+  <p>汇集全国 30 个省市区皮影木偶精品；展厅分皮影厅与木偶厅；馆藏实物为主，逐件复制状态待现场展签核对；AR/影像互动为数字展项，不充当文物原件 [S016][S025]。</p>
+
+  <h3>贝林自然标本专题（B1F，常设专题）</h3>
+  <p>贝林捐赠标本 + 馆藏成都周边特有物种标本；真实剥制标本、馆藏本地物种标本、模型与复原场景须现场区分；模型件不得标为真实动物标本；AR 动画为影像展项 [S017][S025]。</p>
+
+  <h3>当前临展</h3>
+  <ul>
+    <li><strong>珠玑玉佩的时光叙事</strong>（3F 特展厅，2026-11-27 — 2027-04-05）：国博馆藏 620 件（套）借展；展期结束回国博，不计入成博馆藏 [S009][S018][S021]。</li>
+    <li><strong>窑火中的艺术匠心：V&A 博物馆珍藏威基伍德陶瓷</strong>（1F 特展厅，2026-09-30 — 2026-12-27）：V&A、川博、成博三方共 202 件；闭幕日临近，晚于 12-27 行程视为撤展 [S010][S029]。</li>
+  </ul>
+
+  <h3>未覆盖类别与后续补录方向</h3>
+  <ul>
+    <li>馆藏书画、陶瓷器、青铜器、金银器、家具、木雕、面具、道场画等门类的单件代表：官网通史主线未逐一展开；后续若出版官方图录或线上藏品数据库，再补正式卡。</li>
+    <li>6F 空中艺术沙龙、轮换临时小型展：状态与展品待核，不列入当前主线。</li>
+  </ul>
+</section>
+
+<!-- museum:artifacts -->
+<section data-panel="museum:artifacts" data-view="museum" hidden>
+  <h2>重点文物与群像</h2>
+  <p class="foot-note">口径说明：官网与官方新闻使用过“镇馆之宝”称谓介绍石犀等单件展品 [S012][S014]；但馆方未发布正式的、排名式“镇馆之宝名录”。本卡将官网明确介绍的重点展品列为“重点锚/镇展锚”，状态锚（专题、标本、模型、数字展项）单列；不替官方做排名，不把媒体俗称当官方定级。</p>
+
+  <h3>镇馆之宝 / 镇展锚 / 状态锚（锚 5）</h3>
+  <ol>
+    <li><strong>A001 石犀</strong>（重点锚 · 馆藏原件，古代篇先秦厅 2F，在展）[S011][S012][S025]。</li>
+    <li><strong>A002 陶俳优俑</strong>（重点锚 · 馆藏原件，古代篇汉代厅 2F，在展）[S015][S020]。</li>
+    <li><strong>A003 天府汉碑·裴君碑 / 李君碑</strong>（重点锚 · 馆藏原件，古代篇展厅 2F，在展）[S013][S025]。</li>
+    <li><strong>A004 中国皮影木偶专题陈列</strong>（状态锚 · 专题馆藏实物，5F，常设在展）[S016][S025]。</li>
+    <li><strong>A005 贝林捐赠自然标本专题</strong>（状态锚 · 标本+模型，非文物，B1F，常设在展）[S017][S025]。</li>
+  </ol>
+
+  <h3>惊喜出圈 / 值得单拎（惊喜 5）</h3>
+  <ol>
+    <li><strong>S1 石犀的体型反差</strong>：8.5 吨巨型圆雕与憨萌神态（回指 A001）；B 现场价值 + C 兴趣命中（偏好未确认前标注待确认）；现场验证：2F 先秦厅独立展柜，看体量尺度、卷云纹位置、出土说明牌 [S011][S012]。</li>
+    <li><strong>S2 老官山提花织机模型</strong>：改写世界织造史的技术物证（线索卡 C001）；A 知识补位（纺织技术史、机械史）；先看展签标注是原件、模型还是复制件 [S013][S019][S026]。</li>
+    <li><strong>S3 天回医简与经穴漆人</strong>：填补中医史空白的西汉医学物证（线索卡 C002/C003）；A 知识补位（医学史、考古文献学）；核对竹简是否原件展出、漆人是否复制件 [S014][S019][S026]。</li>
+    <li><strong>S4 珠玑玉佩借展边界惊喜</strong>：620 件（套）全部为国博馆藏借展，非成博藏品（线索卡 C006）；D 跨馆联动 + 辨伪价值；看每件文物藏馆标签与出土信息 [S009][S018][S021]。</li>
+    <li><strong>S5 威基伍德展三方藏品结构</strong>：V&A + 四川博物院 + 成都博物馆（线索卡 C007）；D 跨馆联动 + 辨伪价值；看展签藏馆归属，注意闭幕日 2026-12-27 [S010][S029]。</li>
+  </ol>
+
+  <h3>群像带过（群像 7）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>编号</th><th>名称 / 组别</th><th>年代 / 器类</th><th>展厅 / 位置</th><th>一句看点</th><th>真复状态</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>G01</td><td>弋射收获画像砖等汉代画像砖群</td><td>东汉 / 画像砖</td><td>古代篇汉代厅（2F）</td><td>上层弋射、下层收获，表现东汉成都平原农渔生活；另见庄园生活、车马过桥、市肆、盐井、歌舞宴乐、六博等题材线索</td><td>馆藏原件（逐件出土地与尺寸待现场核对）</td><td>[S013][S015 交叉]</td></tr>
+      <tr><td>G02</td><td>赵廷隐墓伎乐俑组</td><td>五代后蜀 / 彩绘陶伎乐俑</td><td>古代篇五代段（3F）</td><td>西南地区发现的精美陶质伎乐俑组合；持琵琶、排箫等乐器与舞俑，印证后蜀成都宴乐之风；墓主为后宋王赵廷隐</td><td>馆藏原件组；多件经碎片拼接修复；逐件修复与原件状态待现场核对</td><td>[S013][S031]</td></tr>
+      <tr><td>G03</td><td>近世篇纸质史料与生活用品群</td><td>晚清—民国 / 文献、弹药器具、生活实物</td><td>近世篇（4F）</td><td>保路运动史料、川军抗战实物、解放大西南相关物件；反映成都三条近代主线</td><td>馆藏原件为主，逐件待核；复原场景/照片为辅助</td><td>[S005]</td></tr>
+      <tr><td>G04</td><td>成都及各地皮影实物</td><td>明清—近现代 / 皮影</td><td>5F 皮影厅</td><td>南派成都皮影结构复杂、关节众多；多省风格对比陈列</td><td>馆藏实物为主，逐件复制状态待核</td><td>[S016]</td></tr>
+      <tr><td>G05</td><td>木偶实物群（提线/杖头/铁枝/布袋/扁担）</td><td>近现代 / 木偶</td><td>5F 木偶厅</td><td>中国木偶戏品类与造型艺术展示；含艺术家与传承线索</td><td>馆藏实物为主，逐件待核</td><td>[S016]</td></tr>
+      <tr><td>G06</td><td>贝林标本与模型群</td><td>现代 / 动物剥制标本、模型</td><td>B1F</td><td>分大洲生态场景；真实标本与模型混合，须现场区分</td><td>标本 + 模型混合，模型件非真实标本</td><td>[S017]</td></tr>
+      <tr><td>G07</td><td>珠玑玉佩借展珠玉文物群</td><td>新石器—明清 / 珠饰、玉佩、金项链、头饰等</td><td>3F 特展厅</td><td>国博借展 620 件（套）；含虢国墓地串饰、元代累丝金项链等线索件</td><td>国博借展，非成博馆藏；逐件原件状态待核</td><td>[S009][S021]</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>三类判断零收录说明</h3>
+  <p>本馆三类判断均有合格收录（锚 5、惊喜 5、群像 7）；不存在“经核查无合格项”的类别。若后续官方发布排名式镇馆之宝名录，以馆方定级为准，本卡不预替排名。</p>
+</section>
+
+
+
+</main>
+
+<a class="backtop" href="#top">回到顶部</a>
+
+<div class="modal" id="artModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="关闭">×</button>
+    <div id="modalBody"></div>
+    <div class="modal-nav">
+      <button type="button" id="modalPrev">← 上一件</button>
+      <button type="button" id="modalNext">下一件 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // ---- 来源数据（与 sources_chengdu-museum.json 一致） ----
+  var SOURCES = [
+    {id:"S001",level:"A",org:"成都博物馆",title:"博物馆简介",date:"页面未标注发布日期",url:"https://www.cdmuseum.com/jianjie.html",supports:"全称、级别、面积、馆藏门类、常设陈列概览"},
+    {id:"S002",level:"A",org:"成都博物馆",title:"参观指南（开放时间、限流、须知、交通、咨询寄存）",date:"页面未标注发布日期",url:"https://www.cdmuseum.com/zhinan/index.html",supports:"开放时间、停止入馆、限流、交通、拍照规则、电话、寄存"},
+    {id:"S003",level:"A",org:"成都博物馆",title:"常设展览列表",date:"页面未标注发布日期",url:"https://www.cdmuseum.com/zhanlan/",supports:"常设展名称、楼层、在展状态框架"},
+    {id:"S004",level:"A",org:"成都博物馆",title:"花重锦官城古代篇（先秦厅等单元介绍）",date:"页面未标注发布日期",url:"https://cdmuseum.com/gudaipian/",supports:"古代篇楼层、单元、先秦文物脉络"},
+    {id:"S005",level:"A",org:"成都博物馆",title:"花重锦官城：成都历史文化陈列（近世篇）",date:"页面未标注发布日期",url:"https://cdmuseum.com/zhanlan/201901/68.html",supports:"近世篇地点、三条叙事主线"},
+    {id:"S006",level:"A",org:"成都博物馆",title:"花重锦官城：成都历史文化陈列（民俗篇）",date:"页面未标注发布日期",url:"https://www.cdmuseum.com/zhanlan/201901/69.html",supports:"民俗篇常设列表位置、4F"},
+    {id:"S007",level:"A",org:"成都博物馆",title:"成都博物馆民俗展厅闭展公告",date:"2025-10-11",url:"https://www.cdmuseum.com/gonggao/202510/4131.html",supports:"民俗篇闭展改造时间、预告重开、其他展厅正常开放"},
+    {id:"S008",level:"A",org:"成都博物馆",title:"关于成都博物馆负一层至二层扶梯施工的公告",date:"2026-10-12",url:"https://www.cdmuseum.com/gonggao/202610/4542.html",supports:"扶梯施工区间、预计完工 2026-12-15、直梯替代"},
+    {id:"S009",level:"A",org:"成都博物馆",title:"珠玑玉佩的时光叙事（临展页）",date:"页面未标注发布日期",url:"https://www.cdmuseum.com/linzhan/202611/4586.html",supports:"展期、3 号临展厅、国博 620 件（套）、叙事脉络"},
+    {id:"S010",level:"A",org:"成都博物馆",title:"窑火中的艺术匠心：V&A 博物馆珍藏威基伍德陶瓷（临展页）",date:"页面未标注发布日期",url:"https://www.cdmuseum.com/linzhan/202610/4540.html",supports:"展期、1F 特展厅、三方馆藏 202 件、策展主线"},
+    {id:"S011",level:"A",org:"成都博物馆",title:"石犀（先秦馆藏精品藏品页）",date:"页面未标注发布日期",url:"https://cdmuseum.com/xianqin/201909/991.html",supports:"石犀年代、尺寸、出土地、纹饰、文献关联口径"},
+    {id:"S012",level:"A",org:"成都博物馆",title:"镇馆之宝｜天府石犀的前世今生",date:"2018-07-16（页面标注）",url:"https://cdmuseum.com/xinwen/202011/1932.html",supports:"石犀体量、重量、出土背景、圆雕价值、埋藏年代判断"},
+    {id:"S013",level:"A",org:"成都博物馆",title:"在城市中心讲述城市故事·古代篇综述",date:"2019-03-30（页面标注）",url:"https://cdmuseum.com/xinwen/202011/1691.html",supports:"通史单元、重点文物线索（汉碑、画像砖、织机、医简、伎乐俑）"},
+    {id:"S014",level:"A",org:"成都博物馆",title:"TA说成博｜或为扁鹊所著！成都重磅考古发现重现世（经穴漆人/天回医简）",date:"2023-04-21",url:"https://cdmuseum.com/xinwen/202304/3157.html",supports:"医简、经穴漆人展出线索、研究成果出版"},
+    {id:"S015",level:"A",org:"成都博物馆",title:"TA说成博｜百馆百物·四川宝藏⑤巴蜀笑匠（陶俳优俑）",date:"2024-07-19",url:"https://www.cdmuseum.com/xinwen/202407/3700.html",supports:"俳优俑尺寸、出土地、造型、艺术价值；与其他馆藏俳优俑区分线索"},
+    {id:"S016",level:"A",org:"成都博物馆",title:"“十大”系列专稿｜关于影偶，你不知道那些事儿",date:"2021-05-26",url:"https://cdmuseum.com/xinwen/202105/2300.html",supports:"皮影木偶收藏规模、地域构成、成都皮影特点、展厅结构"},
+    {id:"S017",level:"A",org:"成都博物馆",title:"新展来袭｜“人与自然：贝林捐赠展”试运行",date:"2019-01-30（页面标注）",url:"https://www.cdmuseum.com/xinwen/202011/1755.html",supports:"贝林标本来源、物种线索、仿制白犀牛模型、AR 展项"},
+    {id:"S018",level:"A",org:"成都博物馆",title:"新展开幕｜“珠玑玉佩的时光叙事”特展邀您打开文明长卷",date:"2026-11-27",url:"https://www.cdmuseum.com/xinwen/202611/4591.html",supports:"开幕日、展期、免费开放、国博联合主办、620 件（套）"},
+    {id:"S019",level:"A",org:"国家文物局",title:"四川成都老官山西汉木椁墓（考古简报）",date:"2022-05-26",url:"http://www.ncha.gov.cn/art/2022/5/26/art_2622_174541.html",supports:"发掘单位、时间、M1/M2/M3 出土织机模型、医简、经穴漆人"},
+    {id:"S020",level:"A",org:"四川省文物局",title:"陶俳优俑（藏品信息页，来源成都博物馆）",date:"2021-10-09",url:"https://wwj.sc.gov.cn/scwwj/hdai/2021/10/9/0900118b00ad4af08690aac0e070f828.shtml",supports:"俳优俑年代、来源方式、收藏单位、尺寸、形制描述"},
+    {id:"S021",level:"A",org:"中国国家博物馆",title:"国博巡展｜“珠玑玉佩的时光叙事”巡展在成都博物馆开幕",date:"2026-12-01",url:"https://www.chnmuseum.cn/zx/gbxw/202612/t20261201_283711.shtml",supports:"展览地点（3 楼特展厅）、展期、重点展品线索、国博主办"},
+    {id:"S022",level:"A",org:"成都博物馆（部门预算公开 PDF）",title:"2026 年成都博物馆部门预算",date:"2025-03-20",url:"https://www.cdmuseum.com/public/ueditor/uploads/file/20250320/2026bmys.pdf",supports:"主管单位、职能、与张大千艺术博物馆并列场馆边界"},
+    {id:"S023",level:"A",org:"成都博物馆（部门决算公开 PDF）",title:"2022 年度成都博物馆部门决算",date:"2023-09-25",url:"https://www.cdmuseum.com/public/ueditor/uploads/file/20230925/1695611172446868.pdf",supports:"藏品登记总量、珍贵文物分级件数、非文物藏品数"},
+    {id:"S024",level:"A",org:"四川省文物局",title:"观妙入真——永乐宫的建筑艺术与传承（展览信息，证明该展在四川博物院）",date:"2026-07-14",url:"https://wwj.sc.gov.cn/scwwj/xzsd/2026/7/14/c58f81dda7bc492198e564466851cfd9.shtml",supports:"机构边界：永乐宫展地点为四川博物院，非成都博物馆"},
+    {id:"S025",level:"B",org:"腾讯新闻·方志四川（转《成都市博物馆简志》）",title:"免费开放！西南最大！成都市中心藏绝世珍宝",date:"2026-05-15",url:"http://news.qq.com/rain/a/20260515A07OMF00",supports:"沿革、展厅面积与件数、文物尺寸、藏品分级、贝林件数、皮影木偶件数（交叉验证，不单独支撑定级）"},
+    {id:"S026",level:"B",org:"人民网四川频道",title:"在成都考古中心 一眼阅尽成都 4500 年",date:"2022-12-16",url:"http://sc.people.com.cn/n2/2022/1216/c345167-40233365.html",supports:"考古中心与成博展品分藏/复制件边界线索"},
+    {id:"S027",level:"B",org:"光明网",title:"成都博物馆：承古蜀文脉 启天府新程",date:"2026-03-29",url:"https://news.gmw.cn/2026-03/29/content_38676766.htm",supports:"石犀等重点展品现场观感交叉验证（备查，正文未直接标注）"},
+    {id:"S028",level:"B",org:"成都理工大学学报（社会科学版）PDF",title:"体验视角下数字展陈技术对游客满意度影响的路径研究——以成都博物馆为例",date:"2025-09-01",url:"https://xbshkx.cdut.edu.cn/cn/article/pdf/preview/10.3969/j.issn.1672-0539.2025.05.008.pdf",supports:"展厅编号与楼层分布、数字展项分布（学术辅助）"},
+    {id:"S029",level:"B",org:"人民网四川频道",title:"“V&A 博物馆珍藏威基伍德陶瓷”在成都博物馆启幕",date:"2026-09-30",url:"http://sc.people.com.cn/BIG5/n2/2026/0930/c345167-41711315.html",supports:"三方 202 件、巡展首站、陶瓷历程交叉验证"},
+    {id:"S030",level:"B",org:"新华网四川频道",title:"“珠玑玉佩的时光叙事”特展开幕",date:"2026-11-28",url:"http://www.sc.xinhuanet.com/20261128/f449f43b160a4374906b3d72d439c6ca/c.html",supports:"临展开幕与地点交叉验证"},
+    {id:"S031",level:"B",org:"四川在线·天府周末",title:"文物修复蹚出匠心之路②｜古俑焕彩，还原后蜀交响",date:"2021-11-04",url:"https://sichuan.scol.com.cn/ggxw/202111/58330396.html",supports:"赵廷隐墓伎乐俑修复项目、碎片拼接、修复件数线索"},
+    {id:"S032",level:"C",org:"成都本地宝",title:"成都博物馆入馆须知 / 预约规则整理",date:"页面标注更新 2026-08-12",url:"https://cd.bendibao.com/tour/20211125/131418.shtm",supports:"预约周期、放票时点、长者通道（仅供参考，待 A 级须知复核）"},
+    {id:"S033",level:"C",org:"新浪博客（游记）",title:"2024 冬游成都博物馆（楼层与现场观感）",date:"2026-07-14（页面标注）",url:"https://blog.sina.cn/dpool/blog/s/blog_a19f8cff01033ks1.html",supports:"楼层现场观感、民俗篇待确认氛围线索（仅供参考，不作事实定级依据）"}
+  ];
+
+  // ---- 文物 / 展项卡数据 ----
+  var ARTIFACTS = [
+    {
+      id:"A001", name:"石犀", badge:"重点锚 · 馆藏原件 · 在展",
+      meta:"战国晚期至汉 · 古代篇先秦厅 2F",
+      see:"红砂石圆雕立兽；长 3.31 米、宽 1.38 米、高 1.93 米，重约 8.5 吨；作站立状，躯干丰满壮实，四肢粗短，下颌及前肢躯干部雕刻卷云纹；2012 年成都天府广场东侧（东北侧）工地出土 [S011][S012]。",
+      prove:"是迄今发现中国同时期最大圆雕石刻之一、西南地区形制最大、时代较早的圆雕石刻；其埋藏层位战国至汉晋，雕刻年代战国晚期至秦。文献《华阳国志·蜀志》载李冰“作石犀五头，以厌水精”；石犀“可能与李冰治水有关”为推断口径，不能直接证明即为文献所记五犀之一 [S011][S012]。",
+      status:"馆藏原件（圆雕石刻出土实物）；展厅展示为原件本体；数字化修复/三维采集成果另为数字利用，不等于原件复制。当前在古代篇先秦厅展出。",
+      trip:"城市考古/秦汉石刻主题；与成都天府广场出土地点同址背景；属现场观展对照，无跨行程直接馆藏关联。",
+      sources:["S011","S012","S025"],
+      note:"无可靠单件图：石犀官方藏品图待官网藏品页/图录复核；本卡不使用石刻猛兽相似图替换。"
+    },
+    {
+      id:"A002", name:"陶俳优俑（说唱俑）", badge:"重点锚 · 馆藏原件 · 在展",
+      meta:"东汉 · 古代篇汉代厅 2F",
+      see:"陶质，高 60 厘米、宽 40 厘米；坐于圆形坐垫，头戴巾帽，着裤赤足，上身袒露，耸肩；左手执鼓，右手握拳作执槌击鼓状；右脚蹬踢、左脚蜷曲，仰面大笑，表情体态夸张生动；2006 年成都金堂李家梁子汉墓出土 [S015][S020]。",
+      prove:"反映东汉蜀地说唱（俳优）表演艺术流行与天府之国社会生活面貌；是巴蜀地区陶塑“爱笑”风格代表 [S015]。",
+      status:"成都博物馆藏原件（四川省文物局藏品信息页标注收藏单位为成都博物馆、来源方式为金堂李家梁子汉墓出土）。注意与国家博物馆藏天回山俳优俑、其他馆藏东汉俳优俑区分 [S020]。",
+      trip:"汉代陶俑、民间表演艺术主题；亲子观展中造型直观、情绪感染力强；属现场观展对照。",
+      sources:["S015","S020"],
+      note:"无可靠单件图：俳优俑省级文物部门藏品图待复核；须与其他馆藏说唱俑图区分。"
+    },
+    {
+      id:"A003", name:"天府汉碑 · 裴君碑 / 李君碑", badge:"重点锚 · 馆藏原件 · 在展",
+      meta:"东汉 · 古代篇展厅 2F",
+      see:"两通石碑，2010 年 11 月成都天府广场东御街出土；裴君碑、李君碑分别记东汉蜀郡太守裴君、李君功德；碑文共两千余字汉隶，含“巍巍大汉”“列备五都”等字样；2023 年入选国家文物局《第一批古代名碑名刻文物名录》[S013 交叉；名录入选见 B 级报道 S031 交叉]。",
+      prove:"为东汉成都“列备五都”（都城长安之外全国商业发达城市之一）提供实物例证，保存了汉代蜀地民情、社会经济、教育、地方官职等信息；是四川地区体量较大、文字较多、保存较完好的汉代石刻之一 [S013]。",
+      status:"馆藏石碑原件；现场为立碑陈列。逐碑尺寸、碑额形制与铭文细节以现场展签为准（线上 B 级材料给裴君碑通高 341 厘米、李君碑通高 302 厘米等口径，待现场复核）[S025]。",
+      trip:"汉代城市史、碑刻书法、金石主题；现场观展对照，无跨行程直接馆藏关联。",
+      sources:["S013","S025"],
+      note:"无可靠单件官方高清图；正式卡以文字为主，不以他馆碑刻照片填充。"
+    },
+    {
+      id:"A004", name:"弋射收获画像砖（汉代画像砖群代表件）", badge:"馆藏原件 · 在展",
+      meta:"东汉 · 古代篇汉代厅 2F（G01 代表件）",
+      see:"东汉画像砖；官网专题稿称长 48.2、宽 39.8、厚 7 厘米；砖分上下两层，上层弋射（荷塘猎手张弓、野鸭惊飞），下层收获（割禾、拾穗、挑担提篮）；成都曾家包汉墓出土线索 [S013 交叉；具体尺寸与出土地以官网藏品页/展签为准]。",
+      prove:"东汉成都平原农渔生计与画像砖构图技法的实物资料；生活气息浓厚 [S013]。",
+      status:"馆藏原件；出土地、砖名与是否同墓多件分藏，现场按展签核对。",
+      trip:"汉代农业生活、画像砖图像学主题；现场观展对照。",
+      sources:["S013"],
+      note:"无可靠单件官方高清图；现场拍摄官方展陈图或等待官方图录。"
+    },
+    {
+      id:"A005", name:"后蜀赵廷隐墓彩绘伎乐俑组", badge:"馆藏原件组 · 在展",
+      meta:"五代后蜀 · 古代篇五代段 3F（G02）",
+      see:"五代后蜀陶质彩绘伎乐俑组，20 余件站立姿态；含横抱琵琶俑、花冠女舞俑及吹排箫等乐器俑；墓主为后蜀宋王赵廷隐；出土于成都十陵镇（龙泉驿方向）赵廷隐墓 [S031][S013 交叉]。",
+      prove:"西南地区精美陶质伎乐俑组合之一；印证五代后蜀成都宴乐之风，为研究五代服饰、音乐提供素材；部分器物由碎片拼接修复（101 件套陶器修复项目线索）[S031]。",
+      status:"馆藏原件组；修复拼接痕迹、逐件藏品号现场核对。",
+      trip:"五代音乐舞蹈、陶瓷陶塑、墓葬制度主题；现场观展对照。",
+      sources:["S013","S031"],
+      note:"无可靠单件官方高清图；伎乐俑修复件状态以现场展签为准。"
+    },
+    {
+      id:"AX01", name:"A004 中国皮影木偶专题陈列（状态锚）", badge:"状态锚 · 常设在展",
+      meta:"近现代民俗表演文物 · 5F",
+      see:"皮影厅陈列全国多省皮影精品（陕西、唐山、成都、云南、浙江、湖南纸影等风格线索）；木偶厅展示提线、杖头、铁枝、布袋、扁担戏等木偶实物与造型 [S016]。",
+      prove:"成博汇集全国 30 个省市区皮影木偶精品，为世界上藏品数量最多、年代最久、种类最全、品质最优的皮影木偶收藏之一；成都皮影为南派影戏代表之一，结构复杂、关节众多 [S016]。",
+      status:"馆藏实物为主；展厅影像、AR 与互动装置为数字展项；模型、复原场景不计入真品文物；逐件复制状态待现场展签核对。",
+      trip:"民间戏剧与民俗表演艺术主题；现场观展对照。",
+      sources:["S016","S025"],
+      note:"单件影偶图须另配官方藏品图；本卡不使用其他馆皮影木偶图片填充。"
+    },
+    {
+      id:"AX02", name:"A005 贝林捐赠自然标本专题（状态锚 · 非文物）", badge:"状态锚 · 标本+模型 · 常设在展",
+      meta:"自然标本与模型 · B1F",
+      see:"分大洲生态场景陈列动物标本；含白犀牛（官网明确为仿制/模型）、河马、北极熊、美洲狮、袋鼠、考拉、牦牛、雪豹等线索物种 [S017]。",
+      prove:"以贝林捐赠动物标本为基础，结合馆藏成都及周边地区特有物种标本；本展为自然标本/模型专题，不是文物陈列 [S017]。",
+      status:"标本 + 模型混合；真实剥制标本、馆藏本地物种标本、模型与复原场景须现场区分；模型件不得标为真实标本；AR 动画为影像展项。",
+      trip:"自然观察与亲子教育主题；现场观展对照；不作为文物行程锚点。",
+      sources:["S017","S025"],
+      note:"标本/模型区分以展签为准，图片不替代材质判断；本卡不下载现场媒体图作为单件藏品图。"
+    },
+    {
+      id:"C001", name:"老官山西汉提花织机模型", badge:"线索 · 待核 · 原件/模型/复制件",
+      meta:"西汉 · 古代篇汉代厅",
+      clue:"已知事实：2012-07 至 2013-08 成都文物考古研究所（成都市文物考古工作队）与荆州文物保护中心联合发掘天回镇老官山西汉木椁墓 4 座；M2 出土 4 件竹木制织机模型，分滑框型、连杆型一勾多综提花结构；成博古代篇通史陈列展示该批织机模型相关展品 [S019][S013]。",
+      missing:"成博展柜内每件为原件、模型还是复制件；4 件模型在成博与考古中心之间的分配；藏品号、尺寸现场未在线公开。",
+      closed:"官网展厅新闻只做叙事性介绍，无逐件藏品清单与真复标注；考古中心展陈已出现模型之一与复制件线索 [S026]，分配关系需官方藏品台账确认。",
+      onsite:"① 古代篇汉代厅找到织机模型展柜；② 读展签“出土单位 / 收藏单位 / 原件·复制·模型”标识；③ 记录结构类型（滑框型/连杆型）与残存丝线、染料说明；④ 与考古中心同类展品做对照，不混为一件。",
+      prove:"老官山西汉墓出土织机模型是迄今发现世界上最早的提花织机模型之一，实证汉代蜀锦织造技术水平；出土时部分部件残存丝线与染料 [S013][S019]。",
+      status:"真复待现场展签核对；在线索层，不计真品锚。",
+      trip:"纺织技术史、机械史知识补位；现场观展对照。",
+      sources:["S019","S013","S026"],
+      note:"无可靠单件官方高清图；织机模型与考古中心展品须现场对照。"
+    },
+    {
+      id:"C002", name:"西汉经穴漆人", badge:"线索 · 待核 · 原件/复制件",
+      meta:"西汉 · 古代篇",
+      clue:"已知事实：老官山 3 号墓出土人体经穴漆人像；成博常设展二层将经穴漆人与天回医简列为明星展品；漆人通体髹漆，体表刻绘经络线与腧穴点 [S014][S019]。",
+      missing:"成博展出漆人原件或复制件；与考古中心展出经穴漆俑复制件的对应关系；尺寸、经络腧穴数量线上口径不统一。",
+      closed:"医学文物保护要求高，竹简/漆木器常以复制件展出；线上未见成博官方逐件真复标注。",
+      onsite:"① 核对展签材质与真复标识；② 记录经络线条、腧穴点与文字说明；③ 区分成博件与考古中心复制件；④ 若为复制件，本卡标“复制/复原”，不计真品锚。",
+      prove:"经穴漆人刻绘经络线与腧穴点，是早期针灸经络实物资料；与天回医简共同填补中医史空白 [S014][S019]。",
+      status:"真复待现场展签核对；在线索层。",
+      trip:"医学史、考古文献学知识补位；现场观展对照。",
+      sources:["S014","S019","S026"],
+      note:"无可靠单件官方高清图；注意与考古中心经穴漆俑复制件区分。"
+    },
+    {
+      id:"C003", name:"天回医简（老官山汉墓医学竹简）", badge:"线索 · 待核 · 原件/复制简/影像",
+      meta:"西汉 · 古代篇",
+      clue:"已知事实：M3 出土 920 余支（编号数量）竹简；内容与失传扁鹊脉书相关，研究成果《天回医简》由文物出版社出版；成博通史陈列有医简相关展示 [S014][S019]。",
+      missing:"成博展出竹简是否为原件；展柜内是竹简原件、复制简还是图文影像；展出简枚数与篇目。",
+      closed:"竹简有机质文物保护与展出条件限制；官网未公开展陈逐件清单。",
+      onsite:"① 医简展柜阅读材质说明（竹简原件 / 复制简 / 拓影 / 多媒体）；② 记录篇目与研究出处；③ 不把影像展项标为竹简原件。",
+      prove:"医简内容与失传扁鹊脉书相关，是西汉医学文献研究的重要出土资料 [S014][S019]。",
+      status:"材质形式待现场核对；在线索层。",
+      trip:"医学史知识补位；现场观展对照。",
+      sources:["S014","S019"],
+      note:"无可靠单件官方高清图；影像展项不得标为竹简原件。"
+    },
+    {
+      id:"C004", name:"近世篇实物史料群（G03）", badge:"线索 · 逐件名录待核",
+      meta:"晚清—民国 · 近世篇 4F",
+      clue:"已知事实：近世篇按保路运动、抗战大后方、解放大西南三条主线组织；展陈含纸质史料（章程、股票、同志会报告、布告、报刊）、武器器具、生活实物与照片 [S005]。",
+      missing:"逐件名称、年代、原件/复制状态、藏品号；哪些为借展。",
+      closed:"官网近世篇页只有叙事主线，无展品名录。",
+      onsite:"① 4F 近世篇分区记录展签名称与材质；② 区分纸质原件、影印件、场景复原与照片影像；③ 临展借展标签单独标注。",
+      prove:"展品反映成都保路运动策源地、抗战大后方战略重镇、解放大西南主要战场三条近代主线 [S005]。",
+      status:"馆藏原件为主，逐件待核；复原场景/照片为辅助。",
+      trip:"近代城市史与地方革命史主题；现场观展对照。",
+      sources:["S005","S025"],
+      note:"近世篇单件实物未取得可核验官方高清图；不以他馆同类器物照片填充。"
+    },
+    {
+      id:"C005", name:"民俗篇陈列（改造闭展待核）", badge:"线索 · 待核 · 现场先看展厅门状态",
+      meta:"4F 北侧（6 号展厅）",
+      clue:"已知事实：改造前民俗篇围绕老成都生活方式、民生百业、饮食茶事陈列；2025-10-16 起闭展改造，预告 2026 春季重开；核验日未见重开公告 [S006][S007][S025]。",
+      missing:"当前是否开放；开放后是恢复民俗陈列还是轮换临时展；现有展品目录。",
+      closed:"官网公告未发布重开通知；第三方攻略口径不一 [S033]。",
+      onsite:"① 4F 北侧查看展厅门状态与新展标识；② 拍导览牌日期；③ 未开放则本卡保留“改造中/待核”，不写当前展品；④ 开放后再补具名录与真复状态。",
+      prove:"改造前口径：展陈面积约 1300 平方米、展出文物 728 件，围绕老成都生活方式、民生百业、饮食茶事等 [S025]；该口径为历史信息，不代表当前展陈。",
+      status:"改造闭展待核；未取得 A 级重开公告前，不得写成开放。",
+      trip:"无直接馆藏行程关联；属现场状态核对事项。",
+      sources:["S006","S007","S025","S033"],
+      note:"改造后新展展品未公开；本卡不展示旧展单件图冒充当前陈列。"
+    },
+    {
+      id:"C006", name:"珠玑玉佩借展珠玉文物群（G07）", badge:"线索 · 国博借展 · 非成博馆藏",
+      meta:"新石器—明清 · 3F 特展厅",
+      clue:"已知事实：国博馆藏 620 件（套）借展；已知线索件：西周至春秋串饰（河南三门峡上村岭虢国墓地出土）、元代嵌松石累丝金项链（上海青浦任氏家族墓群出土）；展期 2026-11-27 — 2027-04-05 [S009][S021]。",
+      missing:"逐件名称、年代、出土信息、原件/复制状态；成博是否有少量配套馆藏件。",
+      closed:"官网临展页只给总数与叙事，未发布图录级逐件清单。",
+      onsite:"① 记录每件藏馆标签（国博）；② 区分借展品与成博馆藏；③ 拍照遵守展厅规定；④ 展期结束后展品回国博，不回填成博馆藏台账。",
+      prove:"展览由国博与成博联合主办，展品来自国博馆藏；成博本馆藏品不构成该展主体 [S009][S018][S021]。",
+      status:"借展真品（逐件原件状态待图录/展签核对）；不计入成博馆藏台账。",
+      trip:"古代珠玉工艺与礼仪交流主题；现场观展对照；借展件不构成成博馆藏行程锚点。",
+      sources:["S009","S018","S021","S030"],
+      note:"借展品单件高清图待官方图录；媒体现场图仅 B 级辅助。"
+    },
+    {
+      id:"C007", name:"威基伍德陶瓷三方馆藏群", badge:"线索 · 三方馆藏 · 借展件与成博馆藏件混陈",
+      meta:"18 世纪—当代 · 1F 特展厅",
+      clue:"已知事实：V&A、四川博物院、成都博物馆三方共 202 件；展期 2026-09-30 — 2026-12-27；叙事含中国瓷器西渐与英国 260 余年陶瓷历程 [S010][S029]。",
+      missing:"逐件藏馆归属、器名、年代；成博馆藏件具体是哪些。",
+      closed:"官网临展页无逐件清单。",
+      onsite:"① 展签核对藏馆（V&A / 川博 / 成博）；② 注意闭幕日，晚于 12-27 行程视为撤展；③ 不把欧洲借展件标为成博藏品。",
+      prove:"中国瓷器对欧洲陶瓷的影响是策展开篇线索；现场可对照欧洲威基伍德器物与中国瓷风线索 [S010][S029]。",
+      status:"三方馆藏，借展件与成博馆藏件混陈；逐件归属待核。",
+      trip:"陶瓷中外交流主题；现场观展对照。",
+      sources:["S010","S029"],
+      note:"陶瓷展品单件官方图待图录；现场工艺演示/图像为辅助展项。"
+    },
+    {
+      id:"C008", name:"皮影木偶馆藏群（G04 / G05）", badge:"线索 · 逐件名录待核",
+      meta:"明清—近现代 · 5F",
+      clue:"已知事实：馆藏覆盖全国 30 个省市区皮影木偶；展厅分皮影厅、木偶厅；成都皮影为南派代表 [S016]。",
+      missing:"展厅逐件藏品号、原件/复制件、演出道具与收藏实物区分；B 级件数口径（皮影 2027 件、木偶 233 件）待官方图录复核 [S025]。",
+      closed:"官网专题稿为收藏综述，无逐件名录。",
+      onsite:"① 按厅记录重点影偶风格地域；② 看真复与材质标签；③ 互动 AR 装置标注为数字展项。",
+      prove:"皮影木偶收藏规模、地域构成与成都皮影特点见官网专稿 [S016]；件数为 B 级交叉验证口径 [S025]。",
+      status:"馆藏实物为主，逐件待核；数字互动装置不计真品文物。",
+      trip:"民间戏剧表演艺术主题；现场观展对照。",
+      sources:["S016","S025"],
+      note:"单件影偶图须另配官方藏品图。"
+    },
+    {
+      id:"C009", name:"贝林标本与模型群（G06）", badge:"线索 · 标本/模型逐件待核",
+      meta:"现代 · B1F",
+      clue:"已知事实：贝林捐赠标本 + 馆藏成都周边特有物种标本；官网试运行稿称 300 余件；B 级口径 371 件标本和模型；含仿制白犀牛模型 [S017][S025]。",
+      missing:"每件真实标本 / 模型归属；本地物种标本清单；CITES 与重点保护物种件数官方口径复核。",
+      closed:"展厅说明以场景叙事为主，无逐件标本名录。",
+      onsite:"① 区分剥制标本、模型、复原场景；② 模型件不得标为真实动物标本；③ 记录本地物种标本标签；④ 标本养护闭展安排以现场公告为准。",
+      prove:"本展为自然标本/模型专题，非文物陈列；标本来源与物种线索见官网试运行稿 [S017]。",
+      status:"标本 + 模型混合；模型件非真实标本；逐件区分待现场展签。",
+      trip:"自然观察主题；现场观展对照；不作为文物行程锚点。",
+      sources:["S017","S025"],
+      note:"标本/模型区分以展签为准，图片不替代材质判断。"
+    }
+  ];
+
+  // 去重：A004/A005 状态锚与正式卡复用 id，列表保持上面顺序即可；弹层按点击对象数据打开。
+  var sourceRows = document.getElementById("sourceRows");
+  SOURCES.forEach(function(s){
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td class='src'>"+s.id+"</td><td><span class='badge "+(s.level==="A"?"green":s.level==="B"?"blue":"gray")+"'>"+s.level+"</span></td><td>"+s.org+"</td><td>"+s.title+"</td><td>"+s.date+"</td><td class='src'><a href='"+s.url+"' target='_blank' rel='noopener'>"+s.url+"</a><br><span>支撑："+s.supports+"</span></td>";
+    sourceRows.appendChild(tr);
+  });
+
+  // ---- 路由 ----
+  var levelNav = document.getElementById("tabs");
+  var subNav = document.getElementById("subTabs");
+  var panels = Array.prototype.slice.call(document.querySelectorAll("main section[data-panel]"));
+  var VALID_SUBS = new Set(panels.map(function(p){return p.dataset.panel;}));
+  var DEFAULT_SUB = {exhibitions:"exh:gudai", museum:"museum:overview"};
+
+  function parseHash(){
+    var raw = location.hash.replace(/^#\/?/,"");
+    if(!raw) return {view:"exhibitions", sub:DEFAULT_SUB.exhibitions, anchor:null};
+    var hp = raw.split("#");
+    var path = hp[0], anc = hp[1] || null;
+    var parts = path.split("/");
+    var view = parts[0], slug = parts[1];
+    if(view==="exhibitions"||view==="museum"){
+      var prefix = view==="exhibitions" ? "exh" : "museum";
+      var sub = slug ? prefix+":"+slug : DEFAULT_SUB[view];
+      return {view:view, sub:VALID_SUBS.has(sub)?sub:DEFAULT_SUB[view], anchor:anc};
+    }
+    var anchorId = anc || path;
+    var el = document.getElementById(anchorId);
+    if(el){
+      var p = el.closest("section[data-panel]");
+      if(p) return {view:p.dataset.view, sub:p.dataset.panel, anchor:anchorId};
+    }
+    return {view:"exhibitions", sub:DEFAULT_SUB.exhibitions, anchor:null};
+  }
+  function hashFor(st){
+    if(st.anchor) return "#"+st.anchor;
+    var s = st.sub.split(":");
+    return "#/"+st.view+"/"+s[1];
+  }
+  function applyView(st){
+    panels.forEach(function(p){p.hidden = (p.dataset.panel !== st.sub);});
+    levelNav.querySelectorAll(".tab-btn").forEach(function(a){
+      a.classList.toggle("active", a.dataset.view === st.view);
+    });
+    subNav.querySelectorAll(".subgroup").forEach(function(g){
+      g.hidden = (g.dataset.subgroup !== st.view);
+    });
+    subNav.querySelectorAll("button[data-sub]").forEach(function(b){
+      b.classList.toggle("active", b.dataset.sub === st.sub);
+    });
+    var hc = document.getElementById("heyiCover");
+    var compact = st.sub !== "exh:gudai";
+    if(hc) hc.hidden = compact;
+    var ch = document.getElementById("coverHead");
+    if(ch) ch.classList.toggle("compact", compact);
+  }
+  function jumpAnchor(id){
+    var el = document.getElementById(id); if(!el) return;
+    var doScroll = function(){try{el.scrollIntoView({behavior:"auto", block:"start"});}catch(e){}};
+    requestAnimationFrame(doScroll);
+    var sec = el.closest("section[data-panel]") || document;
+    var imgs = Array.prototype.slice.call(sec.querySelectorAll("img"));
+    Promise.all(imgs.map(function(i){return i.complete?Promise.resolve():i.decode().catch(function(){});}))
+      .then(function(){requestAnimationFrame(doScroll);});
+    setTimeout(doScroll, 900);
+  }
+  function render(st){
+    applyView(st);
+    if(st.anchor){jumpAnchor(st.anchor);}else{window.scrollTo({top:0, behavior:"auto"});}
+  }
+  function navigate(st, push){
+    if(push !== false) history.pushState(null,"",hashFor(st));
+    render(st);
+  }
+  levelNav.addEventListener("click", function(e){
+    var a = e.target.closest("a.tab-btn"); if(!a) return;
+    e.preventDefault();
+    navigate({view:a.dataset.view, sub:DEFAULT_SUB[a.dataset.view]});
+  });
+  subNav.addEventListener("click", function(e){
+    var b = e.target.closest("button[data-sub]"); if(!b) return;
+    var view = b.dataset.sub.indexOf("exh:")===0 ? "exhibitions" : "museum";
+    navigate({view:view, sub:b.dataset.sub});
+  });
+  window.addEventListener("hashchange", function(){render(parseHash());});
+  if("scrollRestoration" in history) history.scrollRestoration = "manual";
+  var init = parseHash();
+  if(location.hash !== hashFor(init)) history.replaceState(null,"",hashFor(init));
+  render(init);
+
+  // ---- 弹层 ----
+  var modal = document.getElementById("artModal");
+  var modalBody = document.getElementById("modalBody");
+  var modalPrev = document.getElementById("modalPrev");
+  var modalNext = document.getElementById("modalNext");
+  var modalClose = document.getElementById("modalClose");
+  var currentIdx = 0, lastFocus = null;
+
+  function sourceLinks(ids){
+    return ids.map(function(id){
+      var s = SOURCES.find(function(x){return x.id===id;});
+      if(!s) return id;
+      return "<span class='src'>["+id+"] "+s.org+" · "+s.title+" · "+s.date+" · <a href='"+s.url+"' target='_blank' rel='noopener'>链接</a>（"+s.supports+"）</span>";
+    }).join("");
+  }
+  function renderModal(idx){
+    var a = ARTIFACTS[idx];
+    if(!a) return;
+    currentIdx = idx;
+    var blocks = "";
+    blocks += "<div class='modal-block'><h4>看见</h4><p>"+a.see+"</p></div>";
+    blocks += "<div class='modal-block'><h4>证明</h4><p>"+a.prove+"</p></div>";
+    blocks += "<div class='modal-block'><h4>真复 / 状态</h4><p>"+a.status+"</p></div>";
+    if(a.clue){
+      blocks += "<div class='modal-block'><h4>线索 · 已知事实</h4><p>"+a.clue+"</p></div>";
+      blocks += "<div class='modal-block'><h4>缺项</h4><p>"+a.missing+"</p></div>";
+      blocks += "<div class='modal-block'><h4>未闭环原因</h4><p>"+a.closed+"</p></div>";
+      blocks += "<div class='modal-block'><h4>现场动作</h4><p>"+a.onsite+"</p></div>";
+    }
+    blocks += "<div class='modal-block'><h4>行程关联</h4><p>"+a.trip+"</p></div>";
+    blocks += "<div class='modal-block'><h4>来源</h4><p>"+sourceLinks(a.sources)+"</p></div>";
+    if(a.note){blocks += "<div class='no-img'>"+a.note+"</div>";}
+    modalBody.innerHTML = "<h3 id='modalTitle'>"+a.name+"</h3><p class='meta'>"+a.meta+" · <span class='badge'>"+a.badge+"</span></p>" + blocks;
+    modalPrev.disabled = (idx === 0);
+    modalNext.disabled = (idx === ARTIFACTS.length - 1);
+  }
+  function openModal(idx){
+    lastFocus = document.activeElement;
+    renderModal(idx);
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalClose.focus();
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener("click", function(e){
+    var card = e.target.closest("button.art-card, [data-art]");
+    if(!card) return;
+    var id = card.dataset.art;
+    var idx = ARTIFACTS.findIndex(function(x){return x.id === id;});
+    if(idx < 0) return;
+    openModal(idx);
+  });
+  modalClose.addEventListener("click", closeModal);
+  modalPrev.addEventListener("click", function(){if(currentIdx>0) openModal(currentIdx-1);});
+  modalNext.addEventListener("click", function(){if(currentIdx<ARTIFACTS.length-1) openModal(currentIdx+1);});
+  modal.addEventListener("click", function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", function(e){
+    if(modal.hidden) return;
+    if(e.key === "Escape"){closeModal();}
+    if(e.key === "ArrowLeft" && currentIdx>0){openModal(currentIdx-1);}
+    if(e.key === "ArrowRight" && currentIdx<ARTIFACTS.length-1){openModal(currentIdx+1);}
+  });
+})();
+</script>
+<script>
+/* release-backhome-file-fallback */
+(function () {
+  function isChineseSourceName() {
+    var name = decodeURIComponent(location.pathname.split('/').pop() || '');
+    return location.protocol === 'file:' && /[\u4e00-\u9fff]/.test(name) && name.indexOf('.html') !== -1;
+  }
+  document.querySelectorAll('a.back-home').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!isChineseSourceName()) return;
+      e.preventDefault();
+      location.href = './' + encodeURIComponent('博物馆说明卡汇总入口.html');
+    });
+  });
+})();
+</script>
+</body>
+</html>

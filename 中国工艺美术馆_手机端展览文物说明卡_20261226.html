@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>中国工艺美术馆（中国非物质文化遗产馆）· 手机端说明卡 · 2026-12-26</title>
+<style>
+:root{
+  --paper:#fbf7ef; --card:#fffdf8; --bg:#f5ecdc; --ink:#2b2620; --muted:#6f6353;
+  --line:#e3d4bd; --cinnabar:#9c4a35; --ochre:#b9823f; --jade:#4f7a6a;
+  --blue:#365d78; --red:#7a2e2a;
+  --shadow:0 6px 20px rgba(120,90,50,.12); --radius:18px;
+  --nav-h:46px; --subnav-h:44px;
+  --font-serif:"Noto Serif CJK SC","Source Han Serif SC","Microsoft YaHei",serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-serif);font-size:14.5px;line-height:1.72}
+a{color:var(--blue);text-decoration:none}
+img{max-width:100%}
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(251,247,239,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab-btn{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:850;white-space:nowrap;cursor:pointer;font-family:var(--font-sans)}
+.tabs .tab-btn.active{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+#subTabs{position:sticky;top:var(--nav-h);z-index:55;display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:rgba(251,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+#subTabs::-webkit-scrollbar{display:none}
+#subTabs .subgroup{display:flex;gap:7px;overflow-x:auto}
+#subTabs .subgroup[hidden]{display:none}
+#subTabs button{flex:0 0 auto;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12.8px;font-weight:850;white-space:nowrap;cursor:pointer;font-family:var(--font-sans)}
+#subTabs button.active{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+header.cover{padding:14px 16px 12px}
+header.cover.compact{padding:10px 16px 10px}
+header.cover.compact .kicker{margin:8px 0 0;padding:7px 11px;font-size:12px;line-height:1.5}
+.back-home{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--cinnabar);font-size:13px;font-weight:900;border:1px solid var(--line);box-shadow:0 2px 8px rgba(74,52,31,.08);font-family:var(--font-sans)}
+.back-home-fab{position:fixed;left:14px;bottom:18px;z-index:45;padding:9px 13px;box-shadow:0 8px 24px rgba(74,52,31,.22)}
+.kicker{display:block;margin:10px 0 0;padding:10px 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;font-size:12.5px;color:var(--muted);font-family:var(--font-sans)}
+.cover h1{font-size:21px;line-height:1.35;margin:10px 0 6px;color:var(--cinnabar)}
+.cover .sub{font-size:14px;color:var(--muted);margin-bottom:8px}
+.meta{font-size:12.5px;color:var(--muted);font-family:var(--font-sans);display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
+.current-note{margin-top:8px;padding:9px 12px;background:#f7ecd2;border:1px solid #e6d39a;border-radius:12px;font-size:12.8px;color:#6b4b2f}
+.stat-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.stat-chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12.5px;font-family:var(--font-sans);color:var(--muted)}
+.stat-chip b{color:var(--ink);font-size:14px}
+main section[hidden]{display:none}
+section{scroll-margin-top:calc(var(--nav-h) + var(--subnav-h) + 12px)}
+h2,h3,h4{scroll-margin-top:calc(var(--nav-h) + var(--subnav-h) + 14px)}
+h2{font-size:17px;margin:20px 0 10px;padding:9px 12px;background:linear-gradient(90deg,#f3e6d0,transparent);border-left:4px solid var(--cinnabar);border-radius:10px}
+h3{font-size:15px;margin:16px 0 8px;color:var(--jade)}
+h4{font-size:13.8px;margin:12px 0 6px;color:var(--ochre)}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 20px}
+li{margin:4px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 14px;margin:12px 0}
+.badge{display:inline-block;font-size:11.5px;line-height:1.5;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;background:#f0e4d2;color:#6b4b2f;white-space:nowrap;font-family:var(--font-sans)}
+.badge.green{background:#e5f2ea;color:var(--jade)}
+.badge.blue{background:#e7f0f6;color:var(--blue)}
+.badge.gold{background:#f7ecd2;color:#8a6420}
+.badge.gray{background:#eee9e1;color:#666}
+.badge.red{background:#f6e2df;color:var(--red)}
+.src{font-size:12px;color:var(--blue);word-break:break-all;font-family:var(--font-sans)}
+.src a{border-bottom:1px solid rgba(54,93,120,.35)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+th{background:#f3e6d0;color:#3c3328;font-family:var(--font-sans);font-size:12.5px}
+tr:nth-child(even) td{background:#fffaf1}
+@media(max-width:760px){table{display:block;overflow-x:auto;white-space:normal}}
+.art-card{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0;overflow:hidden;margin:12px 0;cursor:pointer;color:inherit;box-shadow:var(--shadow);font-family:var(--font-serif)}
+.art-card .body{padding:12px 14px}
+.art-card .title{font-size:16px;font-weight:800;margin-bottom:4px}
+.art-card .meta{font-size:12px;color:var(--muted);margin-bottom:7px;display:block}
+.art-card .desc{font-size:13.5px;color:#4d4035;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clue-card{border-left:4px solid var(--ochre)}
+.clue-card .clue-tag{font-size:11px;color:var(--ochre);font-weight:800;font-family:var(--font-sans)}
+.group-title{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-size:15px;font-weight:800}
+.group-title::after{content:"";height:1px;background:var(--line);flex:1}
+.art-pill{display:inline-block;border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:6px 10px;margin:4px 5px 0 0;font-size:12.5px;cursor:pointer;color:var(--cinnabar);font-family:var(--font-sans)}
+.no-img{margin:8px 0;padding:10px 12px;background:#f0ece4;border:1px dashed var(--line);border-radius:12px;font-size:12.5px;color:var(--muted);font-family:var(--font-sans)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(25,18,12,.58);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:760px;max-height:92vh;overflow-y:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:16px 16px 28px;position:relative;animation:up .22s ease}
+@keyframes up{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.close{position:absolute;top:12px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#fffaf1;color:var(--muted);font-size:18px;cursor:pointer}
+.modal-block{margin:14px 0}
+.modal-block h4{color:var(--cinnabar);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.modal-nav{display:flex;gap:8px;margin:14px 0 6px}
+.modal-nav button{flex:1;border:1px solid var(--line);background:#fffaf1;border-radius:12px;padding:9px 0;font-size:13px;font-weight:800;color:var(--muted);cursor:pointer;font-family:var(--font-sans)}
+.backtop{display:inline-flex;margin:24px 0 0;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#fffaf1;color:var(--cinnabar);font-size:13px;font-weight:800;font-family:var(--font-sans)}
+.toc{margin:10px 0}
+.toc a{display:inline-block;margin:3px 8px 3px 0;font-size:12.5px;color:var(--blue);font-family:var(--font-sans)}
+.exh-mininav{display:flex;gap:7px;overflow-x:auto;margin:10px 0;scrollbar-width:none}
+.exh-mininav::-webkit-scrollbar{display:none}
+.exh-mininav a{flex:0 0 auto;border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:6px 11px;font-size:12px;color:var(--muted);font-family:var(--font-sans)}
+.tbd{color:var(--ochre);font-weight:800}
+.tag-yes{color:var(--jade);font-weight:800}
+details{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px}
+summary{cursor:pointer;font-weight:800;font-size:13.5px;color:var(--cinnabar);font-family:var(--font-sans)}
+.note{font-size:12.3px;color:var(--muted)}
+@media(min-width:720px){.back-home-fab{left:50%;transform:translateX(-50%)}}
+@media print{#tabs,#subTabs,.back-home-fab,.backtop,.modal{display:none}}
+</style>
+</head>
+<body id="top">
+<nav class="tabs" id="tabs" aria-label="一级导航">
+  <a class="tab-btn active" href="#/exhibitions" data-view="exhibitions">展览</a>
+  <a class="tab-btn" href="#/museum" data-view="museum">博物馆各馆</a>
+</nav>
+<nav id="subTabs" aria-label="二级导航">
+  <div class="subgroup" data-subgroup="exhibitions">
+    <button type="button" data-sub="exh:wenmai">文脉华滋·常设主展</button>
+    <button type="button" data-sub="exh:qiuchi">龟兹文化艺术展</button>
+    <button type="button" data-sub="exh:shixi">食系一方·中餐非遗</button>
+  </div>
+  <div class="subgroup" data-subgroup="museum" hidden>
+    <button type="button" data-sub="museum:overview">馆况总览</button>
+    <button type="button" data-sub="museum:permanent">常设主干/工艺门类</button>
+    <button type="button" data-sub="museum:special">临展与专题</button>
+    <button type="button" data-sub="museum:artifacts">重点文物与群像</button>
+    <button type="button" data-sub="museum:verify">核查与来源</button>
+  </div>
+</nav>
+
+<header class="cover" id="coverHead">
+  <a class="back-home" href="./index.html">← 返回博物馆汇总页</a>
+  <a class="back-home back-home-fab" href="./index.html" aria-label="返回博物馆汇总页">← 汇总页</a>
+  <span class="kicker">中国工艺美术馆（中国非物质文化遗产馆）· 手机端说明卡 · 核查基准日 2026-12-26（周六）· 建议档位 M2</span>
+  <h1>中国工艺美术馆（中国非物质文化遗产馆）</h1>
+  <p class="sub">同一公益一类事业单位、同一馆址、同一预约体系、两块牌子；馆藏以当/现代工艺美术创作精品与非遗实物为主，非通史出土文物序列。[S001][S002][S003]</p>
+  <div class="meta">
+    <span>地址：北京市朝阳区湖景东路 16 号</span>
+    <span>开放：9:00–17:00（周一例行闭馆，节假日除外）</span>
+    <span>免费开放 · 实名预约</span>
+  </div>
+  <div class="stat-row">
+    <span class="stat-chip">唯一来源 <b>24</b>（A18 / B5 / C1）</span>
+    <span class="stat-chip">文内引用 <b>197</b> 次（底稿统计口径）</span>
+    <span class="stat-chip">正式卡 <b>6</b> · 线索 <b>8</b></span>
+    <span class="stat-chip">锚 <b>4</b> · 惊喜 <b>2</b> · 群像 <b>9</b></span>
+  </div>
+  <div class="current-note">核验日 2026-12-26：A 级确认当前在展临展 2 个（龟兹展、食系一方）；常设主展 1 个（文脉华滋）；气象万千、锦绣中国、新疆土陶当前状态无 A 级确认，仅列待核/历史档案，不写成在展。[S008][S009][S010][S015][S018][S020]</div>
+</header>
+
+<main class="wrap">
+
+<!-- 首屏常驻正式卡（供弹层打开；各面板内卡片为对应展陈条目） -->
+<div class="art-card" data-art="A-01" id="leadCard" style="margin-top:12px">
+  <div class="body">
+    <div class="title">A-01 山子《岱岳奇观》（正式卡 · 点击查看详情）</div>
+    <span class="meta">翡翠山子（玉雕）· 证据级别 A · 四宝之首 · 镇展锚</span>
+    <div class="desc">官网概况列四宝之首；官网典藏有条目与官方藏品图；尺寸 88cm×60cm×102cm（官网概况页）。常设主展“文脉华滋”核心展品。</div>
+  </div>
+</div>
+
+<!-- ============ 展览组 ============ -->
+
+<section data-panel="exh:wenmai" data-view="exhibitions">
+  <h2>“文脉华滋”——中国工艺美术基本陈列展（常设主展）</h2>
+  <div class="exh-mininav">
+    <a href="#wm-overview">概览</a><a href="#wm-units">单元看点</a><a href="#wm-artifacts">关联文物</a><a href="#wm-status">状态来源</a>
+  </div>
+
+  <h3 id="wm-overview">概览</h3>
+  <div class="card">
+    <p><span class="badge green">常设基本陈列</span><span class="badge gold">单件柜位以现场为准</span></p>
+    <p><b>地点：</b>五层展厅（官方假期公告细化为五层 7–10 展厅；环廊另有轮换小专题）。[S014][S13]</p>
+    <p><b>定位：</b>展名取自“中国工艺美术，承中华文脉滋养……”；2023-01-19 五层预展开放，此后为基本陈列持续运行；官网未见 2026 年闭展换陈公告。[S004][S005]</p>
+    <p><b>票务/预约：</b>随馆免费预约，无单独购票。</p>
+    <p><b>展品规模（学术转载口径，B 级，仅供结构参考）：</b>第二单元七类馆藏 193 件（套）；第三单元约 217 件（套）；以官网现场台账为准。[S006]</p>
+  </div>
+
+  <h3 id="wm-units">单元看点</h3>
+  <div class="card">
+    <h4>一、天工开物</h4>
+    <p>始于文明肇始，迄于新中国成立，沿历史站点呈现玉石雕琢、陶瓷、纺织染绣、漆器、牙骨角雕、竹木雕、金属等传统工艺演进概要。[S004][S006]</p>
+    <h4>二、大国匠作</h4>
+    <p>新中国成立以来工艺美术匠人创作珍品；含馆藏四件大型翡翠艺术珍品（翡翠四宝），以及玉石雕、陶瓷、髹漆、织染绣、牙角骨雕、竹木工艺、金属工艺七类馆藏品。[S004][S006]</p>
+    <h4>三、美好生活</h4>
+    <p>新时代国家、社会、个人三个层面的工艺美术发展；国家形象与国家礼品、人民对美好生活向往等篇章。[S006]</p>
+  </div>
+
+  <h3 id="wm-artifacts">关联文物</h3>
+  <p>本展关联正式卡为翡翠四宝（A-01～A-04，详见“重点文物与群像”面板）；其余馆藏按门类群像带过（G-01～G-08）。“天工开物”单元古代题材器物真复/借展状态见线索卡 C-01。</p>
+  <button class="art-card" data-art="A-01">
+    <div class="body"><div class="title">山子《岱岳奇观》（翡翠四宝之一）</div>
+    <span class="meta">玉雕（翡翠山子）· 五层“大国匠作”单元 · 证据级别 A</span>
+    <div class="desc">官网概况列四宝之首；典藏条目材质标注翡翠；尺寸 88cm×60cm×102cm；1989 年国务院嘉奖令表彰创作集体。</div></div>
+  </button>
+  <button class="art-card" data-art="A-02">
+    <div class="body"><div class="title">花薰《含香聚瑞》（翡翠四宝之一）</div>
+    <span class="meta">玉雕（翡翠花薰）· 五层“大国匠作”单元 · 证据级别 A</span>
+    <div class="desc">四宝之一；尺寸 65cm×47.5cm×96cm；镂空浮雕与活环链结构。</div></div>
+  </button>
+  <button class="art-card" data-art="A-03">
+    <div class="body"><div class="title">花篮《群芳揽胜》（翡翠四宝之一）</div>
+    <span class="meta">玉雕（翡翠提梁花篮）· 五层“大国匠作”单元 · 证据级别 A</span>
+    <div class="desc">四宝之一；尺寸 42.3cm×30cm×97cm；B 级“玉器史最大花卉作品”表述未获官网确认，不写入正式说明。</div></div>
+  </button>
+  <button class="art-card" data-art="A-04">
+    <div class="body"><div class="title">插屏《四海腾欢》（翡翠四宝之一）</div>
+    <span class="meta">玉雕（翡翠插屏）· 五层“大国匠作”单元 · 证据级别 A</span>
+    <div class="desc">四宝之一；横向屏幅；官网概况页列于四宝序列。</div></div>
+  </button>
+
+  <h3 id="wm-status">状态来源</h3>
+  <div class="card">
+    <p><span class="badge gold">待核：真复清单</span>馆藏当代创作精品为陈列主体；“天工开物”中古代工艺题材器物存在复制品/仿制件（如公开报道提及战国凤鸟莲花豆等标注复制品），须以展签为准；部分历史题材器物可能为借展或专题征集，官网未发布逐件来源清单。[S007][S006]</p>
+    <p class="note">图片政策：本展单件藏品图为官网典藏条目官方水印图；本 HTML 未内嵌外部图片，无可靠单件图处一律写“无可靠单件图”，不使用相似图、AI 图或复原图冒充原件。</p>
+    <p class="src">来源：[S001] [S003] [S004] [S005] [S006] [S007] [S013] [S014] [S023]</p>
+  </div>
+</section>
+
+<section data-panel="exh:qiuchi" data-view="exhibitions" hidden>
+  <h2>“坚固万岁人民喜”——龟兹文化艺术展（当前在展 · 临展）</h2>
+  <div class="exh-mininav">
+    <a href="#qc-overview">概览</a><a href="#qc-units">单元看点</a><a href="#qc-artifacts">关联文物</a><a href="#qc-status">状态来源</a>
+  </div>
+
+  <h3 id="qc-overview">概览</h3>
+  <div class="card">
+    <p><span class="badge green">当前在展</span><span class="badge blue">临展 · 合作主办</span></p>
+    <p><b>展期：</b>2026.09.30 – 2027.04.05（覆盖核验日 2026-12-26）。[S008]</p>
+    <p><b>地点：</b>四层南侧 3、4 展厅。[S001][S008]</p>
+    <p><b>主办：</b>中国非物质文化遗产馆、新疆维吾尔自治区党委宣传部、新疆维吾尔自治区文化和旅游厅、新疆维吾尔自治区龟兹研究院；2026 年度新疆维吾尔自治区文艺扶持激励资金项目。[S008]</p>
+  </div>
+
+  <h3 id="qc-units">单元看点</h3>
+  <div class="card">
+    <p><b>叙事主线：</b>古代龟兹地处塔里木盆地北缘、天山南麓绿洲带，扼丝绸之路北道中段；龟兹石窟壁画与造像、龟兹乐舞、“五旦七声”与隋唐燕乐二十八调的关系；以汉代摩崖铭文“坚固万岁人民喜，长寿亿年宜子孙”（龟兹左将军刘平国）及安西副都护墓志等史料，呈现西域与中原血脉同源、制度同轨、文化同根。[S008]</p>
+  </div>
+
+  <h3 id="qc-artifacts">关联文物</h3>
+  <div class="card">
+    <p><span class="badge gold">展品边界待现场核对</span>官网页未列逐件名录：页面展示龟兹主题图文、场景与多媒体大屏；具体文物/摹本/图片、借展单位须现场核对展签。<b>不得在本卡中把未核实的壁画原作写成出土原件。</b>[S008]</p>
+    <div class="no-img">无可靠单件图：龟兹展文物单件图需现场或官网后续条目确认；本卡不使用相似壁画照片或 AI 复原图冒充原件。</div>
+  </div>
+
+  <h3 id="qc-status">状态来源</h3>
+  <div class="card">
+    <p><span class="badge green">状态：当前在展（A 级官网展览页展期覆盖核验日）</span></p>
+    <p class="note">现场动作：核对展签“原件 / 摹本（传摹）/ 资料图片 / 借展”字样与借展单位；记录多媒体展项与实体展品边界。</p>
+    <p class="src">来源：[S001] [S008]</p>
+  </div>
+</section>
+
+<section data-panel="exh:shixi" data-view="exhibitions" hidden>
+  <h2>“食系一方”——中餐非遗主题展（当前在展 · 临展）</h2>
+  <div class="exh-mininav">
+    <a href="#sx-overview">概览</a><a href="#sx-units">单元看点</a><a href="#sx-artifacts">关联文物</a><a href="#sx-status">状态来源</a>
+  </div>
+
+  <h3 id="sx-overview">概览</h3>
+  <div class="card">
+    <p><span class="badge green">当前在展</span><span class="badge blue">临展 · 合作主办</span></p>
+    <p><b>展期：</b>2026-12-22 至 2027-02-21（2026-12-22 冬至开展；覆盖核验日）。[S009]</p>
+    <p><b>地点：</b>四层 5、6 展厅。[S009]</p>
+    <p><b>背景事件：</b>2026 年 12 月 1 日，“中餐——中国人关于食物烹饪及享用的知识和实践”列入联合国教科文组织人类非物质文化遗产代表作名录。[S009][S010]</p>
+    <p><b>主办/联合主办：</b>主办：中国非物质文化遗产馆、江苏省文化和旅游厅；联合主办：贵州省文化和旅游厅、淄博市文化和旅游局、佛山市顺德区文化广电旅游体育局。[S009]</p>
+  </div>
+
+  <h3 id="sx-units">单元看点</h3>
+  <div class="card">
+    <p><b>五大板块（文旅部口径，A 级）：</b>“水韵江苏 食味绵长”“发酵和鸣 山野生生”“一方风土 百味生活”“齐风淄味”“寻味顺德”；第一、第二板块呈现江苏、贵州地方饮食非遗；第三板块围绕食材、食材加工、烹饪方法、食养和食礼展开；第四、第五板块呈现淄博、顺德地方饮食非遗；展览结合中餐非遗项目安排传承人现场制作、技艺演示或公众体验（日程以现场公告为准）。[S010]</p>
+  </div>
+
+  <h3 id="sx-artifacts">关联文物</h3>
+  <button class="art-card" data-art="B-02">
+    <div class="body"><div class="title">中餐非遗地域场景群（本展内）</div>
+    <span class="meta">非遗实物 + 生活场景复原 + 图文 · 四层 5、6 厅 · 证据级别 A</span>
+    <div class="desc">江苏、贵州、淄博、顺德五板块；结合 2026 年中餐列入 UNESCO 人类非遗代表作名录；传承人演示日程以现场公告为准。</div></div>
+  </button>
+  <div class="card">
+    <p><b>展品性质：</b>地方饮食制作技艺、传统食器、饮食习俗与生活场景展示；食器与技艺实物、图文与场景复原并存；现场以展签区分实物与复原场景。[S009][S010]</p>
+    <div class="no-img">无可靠单件图：食器单件配图待现场核对；本卡不使用相似餐饮器物照片或 AI 图冒充原件。</div>
+  </div>
+
+  <h3 id="sx-status">状态来源</h3>
+  <div class="card">
+    <p><span class="badge green">状态：当前在展（A 级官网展讯 + 文旅部报道）</span></p>
+    <p class="note">现场动作：区分当代非遗项目实物与场景复原；传承人演示时段以现场公告/公众号当期排期为准，本卡不预设演出排期。</p>
+    <p class="src">来源：[S009] [S010]</p>
+  </div>
+</section>
+
+<!-- ============ 博物馆组 ============ -->
+
+<section data-panel="museum:overview" data-view="museum" hidden>
+  <h2>馆况总览</h2>
+
+  <h3>机构名称与边界（两块牌子，同一机构）</h3>
+  <div class="card">
+    <p><b>官方全称（并列写法）：</b>中国工艺美术馆（中国非物质文化遗产馆）；官网页眉与展讯常用“中国工艺美术馆 中国非物质文化遗产馆”并列写法。[S001][S002][S003]</p>
+    <p><b>简称：</b>中国工美馆、中国非遗馆；官方公众号名称为“中国工美馆 中国非遗馆”。[S003]</p>
+    <p><b>机构关系（关键结论，避免误写）：</b>二者为同一公益一类事业单位、同一馆址、同一预约体系、两块牌子；并非两个独立博物馆，也非同址两馆各自独立运营。[S002][S003]</p>
+    <p><b>沿革：</b>中国工艺美术馆 1977 年 12 月经国务院批准筹建，1990 年对外开放，原址在北京市复兴门内大街 101 号；先后隶属轻工业部、国家经贸委、国资委；2006 年划转原文化部、由中国艺术研究院管理；2008 年搬离原址；2011 年 8 月新馆立项；2019 年 3 月 30 日奠基；2022 年 1 月经中编办批复加挂中国非物质文化遗产馆牌子；2022 年 2 月 5 日正式对外开放；2024 年 4 月纳入文化和旅游部直属单位序列。主管：文化和旅游部（公益一类事业单位）。[S002][S003]</p>
+  </div>
+
+  <h3>馆址、交通与入馆锚点</h3>
+  <div class="card">
+    <p><b>地址：</b>北京市朝阳区湖景东路 16 号；邮编 100101。[S002][S003]</p>
+    <p><b>区位：</b>北京中轴线北延长线上，西临奥林匹克公园龙形水系，东接中国共产党历史展览馆，南邻“鸟巢”“水立方”，北靠中国科学技术馆。[S001][S003]</p>
+    <p><b>地铁：</b>8 号线 / 15 号线奥林匹克公园站（B 口或 G 口；官网旧页另列 15 号线安立路站 A 口）；公交 311 / 319 / 379 / 419 / 450 / 466 / 484 / 695 路，豹房西站或洼里南口站。[S001][S014]</p>
+    <p><b>入馆门：</b>东南门（面向党史展览馆一侧）；入馆需安检。[S014]</p>
+    <p><b>联系电话：</b>010-87991800（咨询台另有 010-87991866 失物咨询）；文旅部页面列办公电话 010-87991829。[S001][S002][S014]</p>
+  </div>
+
+  <h3>开放时间、预约与票务</h3>
+  <div class="card">
+    <p><b>开放时间：</b>9:00–17:00；16:00 停止入馆，17:00 清场；周一例行闭馆（法定节假日除外/不闭馆）。核验日 2026-12-26 为周六，属正常开放日。[S001][S014]</p>
+    <p><b>票务：</b>免费对外开放；无单独特展收费信息（官网展览页未见收费标注）。[S003][S014]</p>
+    <p><b>预约：</b>观众需提前通过微信公众号或官网实名预约，约满为止；每日有余票时可持身份证在入馆处完成预约验票一体化；周末和节假日只接受线上预约。散客每订单最多 6 人；14 周岁以下儿童不可单独预约，须成年人陪同；不能按时参观需至少提前 2 小时取消（上午时段 7:00 前、下午时段 11:00 前）；累计爽约 3 次，60 天内不可预约；暂不接受团体预约。外籍及港澳台观众持有效证件经公众号或官网预约二维码入馆；70 岁以上老人、残障人士、现役军人等特殊群体，当日名额未满时可持身份证及身份证明到票务中心由工作人员协助现场预约。[S014]</p>
+    <p><b>放票窗口：</b>官网旧页提示可提前 1–7 日预约；以公众号/官网当日预约页为准。[S014]</p>
+  </div>
+
+  <h3>体量、楼层与展厅口径（两种官方口径并存，须并列标注）</h3>
+  <div class="card">
+    <p><b>建筑面积：</b>91126 平方米；南北长 201 米，宽 75 米，高 50 米；地上 6 层、地下 2 层。[S001][S003]</p>
+    <ul>
+      <li>官网概况/首页：设 <b>7 个展厅，1 个多功能厅</b>。[S001][S003]</li>
+      <li>文旅部直属单位简介：设置 <b>14 个展厅</b>。[S002]</li>
+      <li>展厅分布图（官网旧站首页）可见：1F–2F 中央大厅、1、2 展厅、多功能厅；4F 3、4、5、6 展厅；5F 7、8、9、10 展厅；6F 11、12、13、14 展厅；另各层设环廊展厅与西侧厅。[S014]</li>
+    </ul>
+    <p class="note">现场动作：以楼层导览图门牌为准；本 HTML 不把 7 厅 / 14 厅口径写成互相矛盾的错误结论。</p>
+    <p><b>建筑设计：</b>借鉴故宫太和殿尺度比例，对称结构；立面三段式（石材层、通透平台层、凌空多宝阁），象征天地人“三才”；外立面褐铜色金属格栅提炼自花窗纹案与博古架形式。[S003]</p>
+  </div>
+
+  <h3>适合 / 不适合人群与建议时长</h3>
+  <div class="card">
+    <p><b>适合：</b>工艺美术与手工艺爱好者；非遗活态传承、戏曲/乐器/民俗主题观众；亲子社教（五层西侧青少年活动中心承接二十四节气等研学）；奥林匹克园区顺路半日游。[S014]</p>
+    <p><b>不适合 / 预期管理：</b>寻找考古出土重器、青铜/陶瓷通史序列、古书画原作的观众——本馆不以古代出土文物陈列为主。</p>
+    <p><b>建议时长：</b>2–3 小时（只看五层基本陈列 + 一层专题约 1.5 小时；加四层、六层专题与社教空间约 3 小时）。</p>
+  </div>
+
+  <h3>动线（标准版与极限压缩版）</h3>
+  <div class="card">
+    <h4>标准版（约 2–3 小时）</h4>
+    <ol>
+      <li>东南门入馆（面向党史展览馆一侧）→ 一层中央大厅/多功能厅</li>
+      <li>四层（专题展：龟兹展 3、4 厅；食系一方 5、6 厅）</li>
+      <li>五层（文脉华滋基本陈列 + 翡翠四宝）</li>
+      <li>六层（气象万千及环廊专题——当前状态待核，见“临展与专题”面板）</li>
+    </ol>
+    <p class="note">休息区在四、五层中厅两侧；展厅内请勿饮食，勿触碰藏品。[S014]</p>
+    <h4>极限压缩版（约 1.5 小时）</h4>
+    <ol>
+      <li>四层 3、4 厅龟兹展 → 5、6 厅食系一方（同层衔接）</li>
+      <li>五层文脉华滋“大国匠作”单元翡翠四宝展柜，接“美好生活”单元</li>
+      <li>时间余量内再上六层；无余量则跳过六层待核展厅。</li>
+    </ol>
+  </div>
+
+  <h3>避坑与扑空提示</h3>
+  <div class="card">
+    <ul>
+      <li>周一闭馆，节假日另行公告；周末节假日必须线上预约。[S014]</li>
+      <li>馆内不提供停车位；驾车建议停天天中影汇、天虹商场或党史展览馆南侧收费停车场。[S014]</li>
+      <li>一层文创店 2026-11-23 公告装修暂停、临时迁至二层西门厅文创店；2026-12-22 公告一层文创店已完成装修恢复开放；若现场另有调整以当日公告为准。[S11][S12]</li>
+      <li>真复边界：馆藏主体为当/现代工艺美术创作精品；“天工开物”单元古代题材器物含复制/仿制件线索；临展可见壁画摹本、出土器物资料图片、非遗传承人实物、场景复原与多媒体/纱幕投影展项，条目须分别标注性质。[S006][S010]</li>
+      <li>未取得逐件藏品名录：官网典藏按门类分页展示，无总目录下载；单件在展/库藏状态、作者、年代、表彰信息线上无法全部核对（详见“核查与来源”台账）。</li>
+    </ul>
+  </div>
+
+  <h3>偏好档（当前行程 / 同行人 / 时间约束；未确认项标“待确认”）</h3>
+  <div class="card">
+    <ul>
+      <li><b>偏好门类：</b>玉雕、织染绣、陶瓷、漆器、金属工艺、牙角骨雕、竹木、玻璃、唐卡、民族民间综合；非遗活态传承/戏曲乐器主题。[S014]</li>
+      <li><b>同行人：</b>亲子社教（青少年活动中心在五层西侧）；具体同行人构成与儿童年龄待确认。[S013]</li>
+      <li><b>时间约束：</b>建议 2–3 小时；是否半日顺路、是否安排社教体验场次，待确认。</li>
+      <li><b>当前行程联动：</b>奥林匹克园区顺路；与邻近党史展览馆、科技馆仅为地理相邻，无藏品隶属关系。[S001]</li>
+      <li><b>已看馆/明确不喜欢：</b>待确认；若偏好考古出土重器、通史序列、古书画原作，预期管理见上节。</li>
+    </ul>
+  </div>
+</section>
+
+<section data-panel="museum:permanent" data-view="museum" hidden>
+  <h2>常设主干 / 工艺门类</h2>
+
+  <h3>馆藏门类与总量口径</h3>
+  <div class="card">
+    <p><b>门类（官网概况列 11 类；文旅部页面列 12 类，口径并存）：</b>玉雕、石雕、竹/木雕、牙角骨雕、织染绣、陶瓷、漆器漆艺、金属工艺、玻璃、唐卡、民族民间（综合）。[S001][S003]</p>
+    <p><b>总量口径：</b>以新中国成立之后创作的工艺美术作品为主，其中 <b>1895 件套为工艺美术精珍</b>；官网未见更上层级的藏品总数（件套）公布。注意：1895 件套是“精珍”口径，不等于全部馆藏件数，也不等于当前在展展品数。[S001][S003]</p>
+    <p><b>展品性质提示（本馆与通史考古馆的核心区别）：</b></p>
+    <ul>
+      <li>馆藏主体为当/现代工艺美术创作精品（含国家级/省级工艺美术大师、非遗传承人作品），不自动等同于古代文物，也不等同于官方定级“镇馆之宝”。</li>
+      <li>基本陈列“天工开物”单元为呈现工艺发展史，其中古代题材器物存在复制品/仿制件；现场须以展签标注为准（见线索 C-01）。[S006][S007]</li>
+      <li>临展中可见壁画摹本（传摹）、出土器物资料图片、非遗传承人实物、场景复原与多媒体/纱幕投影展项，条目须分别标注性质。[S006][S010]</li>
+    </ul>
+  </div>
+
+  <h3>常设基本陈列：文脉华滋（五层）</h3>
+  <div class="card">
+    <p>三单元结构与看点见“展览”面板“文脉华滋”条目；本面板仅列门类对照：</p>
+    <table>
+      <thead><tr><th>单元</th><th>叙事侧重</th><th>门类对照</th></tr></thead>
+      <tbody>
+        <tr><td>天工开物</td><td>文明肇始至新中国成立的传统工艺演进概要</td><td>玉石雕琢、陶瓷、纺织染绣、漆器、牙骨角雕、竹木雕、金属等 [S004][S006]</td></tr>
+        <tr><td>大国匠作</td><td>新中国成立以来匠人创作珍品；翡翠四宝所在单元</td><td>玉石雕、陶瓷、髹漆、织染绣、牙角骨雕、竹木工艺、金属工艺 [S004][S006]</td></tr>
+        <tr><td>美好生活</td><td>新时代国家、社会、个人层面的工艺美术发展</td><td>国家形象与国家礼品、生活篇章 [S006]</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>机构边界辨析（防止混写）</h3>
+  <div class="card">
+    <p><b>与中国艺术研究院：</b>2006–2024 年间由中国艺术研究院代为管理/相关项目合作；2024 年 4 月起为文旅部直属单位。本馆馆藏展品不等于中国艺术研究院旧藏；开馆首展“中华瑰宝”部分展品来自研究院收藏，需在具体条目上分别标注来源。[S002][S003][S006]</p>
+    <p><b>与国家博物馆、故宫博物院、中国科技馆、党史展览馆：</b>东邻党史展览馆、北邻科技馆，仅为地理相邻，无藏品隶属关系。[S001]</p>
+    <p><b>与地方工艺美术/非遗馆：</b>本馆为国家级场馆；各地非遗馆、工艺美术馆为地方机构，不并入本馆藏品口径。</p>
+  </div>
+</section>
+
+<section data-panel="museum:special" data-view="museum" hidden>
+  <h2>临展与专题（含待核专题、历史闭幕展档案）</h2>
+  <p class="note">纪律：状态为“待核/筹备/已闭幕/历史展”的内容不冒充当前展览；下列待核专题与历史档案仅作台账，现场以门牌、展签与官网最新公告为准。</p>
+
+  <h3>当前 A 级确认在展临展（另见“展览”面板）</h3>
+  <div class="card">
+    <table>
+      <thead><tr><th>展览</th><th>展期 / 地点</th><th>状态</th><th>来源</th></tr></thead>
+      <tbody>
+        <tr><td>“坚固万岁人民喜”——龟兹文化艺术展</td><td>2026.09.30–2027.04.05；四层南侧 3、4 厅</td><td><span class="badge green">当前在展</span></td><td>[S008]</td></tr>
+        <tr><td>“食系一方”——中餐非遗主题展</td><td>2026-12-22–2027-02-21；四层 5、6 厅</td><td><span class="badge green">当前在展</span></td><td>[S009][S010]</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>状态待核专题（无 2026 年 A 级当前状态公告，不写成在展）</h3>
+  <div class="card">
+    <h4>“气象万千”——中国非遗保护实践主题展（六层 13、14 展厅）</h4>
+    <p><span class="badge gold">常设/延续性专题 · 当前状态待核</span>官网展览页原文：2024-06-07 开展，“展览持续至 2025 年 6 月”；但 2025-04 官方微博假期公告、2025–2026 社教活动文稿仍将“气象万千”列为可进入展厅。2026 年是否延续开放、是否局部换陈，缺 2026 年 A 级状态公告。[S15][S13]</p>
+    <p><b>规模与结构（官网页 A 级）：</b>展出国家级非遗代表性项目、列入教科文组织非遗名录名册项目 100 余项，600 多件（套）展品，涵盖非遗十大门类；文字、图片、实物实景、多媒体互动。分三部分：①2013 年 11 月至 2024 年 3 月期间考察过的非遗项目保护传承情况；②六个场景：传统表演艺术（原貌呈现徽州古戏楼，京剧、黄梅戏、昆曲等 16 个项目，戏曲名家现场展演 + 纱幕投影）；传统美术与传统技艺（刺绣、年画、石雕、木雕、营造技艺等 60 个项目）；传统制茶技艺；民间文学与民俗（三大史诗、端午节等 14 个项目）；③我国履行《保护非物质文化遗产公约》20 年的非遗保护制度与中国经验。[S15]</p>
+    <p><b>展项边界：</b>古戏楼为场景原貌呈现/复原空间；纱幕投影、多媒体展项属影像/数字展项；传承人现场展演为活态环节，不等同于陈列文物。[S15]</p>
+    <p class="note">现场动作：到六层 13、14 展厅门牌确认标题与开放状态；若已撤换，按新展标题建档。</p>
+
+    <h4>“锦绣中国”——刺绣公共教育展（六层南侧 12 展厅）</h4>
+    <p><span class="badge gold">状态待核</span>官网展览页位于六层南侧 12 展厅；2024-10-18 开幕，国家文物局页面称持续至 12 月 2 日（2024 年口径）；2025-01-25 官网春节假期公告仍列六层 12 展厅在列；2026-12-26 当日官网首页/日历未显示。展品：苏绣、蜀绣、湘绣、粤绣、京绣、苗绣、满绣、水族马尾绣等当代传承创新成果 200 余件/套，五单元（黄河铺绮绣、长江驭锦鸾、木棉绽粤江、丹曦映北国、鱼龙舞南溟）。性质为当代绣作与传承人作品，非古代绣品原件。[S18][S19][S13]</p>
+
+    <h4>新疆土陶艺术展（四层北侧 5 号展厅）</h4>
+    <p><span class="badge gold">状态待核</span>官网展览页位于四层北侧 5 号展厅；内容为史前以来新疆各时期出土陶器资料图片 + 列入国家级非遗名录的土陶技艺相关实物；附线上 3D 展。2025-01 官网假期公告仍列四层 5 展厅；当前地面展厅状态待核；线上展链接可访问性需另行确认。[S20][S13]</p>
+
+    <h4>其他环廊 / 西侧厅小专题（线索级）</h4>
+    <p>茶文化茶生活展、中华历代服饰泥塑展等线索仅见于地方平台（C 级）；未取得官网 A 级当前展期，列入线索 C-05，不建正式卡。[S21]</p>
+  </div>
+
+  <h3>历史临展 · 已闭幕（仅作台账，不得写成在展）</h3>
+  <details>
+    <summary>展开 4 个已闭幕历史展台账</summary>
+    <table>
+      <thead><tr><th>展览</th><th>官方展期</th><th>地点</th><th>性质 / 备注</th><th>来源</th></tr></thead>
+      <tbody>
+        <tr><td>摹壁寻古 丹青致远——广胜寺《药师佛佛会图》及中国古代壁画传摹展</td><td>2026-09-24 至 2026-11-15（已闭幕）</td><td>一层 1、2 展厅</td><td>原作现藏美国大都会艺术博物馆（著录《药师经变》）；本展为研究性临摹/传摹作品，非原作；主办中国艺术研究院，本馆支持。</td><td>[S006][S16]</td></tr>
+        <tr><td>京华瑰宝 万象焕新——2026 年北京工艺美术宣传活动月·精品荟萃</td><td>2026-09-11 至 2026-11-15（官网首页列已过期）</td><td>四层 6 展厅</td><td>当代工美精品专题；已闭幕，当前 6 厅由“食系一方”使用。</td><td>[S001]</td></tr>
+        <tr><td>山河入玉——岫岩玉雕创新展</td><td>2026-09-23 至 2026-11-29（官网首页列已过期）</td><td>五层环廊展厅</td><td>轮换小专题；环廊展厅后续主题待核。</td><td>[S001]</td></tr>
+        <tr><td>高原丝路 瞿昙之光——青海丝路文物与瞿昙寺壁画艺术展</td><td>2026-04-21 至 2026-08-31（B 级媒体口径，已闭幕）</td><td>一层 1、2 展厅</td><td>文物 84 件、壁画临摹艺术品 113 件；一级文物首次进京等表述来自媒体，未在官网逐条核到。</td><td>[S17]</td></tr>
+      </tbody>
+    </table>
+  </details>
+</section>
+
+<section data-panel="museum:artifacts" data-view="museum" hidden>
+  <h2>重点文物与群像</h2>
+
+  <h3>三类判断定级口径声明</h3>
+  <div class="card">
+    <p>官网称四件翡翠珍品“堪称国宝级的稀世珍宝”，并记 1989 年国务院颁发嘉奖令对创作集体给予嘉奖；但官网未发布一级文物等法定定级清单。以下“镇馆锚 / 重点锚”为陈列与传播口径，<b>不是法定文物定级</b>；本卡文案避免“国家一级文物”“官方镇馆之宝排名”等表述。[S001][S003]</p>
+  </div>
+
+  <div class="group-title">一、镇馆之宝 / 镇展锚（重点锚 4 件）</div>
+  <p>四件大型翡翠艺术珍品合称 <b>翡翠四宝</b>，陈列于五层基本陈列“大国匠作”单元；1989 年国务院嘉奖令表彰创作集体。[S001][S003]</p>
+  <button class="art-card" data-art="A-01"><div class="body"><div class="title">A-01 山子《岱岳奇观》</div><span class="meta">翡翠山子（玉雕）· 证据级别 A · 四宝之首</span><div class="desc">官网概况列四宝之首；官网典藏有条目与官方藏品图；尺寸 88cm×60cm×102cm（官网概况页）。</div></div></button>
+  <button class="art-card" data-art="A-02"><div class="body"><div class="title">A-02 花薰《含香聚瑞》</div><span class="meta">翡翠花薰（玉雕）· 证据级别 A</span><div class="desc">官网典藏有条目；尺寸 65cm×47.5cm×96cm（官网概况页）。</div></div></button>
+  <button class="art-card" data-art="A-03"><div class="body"><div class="title">A-03 花篮《群芳揽胜》</div><span class="meta">翡翠提梁花篮（玉雕）· 证据级别 A + B（辅助）</span><div class="desc">官网典藏有条目；尺寸 42.3cm×30cm×97cm（官网概况页）；B 级资料称其为中国玉器艺术史上最大花卉作品之一，该表述不单独进入正式卡。</div></div></button>
+  <button class="art-card" data-art="A-04"><div class="body"><div class="title">A-04 插屏《四海腾欢》</div><span class="meta">翡翠插屏（玉雕）· 证据级别 A</span><div class="desc">官网典藏有条目；官网概况页列尺寸于四宝序列。</div></div></button>
+  <p class="note">共同来源与真复状态：四件均为馆藏玉雕创作精品（当代工艺美术作品），非出土古玉；创作集体为上世纪 80 年代北京玉器厂体系，历时约 8 年完成（B 级行业学会口径，辅助说明）。[S001][S003][S006][S22]</p>
+  <p class="note">为什么没有更多“镇馆锚”：官网未对其他藏品发布同等层级的表彰或定级表述；其余玉雕、织绣、陶瓷等藏品按群像处理。</p>
+
+  <div class="group-title">二、惊喜出圈 / 值得单拎（2 项）</div>
+  <button class="art-card" data-art="B-01"><div class="body"><div class="title">B-01 古戏楼场景与戏曲展演展项（“气象万千”展内）</div><span class="meta">场景复原 + 纱幕投影 + 活态展演 · 展厅状态待核 · 证据级别 A（展项描述）</span><div class="desc">传统表演艺术项目原貌复原徽州古戏楼，京剧、黄梅戏、昆曲等 16 个项目；对亲子与戏曲观众有现场吸引力。</div></div></button>
+  <button class="art-card" data-art="B-02"><div class="body"><div class="title">B-02 中餐非遗地域场景群（“食系一方”展内）</div><span class="meta">当代非遗实物 + 场景复原 · 四层 5、6 厅 · 证据级别 A</span><div class="desc">江苏、贵州、淄博、顺德地域饮食非遗与食器、生活场景；结合 2026 年中餐列入 UNESCO 人类非遗代表作名录的热点；五板块地域叙事清晰。</div></div></button>
+
+  <div class="group-title">三、群像带过（9 行短表）</div>
+  <p class="note">下列为官网典藏门类与展览中可识别的群像层级对象；单件年代、作者、在展/库藏状态未经逐件 A 级核对，HTML 中只做门类概述或列表，不展开为锚点卡。</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>名称 / 对象</th><th>门类 / 器类</th><th>位置（已知）</th><th>一句看点</th><th>真复 / 性质状态</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>G-01</td><td>玉雕《三英战吕布》等玉雕典藏条目</td><td>玉雕</td><td>官网典藏·玉雕分页</td><td>官网典藏分页可检索的当代玉雕作品群。</td><td>馆藏当代玉雕作品；在展/库藏待核。</td><td>[S23]</td></tr>
+      <tr><td>G-02</td><td>玉雕《大千佛国图》山子</td><td>玉雕山子</td><td>官网典藏·玉雕分页</td><td>宗教题材山子题材作品。</td><td>同上。</td><td>[S23]</td></tr>
+      <tr><td>G-03</td><td>织染绣馆藏群（绣种含苏、蜀、湘、粤、京绣、苗绣、满绣、马尾绣等，跨基本陈列与刺绣专题展）</td><td>织染绣</td><td>五层基本陈列；六层 12 厅（待核）</td><td>针法、绣种与地域风格对照。</td><td>当代绣作/传承人作品为主；古代绣品原件未见官网条目。</td><td>[S18][S001]</td></tr>
+      <tr><td>G-04</td><td>陶瓷馆藏群（含龙泉青瓷烧制技艺相关展品，跨基本陈列与非遗展厅）</td><td>陶瓷</td><td>五层 / 六层（待核）</td><td>传统窑口技艺与当代作品对照。</td><td>馆藏作品 + 非遗技艺实物；出土陶器多为资料图片（见土陶展线索）。</td><td>[S15][S20]</td></tr>
+      <tr><td>G-05</td><td>漆器漆艺馆藏群</td><td>漆器漆艺</td><td>五层基本陈列</td><td>髹漆、雕漆等工艺门类代表。</td><td>馆藏当代作品；待现场核对有无历史复制品。</td><td>[S001]</td></tr>
+      <tr><td>G-06</td><td>金属工艺馆藏群</td><td>金属工艺</td><td>五层基本陈列</td><td>金银器、镶嵌、花丝等工艺线索。</td><td>同上。</td><td>[S001]</td></tr>
+      <tr><td>G-07</td><td>牙角骨雕、竹木工艺馆藏群</td><td>牙角骨雕 / 竹木</td><td>五层基本陈列</td><td>雕刻与编织类工艺群。</td><td>同上；材质合法性现场以展签说明为准。</td><td>[S001]</td></tr>
+      <tr><td>G-08</td><td>唐卡、玻璃、民族民间（综合）馆藏群</td><td>唐卡 / 玻璃 / 民族民间</td><td>五层基本陈列及专题厅（待核）</td><td>多民族工艺与宗教美术、玻璃工艺线索。</td><td>馆藏作品与非遗实物混陈；须现场区分。</td><td>[S001]</td></tr>
+      <tr><td>G-09</td><td>非遗民俗实物群（泥塑、年画、制茶、宣纸、中药炮制、龙舟龙舞、婚俗仪仗等，“气象万千”展内）</td><td>民间文学 / 民俗 / 传统技艺</td><td>六层 13、14 展厅（状态待核）</td><td>活态非遗项目实物与场景，覆盖面广。</td><td>非遗项目实物 + 场景复原 + 多媒体；非古代民俗文物。</td><td>[S15]</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="group-title">四、线索条目（8 条：已知事实 / 缺项 / 未闭环原因 / 现场动作）</div>
+  <button class="art-card clue-card" data-art="C-01"><div class="body"><span class="clue-tag">线索 · 非正式文物卡</span><div class="title">C-01 “天工开物”单元古代题材器物（真复清单待现场核对）</div><span class="meta">基本陈列器物状态 · 证据级别 B（辅助线索）</span><div class="desc">学术转载与媒体报道：第一单元按历史顺序呈现各时代工艺；公开报道提及战国凤鸟莲花豆标注“复制品”等。</div></div></button>
+  <button class="art-card clue-card" data-art="C-02"><div class="body"><span class="clue-tag">线索 · 非正式文物卡</span><div class="title">C-02 锦绣中国——刺绣公共教育展</div><span class="meta">专题展状态待核 · 六层南侧 12 展厅 · 证据级别 A；状态待核</span><div class="desc">官网展览页五单元结构、绣种范围、200 余件/套口径；2025-01 官网假期公告在列。</div></div></button>
+  <button class="art-card clue-card" data-art="C-03"><div class="body"><span class="clue-tag">线索 · 非正式文物卡</span><div class="title">C-03 新疆土陶艺术展</div><span class="meta">专题展状态待核 · 四层北侧 5 号厅 · 证据级别 A；状态待核</span><div class="desc">官网页：史前以来新疆各时期出土陶器资料图片 + 国家级非遗土陶技艺实物；附线上 3D 展。</div></div></button>
+  <button class="art-card clue-card" data-art="C-04"><div class="body"><span class="clue-tag">线索 · 非正式文物卡</span><div class="title">C-04 一层 1、2 展厅当前主题</div><span class="meta">空间使用状态 · 证据级别 A（历史展记录）</span><div class="desc">2026-09-24 至 11-15 壁画传摹展已闭幕；官网首页当前未列一层展厅新主题。</div></div></button>
+  <button class="art-card clue-card" data-art="C-05"><div class="body"><span class="clue-tag">线索 · 非正式文物卡</span><div class="title">C-05 环廊与西侧厅轮换小专题（茶文化茶生活展、历代服饰泥塑展等）</div><span class="meta">空间专题（非 A 级展期）· 证据级别 C（线索，不单独支撑在展结论）</span><div class="desc">地方平台列有五层西侧厅茶空间、四层环廊服饰泥塑展等线索；官网社教文稿提及五层西侧青少年活动中心。</div></div></button>
+  <button class="art-card clue-card" data-art="C-06"><div class="body"><span class="clue-tag">线索 · 非正式文物卡</span><div class="title">C-06 官网玉雕典藏分页其余具名条目</div><span class="meta">馆藏群像 · 证据级别 A（分页条目存在性）</span><div class="desc">官网典藏玉雕分页可检索多条条目，含官方藏品图与材质标注；无逐件作者、创作年代、获奖/表彰、在展或库藏状态；分页共 8 页，未全部抓取。</div></div></button>
+  <button class="art-card clue-card" data-art="C-07"><div class="body"><span class="clue-tag">线索 · 非正式文物卡</span><div class="title">C-07 壁画传摹展品（广胜寺《药师佛佛会图》摹本，历史展）</div><span class="meta">壁画摹本台账 · 证据级别 A（展讯）+ B（媒体辅助）</span><div class="desc">已闭幕；原作藏美国大都会艺术博物馆；本展为研究性临摹传摹；长 15.1 米、高 7.52 米（媒体口径）。</div></div></button>
+  <button class="art-card clue-card" data-art="C-08"><div class="body"><span class="clue-tag">线索 · 非正式文物卡</span><div class="title">C-08 非遗传承人现场展演与体验排期</div><span class="meta">活态活动日程 · 证据级别 A（栏目存在性）</span><div class="desc">官网社教/课堂栏目持续发布研学与培训招募；气象万千展规划传承人带徒现场展演；当日场次、报名余量需公众号当期公告。</div></div></button>
+</section>
+
+<section data-panel="museum:verify" data-view="museum" hidden>
+  <h2>核查与来源</h2>
+
+  <h3>覆盖台账</h3>
+  <div class="card">
+    <table>
+      <thead><tr><th>台账项</th><th>数值 / 说明</th><th>来源</th></tr></thead>
+      <tbody>
+        <tr><td>官方总件数（件套口径）</td><td>官网：1895 件套为工艺美术精珍；<b>未公布馆藏全部总件数</b>。1895 ≠ 在展展品数，也 ≠ 已核展品数。</td><td>[S001][S003]</td></tr>
+        <tr><td>已具名对象（本底稿识别）</td><td>正式条目 6（翡翠四宝 + 2 展项群）；群像 9 行；线索 8 条。</td><td>§4、§5</td></tr>
+        <tr><td>已写正式卡数</td><td>6（A-01～A-04、B-01、B-02）</td><td>§5.1</td></tr>
+        <tr><td>线索数</td><td>8（C-01～C-08）</td><td>§5.2</td></tr>
+        <tr><td>群像行数</td><td>9（G-01～G-09）</td><td>§4.3</td></tr>
+        <tr><td>未取得逐件名录原因</td><td>官网典藏按门类分页展示，无总目录下载；条目页仅列名称、材质与藏品图，缺作者、年代、表彰、在展/库藏状态；官网未发布文物定级清单。</td><td>[S23][S001]</td></tr>
+        <tr><td>展览级台账</td><td>当前在展 A 级确认 2（龟兹展、食系一方）；常设主展 1（文脉华滋）；待核专题 3（气象万千、锦绣中国、新疆土陶）；历史闭幕展 4。</td><td>§3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>待核清单与现场动作</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>待核事实</th><th>线上未闭环原因</th><th>优先级</th><th>建议核对渠道 / 展签 / 动作</th></tr></thead>
+    <tbody>
+      <tr><td>Q-01</td><td>六层 13、14 展厅“气象万千”2026-12-26 是否开放、是否换陈</td><td>官网页结束日期为 2025-06；无 2026 延续公告；社教文稿仍提及该厅。</td><td>高</td><td>现场门牌 + 展签；公众号最新展讯；电话 010-87991800。</td></tr>
+      <tr><td>Q-02</td><td>六层 12 展厅“锦绣中国”当前状态</td><td>官网页无结束日期；2025-01 公告在列；2026 首页未显示。</td><td>中</td><td>现场门牌；核对展品当代绣作属性；若撤换记录新展。</td></tr>
+      <tr><td>Q-03</td><td>四层北侧 5 号展厅“新疆土陶”地面展状态；线上 3D 是否开放</td><td>官网页未标结束日期；2025-01 公告在列。</td><td>中</td><td>现场厅内实物/图片区分；复测 3D 链接。</td></tr>
+      <tr><td>Q-04</td><td>一层 1、2 展厅当前主题</td><td>壁画传摹展 11-15 闭幕；官网首页未列新展。</td><td>中</td><td>现场一层导览与门牌；记录空档或新展展期。</td></tr>
+      <tr><td>Q-05</td><td>文脉华滋“天工开物”单元逐件真复/借展标注</td><td>官网无逐件清单；历史稿提及复制件案例。</td><td>高（正式卡配图/文案前）</td><td>逐柜展签原件/复制品/借展字样、藏品号；拍照柜位。</td></tr>
+      <tr><td>Q-06</td><td>馆藏单件在展 vs 库藏状态；作者、年代、表彰信息</td><td>典藏分页条目字段有限；无总目录。</td><td>中（按需补抓）</td><td>官网分页续抓；现场展签与馆方藏品说明对照。</td></tr>
+      <tr><td>Q-07</td><td>环廊/西侧厅轮换专题当前标题与展期</td><td>仅地方平台线索，非 A 级。</td><td>低</td><td>现场楼层导览图核对；官网确认后再建档。</td></tr>
+      <tr><td>Q-08</td><td>当日非遗展演、研学体验场次与报名余量</td><td>排期随公众号更新；底稿不可预设。</td><td>低（行程规划阶段）</td><td>公众号当期活动列表；咨询台现场确认。</td></tr>
+      <tr><td>Q-09</td><td>展厅数量口径（7 厅 vs 14 厅）现场对应</td><td>官网两处页面口径并存。</td><td>低</td><td>以现场导览平面图与门牌编号为准；HTML 注明两种官方口径来源。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>图片政策</h3>
+  <div class="card">
+    <ul>
+      <li>只记录可靠官方来源与用途；不下载、不生成、不用相似工艺品图冒充；无可靠图处明确写“无可靠单件图”。官网藏品图为 file.gmfyg.org.cn 官方水印图；媒体图仅作线索，不进入 HTML 正式展品配图位。</li>
+      <li>本 HTML 未内嵌外部图片：群像 G-01～G-09 多数单件、线索 C-04、C-05 无可靠单件图；正式卡配图位同样留空并标注“无可靠单件图”。</li>
+      <li>禁止使用 AI 生成图、其他馆文物图、复原效果图冒充原件；外部图片必须为底稿已核实官方 URL 且 QA 可加载，否则删除。</li>
+    </ul>
+  </div>
+
+  <h3>来源清单（A/B/C 分级；核验日 2026-12-26）</h3>
+  <p class="note">分级：A = 馆方官网/官方公众号（官网转载）/官方公告/文物局/文旅部；B = 权威媒体、行业学会、学术转载；C = 社交/地方平台，仅线索。C 级不能单独支撑官方定级、当前展期、票价或在展状态。</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>ID</th><th>级别</th><th>机构 / 标题</th><th>发布 / 更新日期</th><th>URL</th><th>支撑字段</th></tr></thead>
+    <tbody>
+      <tr><td>S001</td><td>A</td><td>中国工艺美术馆 中国非物质文化遗产馆（官网首页/概况）：官网首页与我馆概况（地址、体量、馆藏门类、1895 件套精珍、翡翠四宝与 1989 嘉奖令、交通电话）</td><td>页面未标注发布日期（2026-12-26 抓取）</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/Home/">https://www.gmfyg.org.cn/Home/</a><br><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/overview">/overview</a>；<a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/general/general.html">/general/general.html</a></td><td>馆名并列写法、馆址、建筑面积与楼层、馆藏门类、1895 件套精珍口径、翡翠四宝概况、交通与电话、群像 G-01 至 G-08</td></tr>
+      <tr><td>S002</td><td>A</td><td>中华人民共和国文化和旅游部：直属单位单位简介（沿革、隶属、14 展厅、12 门类、领导与联系方式）</td><td>2025-10-20</td><td class="src"><a target="_blank" rel="noopener" href="https://www.mct.gov.cn/gywhb/jgsz/zsdw_jgsz/202407/t20240719_954229.htm">mct.gov.cn/…/t20240719_954229.htm</a></td><td>机构隶属关系、沿革时间线、展厅数量 14 厅口径、馆藏门类 12 类口径、办公电话</td></tr>
+      <tr><td>S003</td><td>A</td><td>本馆官网·概况页：历史沿革、展馆情况、馆藏情况、四宝尺寸</td><td>页面未标注发布日期</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/general/general.html">gmfyg.org.cn/general/general.html</a></td><td>沿革、建筑设计理念、馆藏情况、四宝尺寸、真复状态边界说明</td></tr>
+      <tr><td>S004</td><td>A</td><td>本馆官网·展览页：“文脉华滋”——中国工艺美术基本陈列展</td><td>页面未标注发布日期</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/display/wenmaihuazi/index.html">/display/wenmaihuazi/index.html</a></td><td>常设主展定位、三单元结构、展厅位置五层</td></tr>
+      <tr><td>S005</td><td>A</td><td>本馆官网·新闻（公众号转载）：“文脉华滋”预展通告（2023-01-19 五层预展；三单元总序）</td><td>2023-01-18</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/news/news271.html">/news/news271.html</a></td><td>预展日期、基本陈列运行记录</td></tr>
+      <tr><td>S006</td><td>B</td><td>学习公社数字图书馆（学术转载 PDF）：中国工艺美术基本陈列展法解析（三单元结构、藏品 193/217 件套、馆藏为主借展为辅、天工开物器物线索）</td><td>2023-10（页面存档时间）</td><td class="src"><a target="_blank" rel="noopener" href="https://library.ttcdw.com/dev/upload/webUploader/202310/16984679677027745189fd75df.pdf">library.ttcdw.com/…/1698467….pdf</a></td><td>单元藏品规模辅助口径、馆藏与借展关系、天工开物单元器物线索、线索 C-01、G-04</td></tr>
+      <tr><td>S007</td><td>B</td><td>经济观察网（文博时空报道）：中国工艺美术馆：零距离赏精微工艺（复制件案例、门类覆盖、四宝设计师线索）</td><td>2023-07-19</td><td class="src"><a target="_blank" rel="noopener" href="http://m.eeo.com.cn/2023/0719/598544.shtml">m.eeo.com.cn/2023/0719/598544.shtml</a></td><td>复制件案例线索、门类覆盖辅助说明、C-01</td></tr>
+      <tr><td>S008</td><td>A</td><td>本馆官网·展览详情：坚固万岁人民喜——龟兹文化艺术展（展期 2026.09.30–2027.04.05；四层南侧 3、4 厅；主办与叙事主线）</td><td>页面未标注发布日期；展期覆盖核验日</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/Display/Detail/170">/Display/Detail/170</a></td><td>当前在展状态、展期、展厅位置、主办单位、叙事主线、展品边界待现场核对</td></tr>
+      <tr><td>S009</td><td>A</td><td>本馆官网（公众号转载展讯）：“食系一方——中餐非遗主题展”开展（展期 2026-12-22–2027-02-21；四层 5、6 厅；主办与前言）</td><td>2026-12-22</td><td class="src"><a target="_blank" rel="noopener" href="https://wmhzctcmtest.gmfyg.org.cn/news/detail/1721">wmhzctcmtest…/news/detail/1721</a></td><td>当前在展状态、展期、展厅位置、主办与联合主办、展览前言、B-02 条目</td></tr>
+      <tr><td>S010</td><td>A</td><td>中华人民共和国文化和旅游部：“食系一方——中餐非遗主题展”开展（五板块结构、传承人演示安排、UNESCO 名录背景）</td><td>2026-12-24</td><td class="src"><a target="_blank" rel="noopener" href="http://www.mct.gov.cn/wlbphone/wlbydd/xxfb/zsdw/202612/t20261224_968014.html">mct.gov.cn/…/t20261224_968014.html</a></td><td>五板块结构、传承人演示安排、UNESCO 人类非遗名录背景、B-02 条目</td></tr>
+      <tr><td>S011</td><td>A</td><td>本馆官网·公告（公众号转载）：关于一层文创店装修升级及临时营业地点调整的公告</td><td>2026-11-23</td><td class="src"><a target="_blank" rel="noopener" href="https://wmhzctcmtest.gmfyg.org.cn/notice/detail/1616">…/notice/detail/1616</a></td><td>文创店临时位置历史公告</td></tr>
+      <tr><td>S012</td><td>A</td><td>本馆官网·公告（公众号转载）：关于一层文创店恢复开放的公告</td><td>2026-12-22</td><td class="src"><a target="_blank" rel="noopener" href="https://wmhzctcmtest.gmfyg.org.cn/notice/detail/1723">…/notice/detail/1723</a></td><td>文创店恢复开放状态</td></tr>
+      <tr><td>S013</td><td>A</td><td>本馆官网·假期公告 / 社教文稿：2025 春节假期开放公告（展厅位置）；社教活动提及文脉华滋、气象万千展厅与五层西侧青少年活动中心</td><td>2025-01-25；社教页 2025–2026</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/news/detail/738">/news/detail/738</a>；<a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/learning/detail/814">/learning/detail/814</a>；<a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/learning/detail/1134">/1134</a></td><td>展厅位置对照、气象万千厅线索、青少年活动中心位置、C-02/C-05/C-08</td></tr>
+      <tr><td>S014</td><td>A</td><td>本馆官网旧站首页：开放时间、预约 1–7 日、东南门入馆、展厅分布、停车指南、便民服务</td><td>页面未标注发布日期（2026-12-26 抓取）</td><td class="src"><a target="_blank" rel="noopener" href="https://old.gmfyg.org.cn/">old.gmfyg.org.cn/</a></td><td>开放时间、预约规则、入馆门、展厅分布平面图、停车指南、休息区、交通辅助</td></tr>
+      <tr><td>S015</td><td>A</td><td>本馆官网·展览页：气象万千——中国非遗保护实践主题展（100 余项、600 多件套；三部分结构；古戏楼、16 表演项目、60 技艺项目、14 民俗项目；多媒体与展演）</td><td>开展 2024-06-07；原文“持续至 2025 年 6 月”</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/display/qixiangwanqian/index.html">/display/qixiangwanqian/index.html</a>；<a target="_blank" rel="noopener" href="https://gmfyg.org.cn/news/detail/606">/news/detail/606</a></td><td>专题展结构与规模、古戏楼场景与纱幕投影展项、活态展演性质、状态待核标注、群像 G-09、B-01、C-08</td></tr>
+      <tr><td>S016</td><td>A</td><td>本馆官网·学习/展览页：摹壁寻古 丹青致远——广胜寺《药师佛佛会图》及中国古代壁画传摹展（展期 2026-09-24–11-15；一层 1、2 厅；主办/支持单位）</td><td>2026-09-24</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/learning/detail/1506">/learning/detail/1506</a></td><td>历史临展台账、已闭幕状态、摹本性质、线索 C-04/C-07</td></tr>
+      <tr><td>S017</td><td>B</td><td>澎湃新闻（湃客号转载）：青海这座“高原小故宫”，把家底儿“搬到了”北京（瞿昙寺展 2026.04.21–08.31；文物 84 件、壁画临摹 113 件）</td><td>2026-04-24</td><td class="src"><a target="_blank" rel="noopener" href="https://m.thepaper.cn/newsDetail_forward_33043117">m.thepaper.cn/…/33043117</a></td><td>历史临展台账辅助口径、文物/临摹件数量媒体口径（未官网逐条核实）</td></tr>
+      <tr><td>S018</td><td>A</td><td>本馆官网·展览页：锦绣中国——刺绣公共教育展（五单元、绣种范围、工具材料文献互动；六层南侧 12 厅）</td><td>页面未标注发布日期；配套新闻 2024-09-30</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/display/jinxiuzhongguo/index.html">/display/jinxiuzhongguo/index.html</a>；<a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/learning/detail/652">/learning/detail/652</a></td><td>刺绣专题结构、绣种范围、展厅位置、状态待核标注、群像 G-03、线索 C-02</td></tr>
+      <tr><td>S019</td><td>A</td><td>国家文物局：刺绣公共教育展在中国工艺美术馆开幕（2024-10-18 开幕；持续至 12 月 2 日口径）</td><td>2024-10-22</td><td class="src"><a target="_blank" rel="noopener" href="http://www.ncha.gov.cn/art/2024/10/22/art_722_191879.html">ncha.gov.cn/…/art_722_191879.html</a></td><td>开幕日期、2024 年展期口径、线索 C-02</td></tr>
+      <tr><td>S020</td><td>A</td><td>本馆官网·展览页：新疆土陶艺术展（出土陶器资料图片 + 国家级非遗土陶技艺实物；线上 3D 展链接；四层北侧 5 厅）</td><td>配套新闻 2024-09-09；展览页未标注结束日期</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/display/xinjiangtutao/index.html">/display/xinjiangtutao/index.html</a>；<a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/go/fullview3d/xjttz3d.html">线上 3D 展</a></td><td>土陶展性质区分（图片/实物）、线上 3D 展链接、展厅位置、状态待核标注、群像 G-04、线索 C-03</td></tr>
+      <tr><td>S021</td><td>C</td><td>北京博物馆云（地方平台聚合页）：本馆常设展览线索——华服·泥彩历代服饰泥塑展（四层环廊）；好山好水出好茶茶文化茶生活展（五层西侧厅）</td><td>页面未标注发布日期</td><td class="src"><a target="_blank" rel="noopener" href="https://wxbj.bjmuseum.org.cn/mobile/index.html#/mumDetail?id=1267">wxbj.bjmuseum.org.cn/…id=1267</a></td><td>环廊/西侧厅专题线索（不单独支撑在展结论）、线索 C-05</td></tr>
+      <tr><td>S022</td><td>B</td><td>中国工艺美术学会：专访｜韩子勇：工美馆、非遗馆是构筑中华民族共有精神家园的重要平台（四宝制作背景、8 年历时、古琴文物线索）</td><td>2022-02-28</td><td class="src"><a target="_blank" rel="noopener" href="https://www.cnacs.net.cn/8/202202/3740.html">cnacs.net.cn/8/202202/3740.html</a></td><td>四宝创作背景辅助说明、A-03 条目辅助口径</td></tr>
+      <tr><td>S023</td><td>A</td><td>本馆官网·典藏分页与条目：玉雕典藏分页及条目——岱岳奇观 9452、含香聚瑞 9453、群芳揽胜 9454、四海腾欢 9455；其他玉雕条目分页</td><td>页面未标注发布日期</td><td class="src"><a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/collection/list?category=01">/collection/list?category=01</a>；<a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/collection/detail/9452">9452</a>…<a target="_blank" rel="noopener" href="https://www.gmfyg.org.cn/collection/detail/9455">9455</a></td><td>四宝藏品条目与官方藏品图、材质标注、群像 G-01/G-02、线索 C-06、图片清单</td></tr>
+      <tr><td>S024</td><td>B</td><td>新浪财经 / 光明网：广胜寺《药师佛佛会图》摹本报道（原作藏大都会；研究性临摹；15.1 米 × 7.52 米尺寸口径；非原作辨析）</td><td>2026-11-13 / 2026-09-29</td><td class="src"><a target="_blank" rel="noopener" href="https://finance.sina.com.cn/jjxw/2026-11-13/doc-iniyrazw7910375.shtml">finance.sina.com.cn/…iniyrazw7910375.shtml</a>；<a target="_blank" rel="noopener" href="https://reader.gmw.cn/2026-09/29/content_39026823.htm">reader.gmw.cn/2026-09/29/content_39026823.htm</a></td><td>摹本非原作辨析、尺寸媒体口径、线索 C-07、图片清单</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>来源统计口径说明</h3>
+  <div class="card">
+    <p>唯一来源合计：A = S001、S002、S003、S004、S005、S008、S009、S010、S11、S12、S13、S14、S15、S16、S18、S19、S20、S23（<b>18</b>）；B = S006、S007、S17、S22、S24（<b>5</b>）；C = S21（<b>1</b>）；总计 <b>24</b>。文内引用次数：正文 [S0xx] 标签累计 <b>197</b> 次（含重复引用同一来源；按标签出现位置计数；来源清单本身不计入正文引用），与唯一来源数分开统计。</p>
+  </div>
+
+  <a class="backtop" href="#top">回到顶部</a>
+</section>
+</main>
+
+<!-- 弹层 -->
+<div class="modal" id="artModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="关闭">×</button>
+    <div id="modalBody"></div>
+    <div class="modal-nav">
+      <button type="button" id="modalPrev">← 上一件</button>
+      <button type="button" id="modalNext">下一件 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const ART = {
+    "A-01":{
+      title:"山子《岱岳奇观》（翡翠四宝之一）",
+      meta:"玉雕（翡翠山子）· 当代工艺美术创作 · 五层“大国匠作”单元 · 证据级别 A",
+      blocks:{
+        "看见":"五层基本陈列“大国匠作”单元翡翠四宝展柜；大型翡翠山子，山石林木题材，配木雕底座。官网典藏页提供官方藏品图（带水印）。[S001][S23]",
+        "证明":"官网概况列为四件大型翡翠艺术珍品之一；官网典藏条目材质标注“翡翠”；概况页记尺寸 88cm×60cm×102cm；1989 年国务院颁发嘉奖令表彰创作集体。[S001][S003]",
+        "真复/状态":"馆藏当代玉雕创作精品；非出土古玉、非复制品、非模型；当前陈列于基本陈列（官网长期常设定位）；单件柜位与展签状态以现场为准。证据级别 A。",
+        "行程关联":"五层主线必看锚点；建议与 A-02/A-03/A-04 同一展柜顺序浏览；参观后可接“美好生活”单元。",
+        "来源":"[S001] [S003] [S23]　A级官网概况 + 官网典藏条目；URL 见“核查与来源”来源清单。"
+      }
+    },
+    "A-02":{
+      title:"花薰《含香聚瑞》（翡翠四宝之一）",
+      meta:"玉雕（翡翠花薰）· 当代工艺美术创作 · 五层“大国匠作”单元 · 证据级别 A",
+      blocks:{
+        "看见":"同单元翡翠四宝展柜；薰体、盖、耳、链与底座结构，翡翠材质镂空浮雕。官网典藏条目与官方藏品图。[S23]",
+        "证明":"官网概况列四宝之一；典藏条目材质“翡翠”；概况页尺寸 65cm×47.5cm×96cm。[S001][S003]",
+        "真复/状态":"馆藏当代玉雕精品；非古玉、非复制件；常设陈列；证据级别 A。",
+        "行程关联":"与 A-01 连续观看；花薰结构适合观察镂雕、活环链工艺。",
+        "来源":"[S001] [S003] [S23]　A级官网概况 + 官网典藏条目；URL 见来源清单。"
+      }
+    },
+    "A-03":{
+      title:"花篮《群芳揽胜》（翡翠四宝之一）",
+      meta:"玉雕（翡翠提梁花篮）· 当代工艺美术创作 · 五层“大国匠作”单元 · 证据级别 A",
+      blocks:{
+        "看见":"四宝展柜；提梁花篮造型，花卉枝蔓题材，金属提架与链条配合。官网典藏条目与官方藏品图。[S23]",
+        "证明":"官网概况列四宝之一；典藏条目材质“翡翠”；概况页尺寸 42.3cm×30cm×97cm。[S001][S003]",
+        "真复/状态":"馆藏当代玉雕精品；非古玉、非复制件；常设陈列；证据级别 A。B 级“玉器史最大花卉作品”表述未获官网确认，不写入正式说明。",
+        "行程关联":"花篮体量高挑，注意展柜仰视角度；与 A-04 插屏对照观看“器皿造型 vs 屏幅造型”。",
+        "来源":"[S001] [S003] [S23] [S22]　A 级官网条目 + B 级行业学会辅助；URL 见来源清单。"
+      }
+    },
+    "A-04":{
+      title:"插屏《四海腾欢》（翡翠四宝之一）",
+      meta:"玉雕（翡翠插屏）· 当代工艺美术创作 · 五层“大国匠作”单元 · 证据级别 A",
+      blocks:{
+        "看见":"四宝展柜；横向屏幅，翡翠屏心配深色木座，纹饰海浪/云龙题材方向。官网典藏条目与官方藏品图。[S23]",
+        "证明":"官网概况列四宝之一；典藏条目材质“翡翠”。[S001][S003]",
+        "真复/状态":"馆藏当代玉雕精品；非古玉、非复制件；常设陈列；证据级别 A。",
+        "行程关联":"四宝收尾件；出柜后可进入五层环廊轮换专题（环廊当前主题待核，见 C-05）。",
+        "来源":"[S001] [S003] [S23]　A级官网概况 + 官网典藏条目；URL 见来源清单。"
+      }
+    },
+    "B-01":{
+      title:"古戏楼场景与戏曲展演展项（“气象万千”展内）",
+      meta:"非遗活态展项：场景复原 + 纱幕投影 + 现场展演 · 六层 13、14 展厅（状态待核）· 证据级别 A（展项描述）；状态待核",
+      blocks:{
+        "看见":"六层 13、14 展厅内徽州古戏楼原貌场景；戏台、纱幕投影；展演时段有戏曲名家现场片段。[S15]",
+        "证明":"官网展览页：传统表演艺术单元原貌呈现徽州地区古戏楼，选取京剧、黄梅戏、昆曲等 16 个项目，通过现场展演和纱幕投影轮番演绎经典片段。[S15]",
+        "真复/状态":"场景复原空间 + 影像（纱幕投影）展项 + 活态展演；戏楼构件是否为原构迁建官网未说明，现场须核对展签；展厅当前开放状态见待核清单 Q-01。证据级别 A（展项描述），状态待核。",
+        "行程关联":"六层线路首站；展演时间优先查公众号当期排期；亲子观众可结合五层青少年活动中心安排。",
+        "来源":"[S15]　A级官网展览页；URL 见来源清单。"
+      }
+    },
+    "B-02":{
+      title:"中餐非遗地域场景群（“食系一方”展内）",
+      meta:"非遗实物 + 生活场景复原 + 图文 · 四层 5、6 展厅 · 证据级别 A",
+      blocks:{
+        "看见":"四层 5、6 展厅；江苏、贵州、淄博、顺德分区场景，食器、食材加工、饮食习俗与图文展板。[S009][S010]",
+        "证明":"官网展讯与文旅部报道：五板块结构；2026-12-01 中餐列入 UNESCO 人类非遗代表作名录；展览安排传承人现场制作、技艺演示或公众体验。[S009][S010]",
+        "真复/状态":"当代非遗项目实物 + 生活场景复原 + 图文；非古代饮食文物；现场演示日程以公告为准。证据级别 A。",
+        "行程关联":"四层线路与龟兹展（3、4 厅）同层衔接；适合在五层基本陈列前后穿插。",
+        "来源":"[S009] [S010]　A级官网展讯 + 文旅部报道；URL 见来源清单。"
+      }
+    },
+    "C-01":{
+      title:"C-01 “天工开物”单元古代题材器物（真复清单待现场核对）",
+      meta:"线索：基本陈列器物状态 · 证据级别 B（辅助线索）",
+      blocks:{
+        "看见":"五层基本陈列第一单元按历史顺序呈现各时代工艺器物；公开报道提及战国凤鸟莲花豆标注“复制品”等。[S006][S007]",
+        "证明":"学术转载与媒体报道辅助说明单元结构与复制件案例；官网未发布该单元逐件真复清单；复制品、仿制件、借展件、馆藏件比例不明。",
+        "真复/状态":"常设展内；含复制品/仿制件线索；原件、借展件、馆藏件比例官网未列；单件状态待现场展签核对。",
+        "行程关联":"知识对照/观前准备：参观“天工开物”单元前先建立“古代题材器物可能为复制/仿制件”的预期；不硬凑独立行程。",
+        "来源":"已知事实 [S006][S007]；缺项：逐件真复/借展清单；未闭环原因：官网无逐件条目；现场动作：逐柜核对展签“原件/复制品/仿制/借展”字样与藏品号，拍照记录柜位后回补条目。"
+      }
+    },
+    "C-02":{
+      title:"C-02 锦绣中国——刺绣公共教育展",
+      meta:"线索：专题展状态待核 · 六层南侧 12 展厅 · 证据级别 A；状态待核",
+      blocks:{
+        "看见":"官网展览页五单元结构（黄河铺绮绣、长江驭锦鸾、木棉绽粤江、丹曦映北国、鱼龙舞南溟）、绣种范围、200 余件/套口径；2025-01 官网假期公告在列。[S18][S13]",
+        "证明":"官网展览页 + 国家文物局开幕报道；展品为苏绣、蜀绣、湘绣、粤绣、京绣、苗绣、满绣、水族马尾绣等当代传承创新成果；古代绣品原件未见官网条目。",
+        "真复/状态":"状态待核（2026-12-26 当前在展状态无 A 级公告）；当代绣作/传承人作品为主；展品逐件作者、年代、在展位置不明。",
+        "行程关联":"知识对照：与五层织染绣馆藏群（G-03）互参；现场若展厅已撤换，记录新展标题与展期。",
+        "来源":"已知事实 [S18][S19][S13]；缺项：2026 当前在展状态、逐件作者年代；现场动作：确认 12 厅标题与开放状态，核对绣作当代/古代属性展签。"
+      }
+    },
+    "C-03":{
+      title:"C-03 新疆土陶艺术展",
+      meta:"线索：专题展状态待核 · 四层北侧 5 号厅 · 证据级别 A；状态待核",
+      blocks:{
+        "看见":"官网页：史前以来新疆各时期出土陶器资料图片 + 国家级非遗土陶技艺实物；附线上 3D 展。[S20]",
+        "证明":"官网展览页区分出土陶器资料图片与非遗土陶技艺实物；借展单位未逐条说明；线上展可用性未测。",
+        "真复/状态":"地面展厅状态待核；图片与实物并存；出土陶器为资料图片，非遗技艺实物为当代传承作品；非古代陶器原件陈列口径。",
+        "行程关联":"四层同层与龟兹展、食系一方对照；若地面厅已撤，可访问线上 3D 展（链接可用性待复测）。",
+        "来源":"已知事实 [S20][S13]；缺项：地面展当前状态、实物/图片清单、线上展可用性；现场动作：核对 5 厅展品为实物/图片，记录土陶技艺传承人项目名称，复测 3D 链接。"
+      }
+    },
+    "C-04":{
+      title:"C-04 一层 1、2 展厅当前主题",
+      meta:"线索：空间使用状态 · 证据级别 A（历史展记录）",
+      blocks:{
+        "看见":"2026-09-24 至 11-15 壁画传摹展（广胜寺《药师佛佛会图》摹本）已闭幕；官网首页当前未列一层展厅新主题。[S006][S16]",
+        "证明":"官网学习/展览页记录历史展期与主办/支持单位；一层展厅 2026-12-26 布展内容、是否预留临展空隙，官网无公告。",
+        "真复/状态":"—（空间状态线索）；历史展摹本性质见 C-07；本卡不把已闭幕展写成当前在展。",
+        "行程关联":"现场动线首站可先查看一层门牌；若为空厅记录“临展轮换空档”，若有新展补建档与展期。",
+        "来源":"已知事实 [S16][S24]；缺项：当前一层展厅主题；现场动作：查看一层 1、2 厅门牌并记录。"
+      }
+    },
+    "C-05":{
+      title:"C-05 环廊与西侧厅轮换小专题（茶文化茶生活展、历代服饰泥塑展等）",
+      meta:"线索：空间专题（非 A 级展期）· 证据级别 C（线索，不单独支撑在展结论）",
+      blocks:{
+        "看见":"地方平台列有五层西侧厅茶空间、四层环廊服饰泥塑展等线索；官网社教文稿提及五层西侧青少年活动中心。[S21][S13]",
+        "证明":"C 级地方平台聚合页仅提供线索；专题名称、展期、展品清单与当前状态均未取得官网 A 级确认。",
+        "真复/状态":"待现场核对；未取得官网 A 级展期，不建正式卡、不标注在展。",
+        "行程关联":"现场按楼层导览图核对各环廊/西侧厅标题；官网确认后再决定是否建正式卡；行程上作为五层主线余量补充。",
+        "来源":"已知事实 [S21][S13]；缺项：A 级展期与展品清单；现场动作：现场导览图核对标题，以官网或展签为准。"
+      }
+    },
+    "C-06":{
+      title:"C-06 官网玉雕典藏分页其余具名条目",
+      meta:"线索：馆藏群像 · 证据级别 A（分页条目存在性）",
+      blocks:{
+        "看见":"官网典藏玉雕分页可检索多条条目，含官方藏品图与材质标注（如《三英战吕布》《大千佛国图》山子、《飘龙玉海》等）。[S23]",
+        "证明":"分页条目证明馆藏玉雕作品群存在；无逐件作者、创作年代、获奖/表彰、在展或库藏状态；分页共 8 页，未全部抓取。",
+        "真复/状态":"馆藏当代玉雕；单件在展/库藏状态待核；本卡仅作群像线索，不展开锚点说明。",
+        "行程关联":"按需在资料阶段补抓分页；仅对有现场柜位与展签信息的条目写正式说明。",
+        "来源":"已知事实 [S23]；缺项：作者、年代、表彰、在展/库藏状态；现场动作：对照官网分页与现场展签、馆方藏品说明。"
+      }
+    },
+    "C-07":{
+      title:"C-07 广胜寺《药师佛佛会图》传摹展品（历史展）",
+      meta:"线索：壁画摹本台账 · 证据级别 A（展讯）+ B（媒体辅助）",
+      blocks:{
+        "看见":"已闭幕；原作藏美国大都会艺术博物馆；本展为研究性临摹传摹；长 15.1 米、高 7.52 米（媒体口径）。[S16][S24]",
+        "证明":"官网展讯记录展期与主办；媒体报道辨析原作与摹本关系；尺寸为媒体 B 级口径，未在官网逐条核到。",
+        "真复/状态":"研究性临摹/传摹作品，非原作；摹本是否馆内留存、后续是否再展，官网未说明；历史台账中明确“传摹/摹本，非原作”。",
+        "行程关联":"历史档案条目，不进入当前参观动线；若后续官网再列该展，核对摹本说明牌。",
+        "来源":"已知事实 [S16][S24]；缺项：摹本留存与再展计划；现场动作：后续官网再列时核对说明牌与性质标注。"
+      }
+    },
+    "C-08":{
+      title:"C-08 非遗传承人现场展演与体验排期",
+      meta:"线索：活态活动日程 · 证据级别 A（栏目存在性）",
+      blocks:{
+        "看见":"官网社教/课堂栏目持续发布研学与培训招募；气象万千展规划传承人带徒现场展演。[S15][S13]",
+        "证明":"官网栏目证明活动机制存在；2026-12-26 当日及近期具体场次、报名余量、地点，需公众号当期公告；底稿不预设演出排期。",
+        "真复/状态":"活态展演，不等同陈列文物；场次与地点随公告更新。",
+        "行程关联":"行程规划阶段先查公众号当期活动列表；现场咨询台确认当日展演时间表；亲子社教可结合五层西侧青少年活动中心。",
+        "来源":"已知事实 [S15][S13]；缺项：当日场次、报名余量、地点；现场动作：公众号最新活动列表 + 咨询台现场确认。"
+      }
+    }
+  };
+
+  const order = Object.keys(ART);
+  const modal = document.getElementById('artModal');
+  const body = document.getElementById('modalBody');
+  const closeBtn = document.getElementById('modalClose');
+  let currentId = null;
+  let lastTrigger = null;
+
+  function showCard(id){
+    const d = ART[id]; if(!d) return;
+    currentId = id;
+    const blocks = Object.entries(d.blocks).map(([k,v])=>
+      `<div class="modal-block"><h4>${k}</h4><p>${v}</p></div>`).join('');
+    body.innerHTML = `<h3 id="modalTitle">${d.title}</h3><p class="meta" style="display:block">${d.meta}</p><div class="no-img">无可靠单件图：本卡不使用相似图、AI 图或复原图冒充原件。</div>${blocks}`;
+    modal.hidden = false;
+    setTimeout(()=>{const btn=document.getElementById('modalClose'); btn && btn.focus();}, 50);
+  }
+  function open(id, trigger){ lastTrigger = trigger || document.activeElement; showCard(id); }
+  function close(){
+    modal.hidden = true;
+    if(lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+  }
+  document.addEventListener('click', e=>{
+    const card = e.target.closest('button.art-card, [data-art]');
+    if(card){ const id = card.getAttribute('data-art'); if(ART[id]) open(id, card); }
+  });
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', e=>{ if(e.target === modal) close(); });
+  document.addEventListener('keydown', e=>{
+    if(modal.hidden) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowRight'){ const i=order.indexOf(currentId); showCard(order[(i+1)%order.length]); }
+    if(e.key === 'ArrowLeft'){ const i=order.indexOf(currentId); showCard(order[(i-1+order.length)%order.length]); }
+  });
+  document.getElementById('modalPrev').addEventListener('click', ()=>{ const i=order.indexOf(currentId); showCard(order[(i-1+order.length)%order.length]); });
+  document.getElementById('modalNext').addEventListener('click', ()=>{ const i=order.indexOf(currentId); showCard(order[(i+1)%order.length]); });
+
+  // ===== Hash 路由 =====
+  const levelNav = document.getElementById('tabs');
+  const subNav = document.getElementById('subTabs');
+  const panels = [...document.querySelectorAll('main section[data-panel]')];
+  const VALID_SUBS = new Set(panels.map(p=>p.dataset.panel));
+  const DEFAULT_SUB = {exhibitions:'exh:wenmai', museum:'museum:overview'};
+
+  function parseHash(){
+    const raw = location.hash.replace(/^#\/?/,'');
+    if(!raw) return {view:'exhibitions', sub:DEFAULT_SUB.exhibitions, anchor:null};
+    const hp = raw.split('#');
+    const path = hp[0], anc = hp[1]||null;
+    const [view, slug] = path.split('/');
+    if(view==='exhibitions'||view==='museum'){
+      const sub = slug ? `${view==='exhibitions'?'exh':'museum'}:${slug}` : DEFAULT_SUB[view];
+      return {view, sub: VALID_SUBS.has(sub)?sub:DEFAULT_SUB[view], anchor:anc};
+    }
+    const anchorId = anc || path;
+    const el = document.getElementById(anchorId);
+    if(el){ const p = el.closest('section[data-panel]');
+      if(p) return {view:p.dataset.view, sub:p.dataset.panel, anchor:anchorId}; }
+    return {view:'exhibitions', sub:DEFAULT_SUB.exhibitions, anchor:null};
+  }
+  function hashFor(st){
+    if(st.anchor) return '#'+st.anchor;
+    const [, slug] = st.sub.split(':');
+    return '#/'+st.view+'/'+slug;
+  }
+  function applyView(st){
+    panels.forEach(p=>{ p.hidden = (p.dataset.panel !== st.sub); });
+    levelNav.querySelectorAll('.tab-btn').forEach(a=> a.classList.toggle('active', a.dataset.view===st.view));
+    subNav.querySelectorAll('.subgroup').forEach(g=>{ g.hidden = (g.dataset.subgroup!==st.view); });
+    subNav.querySelectorAll('button[data-sub]').forEach(b=> b.classList.toggle('active', b.dataset.sub===st.sub));
+    const ch = document.getElementById('coverHead');
+    if(ch) ch.classList.toggle('compact', st.view==='museum');
+  }
+  function jumpAnchor(id){
+    const el = document.getElementById(id); if(!el) return;
+    const doScroll = ()=>{ try{ el.scrollIntoView({behavior:'auto', block:'start'}); }catch(e){} };
+    requestAnimationFrame(doScroll);
+    const sec = el.closest('section[data-panel]')||document;
+    const imgs = [...sec.querySelectorAll('img')];
+    Promise.all(imgs.map(i=>i.complete?Promise.resolve():i.decode().catch(()=>{})))
+      .then(()=>requestAnimationFrame(doScroll));
+    setTimeout(doScroll, 900);
+  }
+  function render(st){
+    applyView(st);
+    if(st.anchor) jumpAnchor(st.anchor);
+    else window.scrollTo({top:0, behavior:'auto'});
+  }
+  function navigate(st, push){
+    if(push!==false) history.pushState(null,'',hashFor(st));
+    render(st);
+  }
+  levelNav.addEventListener('click', e=>{
+    const a = e.target.closest('a.tab-btn'); if(!a) return; e.preventDefault();
+    navigate({view:a.dataset.view, sub:DEFAULT_SUB[a.dataset.view]});
+  });
+  subNav.addEventListener('click', e=>{
+    const b = e.target.closest('button[data-sub]'); if(!b) return;
+    const view = b.dataset.sub.startsWith('exh:')?'exhibitions':'museum';
+    navigate({view, sub:b.dataset.sub});
+  });
+  window.addEventListener('hashchange', ()=>render(parseHash()));
+  window.addEventListener('popstate', ()=>render(parseHash()));
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const init = parseHash();
+  if(location.hash !== hashFor(init)) history.replaceState(null,'',hashFor(init));
+  render(init);
+})();
+</script>
+<script>
+/* release-backhome-file-fallback */
+(function () {
+  function isChineseSourceName() {
+    var name = decodeURIComponent(location.pathname.split('/').pop() || '');
+    return location.protocol === 'file:' && /[\u4e00-\u9fff]/.test(name) && name.indexOf('.html') !== -1;
+  }
+  document.querySelectorAll('a.back-home').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!isChineseSourceName()) return;
+      e.preventDefault();
+      location.href = './' + encodeURIComponent('博物馆说明卡汇总入口.html');
+    });
+  });
+})();
+</script>
+</body>
+</html>

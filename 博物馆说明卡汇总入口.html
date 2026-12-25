@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%237a2e2a'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle' fill='white'%3E%E5%8D%9A%3C/text%3E%3C/svg%3E">
-<title>博物馆说明卡汇总入口｜辽宁·辽西五馆</title>
+<title>博物馆说明卡汇总入口｜辽宁五馆＋候补五馆</title>
 <style>
 :root{
   --ink:#241f1a; --muted:#6f6255; --paper:#f7f1e6; --card:#fffdf8; --line:#e5d8c4;
@@ -46,9 +46,9 @@ code{background:#f1e7d8;padding:1px 5px;border-radius:5px;font-size:11.5px}
 <body>
 <div class="app">
   <header class="hero">
-    <div class="kicker">手机端博物馆说明卡 · 辽宁 / 辽西批次</div>
+    <div class="kicker">手机端博物馆说明卡 · 辽宁 / 辽西批次＋北京候补五馆</div>
     <h1>博物馆说明卡汇总入口</h1>
-    <p>点击卡片进入对应说明卡。一级导航仅保留「展览」「博物馆各馆」；当前可访问展览使用独立 hash 路由，展内固定概览、单元看点、关联文物、状态与来源。所有馆均完成镇馆之宝/镇展锚、惊喜出圈/单拎、群像带过三类判断。</p>
+    <p>点击卡片进入对应说明卡。一级导航仅保留「展览」「博物馆各馆」；当前可访问展览使用独立 hash 路由，展内固定概览、单元看点、关联文物、状态与来源。所有馆均完成镇馆之宝/镇展锚、惊喜出圈/单拎、群像带过三类判断；未确认在展状态保留现场核对动作，不把待核项写成已确认。</p>
   </header>
 
   <div class="notice">
@@ -58,12 +58,12 @@ code{background:#f1e7d8;padding:1px 5px;border-radius:5px;font-size:11.5px}
   <main class="grid" id="museumGrid" aria-label="博物馆卡片列表"></main>
 
   <div class="codehint">
-    <b>发布口径：</b>线上卡片使用同域相对路由与 ASCII 文件名；源稿保留中文文件名和内嵌图片，构建时将图片优化为同域 <code>assets/</code> WebP。未使用 jsDelivr、临时 CDN 或跨域图床作为线上依赖。
+    <b>发布口径：</b>线上卡片使用同域相对路由与 ASCII 文件名；辽宁五馆源稿保留中文文件名和内嵌图片，构建时将图片优化为同域 <code>assets/</code> WebP；候补五馆当前无可靠单件图，页面图片数为 0，不以相似图、AI 图或复原图冒充原件。未使用 jsDelivr、临时 CDN 或跨域图床作为线上依赖。
   </div>
 
   <div class="foot">
     汇总页为导航页；各馆源 HTML 是可离线打开的单文件底稿，线上构建产物与汇总页部署在同一 GitHub Pages 域名下。<br>
-    候补博物馆文字底稿完成并通过 HTML、交互、图片、来源与发布闸门后，才会继续加入本页。
+    候补五馆已按 2026-12-26 本地 QA 结果并入发布候选；展期、票务、展厅位置、当日开放、真复/借展状态与藏品号仍以馆方最新公告和现场展签为准。
   </div>
 </div>
 
@@ -164,6 +164,96 @@ const MUSEUMS = [
     localFile: "朝阳北塔博物馆_手机端展览文物说明卡_20261225.html",
     localPath: "/home/user/Doubao/chats/38456180454549762/博物馆说明卡模板/朝阳北塔博物馆_手机端展览文物说明卡_20261225.html",
     note: "2026-12-26 返工发布版：M0 结构、建筑锚、线索卡、来源折叠、hash 与悬浮返回均通过独立验收。"
+  },
+  {
+    id: "china-archaeology-museum",
+    name: "中国考古博物馆",
+    city: "北京",
+    type: "国家级考古与中华文明溯源专题馆；基本陈列、考古成果、玉器/新疆专题与博物馆组参观核查",
+    tier: "M1 中型专题馆；以主展文物、考古背景和现场核对为核心",
+    verified: "2026-12-26",
+    highlights: [
+      "当前展览入口为“基本陈列·溯源展”，多彩新疆等未完全闭合专题保留待核状态；博物馆组覆盖馆况、楼层、重点文物群像与来源边界。",
+      "本地 QA 基线为25张正式卡、4条线索、5个锚点、5个惊喜/单拎单元、15个群像行；24条唯一来源按 A7/B16/C1 分级，文内引用基线242次。",
+      "绿松石龙、嵌绿松石象牙杯、司母辛鼎等重点件区分原件、复制、借展与展签待核状态；无可靠单件图时不使用相似图、AI图或复原图冒充。",
+      "玉器临展展期/票价、新疆专题借展干尸状态、重点件藏馆与陈列性质、藏品号缺口均列入现场复核。"
+    ],
+    onlineUrl: "china-archaeology-museum.html#/exhibitions/permanent",
+    localFile: "中国考古博物馆_手机端展览文物说明卡_20261226.html",
+    localPath: "./中国考古博物馆_手机端展览文物说明卡_20261226.html",
+    note: "2026-12-26 并入发布候选：ASCII 产物由中文根源构建；线上返回 ./index.html，file: 打开中文源稿时回退同目录中文汇总页。"
+  },
+  {
+    id: "capital-museum",
+    name: "首都博物馆",
+    city: "北京",
+    type: "城市历史综合博物馆；北京通史、民俗、瓷器/佛像专题、元大都待核特展与参观来源",
+    tier: "M2 城市综合馆；通史主线与专题/博物馆组分层组织",
+    verified: "2026-12-26",
+    highlights: [
+      "当前展览入口为“北京通史陈列”；民俗、瓷器、佛像进入专题/博物馆组，元大都特展保留待核状态与现场动作，不把未官宣信息写成当前在展。",
+      "本地 QA 基线为6张正式卡、6条线索、3个锚点、2个惊喜/单拎单元、3个群像行；18条唯一来源按 A10/B7/C1 分级，文内引用基线158次。",
+      "重点覆盖通史器物、民俗与宗教艺术的证据等级、原件/复制/摹本/拓本边界；预约、票务、楼层厅号和特展借展名录以馆方最新公告为准。",
+      "页面保留来源表、文内引用、避坑、动线、偏好与悬浮返回；当前无可靠单件图，图片数为0。"
+    ],
+    onlineUrl: "capital-museum.html#/exhibitions/tongshi",
+    localFile: "首都博物馆_手机端展览文物说明卡_20261226.html",
+    localPath: "./首都博物馆_手机端展览文物说明卡_20261226.html",
+    note: "2026-12-26 并入发布候选：ASCII 产物由中文根源构建；待核特展不占当前导航结论，只保留状态 hash 与现场复核动作。"
+  },
+  {
+    id: "national-zoological-museum",
+    name: "国家动物博物馆",
+    city: "北京",
+    type: "动物标本与演化科普专题馆；标本/模型/铸模/复原场景、楼层展厅、重点展项与参观动线",
+    tier: "M1/M2 之间的自然科普专题馆；以标本类型、在位状态和现场说明牌为核心",
+    verified: "2026-12-26",
+    highlights: [
+      "当前无 A 级确认的独立临展入口，汇总默认进入博物馆组“馆况总览”；常设陈列主线标为常设/当日状态待核，历史临展仅保留档案口径。",
+      "本地 QA 基线为4张正式卡、6条线索、4个锚点、4个惊喜/单拎单元、7个群像行；30条唯一来源按 A10/B12/C8 分级，文内引用基线176次（正文实质174次）。",
+      "鲸豚、亚洲象等大厅标本区分标本、模型、铸模、复原场景与影像互动；6500余件（套）与约6800号（件）两套总数口径并列待核。",
+      "当日开放、时段、限流、购票、电梯与4D影院运行、交流展厅临展状态均列入现场复核；无可靠官方逐件名录时不编造藏品号。"
+    ],
+    onlineUrl: "national-zoological-museum.html#/museum/overview",
+    localFile: "国家动物博物馆_手机端展览文物说明卡_20261226.html",
+    localPath: "./国家动物博物馆_手机端展览文物说明卡_20261226.html",
+    note: "2026-12-26 并入发布候选：无确认当前临展时使用博物馆总览路由，避免把待核常设/历史展误写成独立当前展览。"
+  },
+  {
+    id: "chengdu-museum",
+    name: "成都博物馆",
+    city: "成都",
+    type: "城市历史与西南考古综合馆；古代/近世篇、珠玑玉佩、威基伍德临期展及民俗/皮影/贝林等专题",
+    tier: "M2 城市综合馆；多展览 Tab、博物馆组与参观决策来源分层",
+    verified: "2026-12-26",
+    highlights: [
+      "当前展览入口包括古代篇、近世篇、珠玑玉佩与威基伍德临期展；民俗篇改造闭展、皮影木偶与贝林标本等进入博物馆组或待核/档案口径。",
+      "威基伍德展显著标注2026-12-27闭幕；晚于该日访问需按可能撤展处理，现场复核撤展/延期公告。",
+      "本地 QA 基线为5张正式卡、9条线索、5个锚点、5个惊喜/单拎单元、7个群像行；33条唯一来源按 A24/B7/C2 分级，文内引用基线312次。",
+      "老官山织机模型、经穴漆人、医简与珠玑玉佩等区分原件、模型、借展和复制品；预约细则、扶梯施工、6F沙龙状态与逐件归属待现场核对。"
+    ],
+    onlineUrl: "chengdu-museum.html#/exhibitions/gudai",
+    localFile: "成都博物馆_手机端展览文物说明卡_20261226.html",
+    localPath: "./成都博物馆_手机端展览文物说明卡_20261226.html",
+    note: "2026-12-26 并入发布候选：ASCII 产物由中文根源构建；威基伍德闭幕与民俗改造状态保留时间敏感提示。"
+  },
+  {
+    id: "china-arts-craft-museum",
+    name: "中国工艺美术馆",
+    city: "北京",
+    type: "中国非物质文化遗产与工艺美术专题馆；文脉华滋常设主展、龟兹艺术、食系一方及工艺门类",
+    tier: "M2 工艺/非遗专题馆；常设主干、临展专题、重点文物群像与来源分层",
+    verified: "2026-12-26",
+    highlights: [
+      "当前展览入口为“文脉华滋·常设主展”，龟兹文化艺术展、食系一方·中餐非遗按页面状态进入展览或专题区；气象万千、锦绣中国、新疆土陶等待核专题不冒充当前在展。",
+      "本地 QA 基线为6张正式卡、8条线索、4个锚点、2个惊喜/单拎单元、9个群像行；24条唯一来源按 A18/B5/C1 分级，文内引用基线197次。",
+      "工艺门类、非遗展演、古代器物与现代工艺品分开表述；展厅数7厅/14厅口径、当日展演排期、环廊与西侧厅轮换专题待现场或官方公告复核。",
+      "无逐件藏品名录和官方总件数时，不补造藏品号；当前无可靠单件图，不以相似图或复原图替代原件。"
+    ],
+    onlineUrl: "china-arts-craft-museum.html#/exhibitions/wenmai",
+    localFile: "中国工艺美术馆_手机端展览文物说明卡_20261226.html",
+    localPath: "./中国工艺美术馆_手机端展览文物说明卡_20261226.html",
+    note: "2026-12-26 并入发布候选：ASCII 产物由中文根源构建；待核专题保留博物馆组/状态口径，不新增无证据展览 hash。"
   }
 ];
 
@@ -171,11 +261,24 @@ function esc(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
+function cardHash(m){
+  const onlineUrl = String(m.onlineUrl || "");
+  const hashIndex = onlineUrl.indexOf("#");
+  return hashIndex >= 0 ? onlineUrl.slice(hashIndex) : "";
+}
+
 function cardUrl(m){
+  const hash = cardHash(m);
   if (location.protocol === "file:") {
-    return "./" + encodeURIComponent(m.localFile || m.onlineUrl);
+    const sourceName = m.localFile || m.onlineUrl.split("#")[0];
+    return "./" + encodeURIComponent(sourceName) + hash;
   }
   return m.onlineUrl;
+}
+
+function localSourceUrl(m){
+  const hash = cardHash(m);
+  return "./" + encodeURIComponent(m.localFile || m.onlineUrl.split("#")[0]) + hash;
 }
 
 function showOpening(){
@@ -193,6 +296,7 @@ function renderMuseums(){
   const grid = document.getElementById("museumGrid");
   grid.innerHTML = MUSEUMS.map(m => {
     const url = cardUrl(m);
+    const localUrl = localSourceUrl(m);
     return `
     <article class="museum" role="link" tabindex="0" data-online="${esc(url)}" aria-label="打开${esc(m.name)}说明卡">
       <div class="topline">
@@ -214,7 +318,7 @@ function renderMuseums(){
       </ul>
       <div class="actions">
         <a class="btn primary" href="${esc(url)}" target="_self" data-stop="1">在线打开说明卡</a>
-        <a class="btn local" href="./${encodeURIComponent(m.localFile)}" target="_self" data-stop="1">打开同目录中文源文件</a>
+        <a class="btn local" href="${esc(localUrl)}" target="_self" data-stop="1">打开同目录中文源文件</a>
       </div>
       <div class="path">本地文件：${esc(m.localFile)}<br>路径：${esc(m.localPath)}</div>
     </article>

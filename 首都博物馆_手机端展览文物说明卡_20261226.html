@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首都博物馆 · 手机端展览文物说明卡 · 2026-12-26</title>
+<style>
+:root{
+  --paper:#fbf7ef; --card:#fffdf8; --bg:#f5ecdc; --ink:#2b2620; --muted:#6f6353; --line:#e3d4bd;
+  --cinnabar:#9c4a35; --ochre:#b9823f; --jade:#4f7a6a; --blue:#365d78; --red:#7a2e2a;
+  --shadow:0 6px 20px rgba(120,90,50,.12); --radius:18px;
+  --nav-h:46px; --subnav-h:44px;
+  --font-serif:"Noto Serif CJK SC","Source Han Serif SC","Microsoft YaHei",serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-serif);font-size:14.5px;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:var(--cinnabar)}
+main{max-width:760px;margin:0 auto;padding:0 14px 90px}
+section[hidden]{display:none}
+section{scroll-margin-top:calc(var(--nav-h) + var(--subnav-h) + 12px)}
+h2,h3,h4{scroll-margin-top:calc(var(--nav-h) + var(--subnav-h) + 14px)}
+
+/* 一级导航 */
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(251,247,239,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab-btn{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:850;white-space:nowrap;cursor:pointer;font-family:var(--font-sans)}
+.tabs .tab-btn.active{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+/* 二级导航 */
+#subTabs{position:sticky;top:var(--nav-h);z-index:55;display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:rgba(251,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+#subTabs::-webkit-scrollbar{display:none}
+#subTabs .subgroup{display:flex;gap:7px;overflow-x:auto}
+#subTabs .subgroup[hidden]{display:none}
+#subTabs button{flex:0 0 auto;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12.8px;font-weight:850;white-space:nowrap;cursor:pointer;font-family:var(--font-sans)}
+#subTabs button.active{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+
+/* 头部 */
+header.cover{padding:14px 16px 10px}
+header.cover.compact{padding:12px 16px 14px}
+header.cover.compact .kicker{margin:10px 0 0;padding:8px 12px;font-size:12px;line-height:1.5}
+.back-home{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--cinnabar);text-decoration:none;font-size:13px;font-weight:900;border:1px solid var(--line);box-shadow:0 2px 8px rgba(74,52,31,.08);font-family:var(--font-sans)}
+.back-home-fab{position:fixed;left:14px;bottom:18px;z-index:45;padding:9px 13px;box-shadow:0 8px 24px rgba(74,52,31,.22)}
+@media(min-width:720px){.back-home-fab{left:50%;transform:translateX(-50%)}}
+.kicker{display:block;font-family:var(--font-sans);font-size:12.5px;color:var(--muted);margin:8px 0 12px;padding:10px 12px;background:var(--bg);border-radius:12px;line-height:1.6}
+.cover h1{font-size:21px;line-height:1.4;margin:6px 0 8px;color:var(--cinnabar)}
+.cover .sub{font-size:14px;color:var(--muted);margin-bottom:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--font-sans);font-size:12px;color:var(--muted);margin:8px 0}
+.meta span{background:#fffaf1;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.stat-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.stat-chip{font-family:var(--font-sans);font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;flex:1 1 42%;min-width:130px}
+.stat-chip b{display:block;color:var(--cinnabar);font-size:15px;margin-bottom:2px}
+
+/* 章节 */
+h2{font-size:17px;color:var(--card);background:linear-gradient(90deg,var(--cinnabar),#b86a50);border-left:5px solid var(--ochre);border-radius:12px;padding:9px 12px;margin:22px 0 12px}
+h3{font-size:15px;color:var(--jade);margin:16px 0 8px;font-family:var(--font-sans)}
+h4{font-size:13.5px;color:var(--ochre);margin:10px 0 6px;font-family:var(--font-sans)}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 20px}
+li{margin:5px 0}
+.note{background:#fff7ea;border:1px dashed var(--ochre);border-radius:12px;padding:10px 12px;font-size:13px;color:#6b4b2f;margin:10px 0}
+.warn{background:#fbeceb;border:1px dashed var(--cinnabar);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--red);margin:10px 0}
+
+/* 卡片 */
+.art-card{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:0;overflow:hidden;margin:12px 0;cursor:pointer;color:inherit;box-shadow:var(--shadow);font-family:var(--font-serif)}
+.art-card .body{padding:12px 14px}
+.art-card .title{font-size:16px;font-weight:800;margin-bottom:4px}
+.art-card .meta{font-family:var(--font-sans);font-size:12px;color:var(--muted);margin-bottom:7px;display:flex;flex-wrap:wrap;gap:5px}
+.art-card .desc{font-size:13.5px;color:#4d4035;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clue-card{border-style:dashed}
+.clue-tag{font-family:var(--font-sans);font-size:11px;color:var(--ochre);font-weight:800}
+.badge{display:inline-block;font-size:11.5px;line-height:1.5;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;background:#f0e4d2;color:#6b4b2f;white-space:nowrap;font-family:var(--font-sans)}
+.badge.green{background:#e5f2ea;color:var(--jade)}
+.badge.blue{background:#e7f0f6;color:var(--blue)}
+.badge.gold{background:#f7ecd2;color:#8a6420}
+.badge.gray{background:#eee9e1;color:#666}
+
+/* 群像 */
+.group-title{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-size:15px;font-weight:800;font-family:var(--font-sans)}
+.group-title::after{content:"";height:1px;background:var(--line);flex:1}
+.art-pill{display:inline-block;border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:6px 10px;margin:4px 5px 0 0;font-size:12.5px;cursor:pointer;color:var(--cinnabar);font-family:var(--font-sans)}
+
+/* 表格 */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:9px 11px;vertical-align:top;text-align:left}
+th{background:#f3e6d0;color:#3c3328;font-family:var(--font-sans);font-size:12px}
+tr:nth-child(even) td{background:#fffaf1}
+.src{font-size:12px;color:var(--blue);word-break:break-all;font-family:var(--font-sans)}
+.src a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(54,93,120,.35)}
+.srctable{font-size:12.5px}
+.srctable th,.srctable td{padding:8px 9px}
+
+/* 弹层 */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(25,18,12,.58);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:760px;max-height:92vh;overflow-y:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:16px 16px 28px;position:relative;animation:up .22s ease}
+@keyframes up{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.sheet .close{position:absolute;right:14px;top:12px;border:1px solid var(--line);background:#fffaf1;border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--muted)}
+.sheet h2{margin:6px 36px 10px 0;padding:8px 10px;font-size:15.5px}
+.sheet h3{margin:12px 0 6px}
+.modal-block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.modal-block h3{margin-top:0}
+.modal-nav{display:flex;gap:8px;margin:12px 0 4px}
+.modal-nav button{flex:1;border:1px solid var(--line);background:#fffaf1;border-radius:12px;padding:9px;font-family:var(--font-sans);font-size:13px;font-weight:800;cursor:pointer;color:var(--cinnabar)}
+.modal-empty{font-size:12.5px;color:var(--muted)}
+figure{margin:10px 0}
+.figure-ph{border:1px dashed var(--line);background:#f2eadc;border-radius:14px;padding:18px 12px;text-align:center;color:var(--muted);font-size:12.5px;font-family:var(--font-sans)}
+
+.backtop{display:inline-block;margin:24px 0 0;font-family:var(--font-sans);font-size:13px;color:var(--blue);text-decoration:none}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.toc a{font-family:var(--font-sans);font-size:12px;border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:5px 10px;text-decoration:none;color:var(--muted)}
+@media print{.tabs,#subTabs,.back-home-fab,.backtop,.modal{display:none}}
+</style>
+</head>
+<body id="top">
+
+<nav class="tabs" id="tabs" aria-label="一级导航">
+  <a class="tab-btn active" href="#/exhibitions" data-view="exhibitions">展览</a>
+  <a class="tab-btn" href="#/museum" data-view="museum">博物馆各馆</a>
+</nav>
+
+<nav id="subTabs" aria-label="二级导航">
+  <div class="subgroup" data-subgroup="exhibitions">
+    <button type="button" data-sub="exh:tongshi">北京通史陈列</button>
+    <button type="button" data-sub="exh:minsu">老北京民俗展</button>
+    <button type="button" data-sub="exh:ciqi">瓷器专题 E2</button>
+    <button type="button" data-sub="exh:foxiang">佛像专题 E1</button>
+    <button type="button" data-sub="exh:yuandadu">元大都特展</button>
+  </div>
+  <div class="subgroup" data-subgroup="museum" hidden>
+    <button type="button" data-sub="museum:overview">馆况总览</button>
+    <button type="button" data-sub="museum:floor">楼层与常设</button>
+    <button type="button" data-sub="museum:topic">专题与轮换</button>
+    <button type="button" data-sub="museum:artifacts">重点文物与群像</button>
+    <button type="button" data-sub="museum:verify">核查与来源</button>
+  </div>
+</nav>
+
+<header class="cover compact" id="coverHead">
+  <a class="back-home" href="./index.html">← 返回博物馆汇总页</a>
+  <a class="back-home back-home-fab" href="./index.html" aria-label="返回博物馆汇总页">← 汇总页</a>
+  <span class="kicker">首都博物馆（本馆 · 西城复兴门外大街16号） · 手机端说明卡 · 核查基准日 2026-12-26（Asia/Shanghai） · 建议档位 M2</span>
+  <div id="mainCover">
+    <h1>首都博物馆 · 展览与重点文物说明卡</h1>
+    <p class="sub">北京市属大型地志类综合性城市博物馆，国家一级博物馆；通史主干跨方厅二至四层，辅以民俗、瓷器、佛像专题常设与当前临展。</p>
+    <div class="meta">
+      <span>馆址：西城区复兴门外大街16号</span>
+      <span>开放 9:00–17:00 · 16:00 停止入馆 · 周二闭馆</span>
+      <span>核验日：2026-12-26</span>
+    </div>
+    <div class="stat-row">
+      <div class="stat-chip"><b>18</b>唯一来源（A10 / B7 / C1）</div>
+      <div class="stat-chip"><b>158</b>文内引用次数（与唯一来源分开统计）</div>
+      <div class="stat-chip"><b>6 / 6</b>正式卡 / 线索卡</div>
+      <div class="stat-chip"><b>3 / 2 / 3</b>锚 / 惊喜 / 群像</div>
+      <div class="stat-chip"><b>0</b>单件图片（无可靠单件图，不用相似图或 AI 图）</div>
+    </div>
+    <div class="note">边界声明：本卡仅覆盖首都博物馆本馆（西城）。北京大运河博物馆（东馆，通州）、四合院博物馆、白塔寺管理处、智化寺（北京文博交流馆）、老舍纪念馆等分支机构陈列与藏品不并入本条目。〔A7〕〔A8〕</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 常设首屏可见卡片（供弹层打开；各面板内卡片为对应展陈条目） -->
+<div class="art-card" data-art="f-overview" id="leadCard" style="margin-top:12px">
+  <div class="body">
+    <div class="title">首都博物馆 · 机构身份与参观信息（正式卡 · 点击查看详情）</div>
+    <div class="meta"><span class="badge green">国家一级博物馆</span><span class="badge gold">预约 / 票务待核</span><span>来源 〔A1〕〔A6〕〔A8〕</span></div>
+    <div class="desc">1953 年筹备、1981 年开放；现址 2006-05-18 开放；馆藏文物 12 万余件套（馆藏总量，非在展件数）；开放 9:00–17:00，周二闭馆。</div>
+  </div>
+</div>
+
+<!-- ============ 展览组 ============ -->
+
+<section data-panel="exh:tongshi" data-view="exhibitions">
+  <h2>北京通史陈列 · 中华文明的有力见证（基本陈列主干）</h2>
+  <div class="meta"><span>展厅：方厅二、三、四层</span><span>性质：基本陈列 · 常设</span><span>状态：常设在册，当日轮换以现场展签为准</span></div>
+
+  <h3>概览</h3>
+  <p>本馆基本陈列主干，系统展示北京 3000 余年建城史、800 余年建都史；叙事分五部分：古都北京（先秦—辽金）、北方重镇（元）、帝国中心（明清）、近代风云（1840–1949）、人民首都（1949 至今）。〔A1〕〔A8〕</p>
+  <p>通史陈列于 2024 年完成基本陈列 18 年来首次大规模换展，多项考古新发现、新成果进入展厅；西周燕国青铜礼器为早期段落重点。〔B1〕</p>
+
+  <h3>单元看点（单元与看点）</h3>
+  <ul>
+    <li><b>先秦—辽金 · 古都北京</b>：西周燕都段落以琉璃河遗址出土青铜礼器为重点；克盉、克罍铸刻相同 43 字铭文，实证北京 3000 多年建城史；伯矩鬲、堇鼎在换展后的基本陈列中亮相。〔B1〕</li>
+    <li><b>元 · 北方重镇</b>：元代城市、经济与文化遗存，与元大都特展形成对照。〔B4〕〔A1〕</li>
+    <li><b>明清 · 帝国中心</b>：都城格局、礼制与市井遗存。〔A1〕</li>
+    <li><b>近代风云（1840–1949）</b>：近代历史段落。〔A1〕</li>
+    <li><b>人民首都（1949 至今）</b>：新中国首都建设段落。〔A1〕</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <button class="art-card" data-art="a-jinding" type="button">
+    <div class="body">
+      <div class="title">堇鼎 · 西周青铜（重点锚 · 镇展锚）</div>
+      <div class="meta"><span class="badge green">馆藏青铜礼器</span><span class="badge gold">真复标注待展签核</span><span>来源 〔B1〕〔B2〕〔A9〕</span></div>
+      <div class="desc">1974 年房山琉璃河 253 号墓出土；北京地区迄今出土体形最大、最重的青铜礼器；鼎内铭文记录作器者「堇」赴周王都奉献食物之事。</div>
+    </div>
+  </button>
+  <button class="art-card" data-art="a-bojuli" type="button">
+    <div class="body">
+      <div class="title">伯矩鬲 · 西周青铜（重点锚 · 镇展锚）</div>
+      <div class="meta"><span class="badge green">馆藏青铜器</span><span class="badge gold">真复标注待展签核</span><span>来源 〔B2〕〔B1〕〔A9〕</span></div>
+      <div class="desc">七个牛首纹饰极为罕见；纹饰复杂的铜器一次浑铸成型，反映西周高超的青铜冶铸水平。</div>
+    </div>
+  </button>
+  <div class="group-title">群像带过 · 通史各时代器物群</div>
+  <p>先秦—辽金、元、明清、近代、人民首都各段落的陶瓷、货币、书画、织绣、民俗器物以群像陈列为主，不逐件开卡；官方未提供逐件在展名录。〔A1〕〔A9〕</p>
+
+  <h3>状态来源（状态与来源核查）</h3>
+  <div class="note">展厅内具体器物的当日展柜位置、是否轮换，官网未提供逐件名录；本卡所列器物为媒体报道中确认进入基本陈列者，现场以展签与展柜为准。〔B1〕〔待核〕</div>
+  <p class="src">来源：〔A1〕〔B1〕〔B2〕〔A9〕；详见「核查与来源」面板来源表。</p>
+</section>
+
+<section data-panel="exh:minsu" data-view="exhibitions" hidden>
+  <h2>岁华纪胜 · 老北京民俗展（基本陈列）</h2>
+  <div class="meta"><span>展厅：方厅五层 F 厅</span><span>性质：基本陈列 · 常设</span><span>状态：常设在册；当日开放以现场为准</span></div>
+
+  <h3>概览</h3>
+  <p>官网首页称「岁华纪胜——老北京民俗展」；官网展览详情页标题为「京城旧事·老北京民俗展」，两者指同一基本陈列，卡片并列标注新旧名。〔A1〕〔A3〕</p>
+  <p>展览以北京建都八百多年的皇城为背景，定形于清末至民国年间；以胡同、四合院为主题符号，将人生礼俗浓缩进一户「胡同人家」，以一位「老北京」的回忆自述串联民俗事项；采用戏剧化场景复原，文物作为道具，配合胡同、商业街、四合院场景画与投影短片。〔A3〕</p>
+
+  <h3>单元看点（单元与看点）</h3>
+  <ol>
+    <li>第一章 洞房花烛美姻缘（聘礼、陪嫁、娶亲、洞房花烛）；</li>
+    <li>第二章 降龙诞凤添人丁（求子、生育洗三、满月百日、周岁抓周）；</li>
+    <li>第三章 古稀大寿福如海（寿堂复原、祝寿礼俗）；</li>
+    <li>第四章 爆竹辞旧迎新春（腊八粥、祭灶、守岁、祭祖、压岁钱）；</li>
+    <li>第五章 老北京的生活（胡同、商业习俗、京剧）。〔A3〕</li>
+  </ol>
+
+  <h3>关联文物</h3>
+  <div class="group-title">群像带过 · 民俗器物与场景复原组合</div>
+  <p>展陈以场景复原＋民俗器物组合为主；单件器物原件/复制品属性以展签为准，未逐件开卡。〔A3〕〔待核〕</p>
+
+  <h3>状态来源（状态与来源核查）</h3>
+  <div class="note">展厅位置：方形展馆五层 F 厅。〔A3〕位于五层，适合通史参观结束后收尾；场景化、叙事性强，对亲子观众友好。单件器物真复属性待现场展签核对。〔待核〕</div>
+  <p class="src">来源：〔A3〕〔A1〕；详见「核查与来源」面板来源表。</p>
+</section>
+
+<section data-panel="exh:ciqi" data-view="exhibitions" hidden>
+  <h2>古代瓷器艺术精品展（专题常设 · E2 厅）</h2>
+  <div class="meta"><span>展厅：方厅四层 E2 厅</span><span>规模：170 组件</span><span>状态：常设在册；当日开放与轮换待现场确认</span></div>
+
+  <h3>概览</h3>
+  <p>共展出文物 170 组件，分四部分：宋辽金时期、元代、明代、清代。展出北京作为都城历史时期出土和传世瓷器，以宋辽金至明清北京地区遗址、墓葬、窖藏出土瓷器为特色；群体陈列，氛围恬静柔和。〔A4〕</p>
+
+  <h3>单元看点（单元与看点）</h3>
+  <ul>
+    <li><b>宋辽金</b>：越窑青釉划花宴乐人物纹注壶、定窑白釉童子诵经壶、绿釉「杜家」款璎珞纹净水瓶。〔A4〕</li>
+    <li><b>元代</b>：青白釉多穆壶、青花凤首扁壶、釉里红花卉纹玉壶春瓶、钧窑天蓝釉贴花兽面纹双耳连座瓶、磁州窑白地黑花龙凤纹四系扁壶。〔A4〕</li>
+    <li><b>明代</b>：宣德款洒蓝釉钵、成化斗彩葡萄纹杯。〔A4〕</li>
+    <li><b>清代</b>：雍正珊瑚红地珐琅彩花鸟瓶、乾隆松石绿地粉彩蕃莲纹多穆壶。〔A4〕</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <button class="art-card" data-art="a-fengshou" type="button">
+    <div class="body">
+      <div class="title">青花凤首扁壶 · 元代景德镇窑（重点锚 · 镇展锚）</div>
+      <div class="meta"><span class="badge green">馆藏（专题展内）</span><span class="badge blue">特展语境：另一件为外馆借展</span><span>来源 〔A4〕〔B5〕</span></div>
+      <div class="desc">元大都出土器物群代表器型之一；在元大都特展中，首博藏件与新疆伊犁哈萨克自治州博物馆藏同类器物对照展出，为跨区域文化交流物证。</div>
+    </div>
+  </button>
+  <div class="group-title">群像带过 · 瓷器 170 组件群像</div>
+  <p>除具名器物外，宋辽金至明清瓷器以群体陈列呈现；官方未提供逐件在展名录，群像不逐件开卡。〔A4〕</p>
+
+  <h3>状态来源（状态与来源核查）</h3>
+  <div class="note">官网详情页标注「常设展陈 / 基本陈列」；页面未标注 2026-12-26 当日开放状态与轮换说明，开展前建议现场确认 E2 厅是否正常开放。〔A4〕〔待核〕方厅四层，可与通史四层段落、同层 E1 佛像展连看。〔A4〕〔A5〕</div>
+  <p class="src">来源：〔A4〕〔B5〕；详见「核查与来源」面板来源表。</p>
+</section>
+
+<section data-panel="exh:foxiang" data-view="exhibitions" hidden>
+  <h2>古代佛像艺术精品展（专题常设 · E1 厅）</h2>
+  <div class="meta"><span>展厅：方厅四层 E1 厅</span><span>规模：262 尊</span><span>状态：常设在册；当日开放与轮换待现场确认</span></div>
+
+  <h3>概览</h3>
+  <p>共展出佛像 262 尊，分汉传佛教、藏传佛教两部分；大部分为首次向公众展示的馆藏珍品。系统展示我国汉藏佛像艺术的历史风貌，呈现北京地区佛教文化底蕴与地域特色。〔A5〕</p>
+
+  <h3>单元看点（单元与看点）</h3>
+  <ul>
+    <li><b>汉传佛教造像</b>：汉族地区佛像艺术发展演变脉络。〔A5〕</li>
+    <li><b>藏传佛教造像</b>：藏族地区佛像艺术风貌与不同文化艺术特征。〔A5〕</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <div class="group-title">群像带过 · 佛像 262 尊群像</div>
+  <p>造像群像密度高，建议预留独立观看时间；官方未提供逐件在展名录，群像不逐件开卡。〔A5〕〔A4〕注意：本展为佛像造像陈列，与「佛塔出土供养文物」专题（线索卡）属两类不同体系，勿混。〔A2〕〔A5〕</p>
+
+  <h3>状态来源（状态与来源核查）</h3>
+  <div class="note">官网详情页标注「常设展陈 / 基本陈列」；当日开放状态与个别造像轮换须现场确认。〔A5〕〔待核〕与 E2 瓷器展同层；造像真复属性以展签为准。</div>
+  <p class="src">来源：〔A5〕；详见「核查与来源」面板来源表。</p>
+</section>
+
+<section data-panel="exh:yuandadu" data-view="exhibitions" hidden>
+  <h2>马可·波罗眼中的元大都 · 纪念元大都建城 750 周年特展（当前临展）</h2>
+  <div class="meta"><span>开展：2026-12-26（核验当日开展）</span><span>展品：258 件/套元代文物</span><span>性质：跨馆借展临展</span></div>
+
+  <h3>概览</h3>
+  <p>展品规模 258 件/套元代文物，涵盖城市遗存、货币文献、陶瓷玉器、金银首饰、书画墨迹、工艺杂项等门类。〔B5〕展览分三单元：「美善之城」（礼制格局）、「繁盛之城」（商贸都会经济活力）、「荟萃之城」（多元文明交汇的文化气象）。〔B4〕</p>
+  <div class="warn">借展边界：展品汇聚首都博物馆、中国国家博物馆、内蒙古博物院、福建博物院、吉林省博物院、辽宁省博物馆、新疆伊犁哈萨克自治州博物馆、敖汉旗博物馆等 20 余家单位；除首博藏品外，其余均为外馆借展，卡片须标注来源单位，不得写成首博馆藏。〔B3〕〔B5〕</div>
+
+  <h3>单元看点（单元与看点）</h3>
+  <ul>
+    <li><b>美善之城</b>：元代礼制格局与城市面貌。〔B4〕</li>
+    <li><b>繁盛之城</b>：商贸都会的经济活力。〔B4〕</li>
+    <li><b>荟萃之城</b>：多元文明交汇的文化气象。〔B4〕</li>
+    <li><b>跨馆对照看点</b>：两件青花凤首扁壶聚首——一件首博馆藏，一件藏新疆伊犁哈萨克自治州博物馆；为元代景德镇窑制瓷技艺与跨区域交流物证。〔B5〕</li>
+  </ul>
+
+  <h3>关联文物</h3>
+  <button class="art-card" data-art="a-fengshou" type="button">
+    <div class="body">
+      <div class="title">青花凤首扁壶 · 两件跨馆对照（借展语境）</div>
+      <div class="meta"><span class="badge blue">首博藏件 + 外馆借展件对照</span><span class="badge gold">非同一件器物副本</span><span>来源 〔B5〕〔A4〕</span></div>
+      <div class="desc">首博藏一件、新疆伊犁州博物馆藏一件，为同类器物对照，非同一器物两件副本；卡片须分藏标注。</div>
+    </div>
+  </button>
+
+  <h3>状态来源（状态与来源核查）</h3>
+  <div class="warn">展厅位置、闭幕日期、是否单独售票：本次检索未取得官网 A 级详情页确认，列为待核。现场动作：入馆前查看官网展览详情页与一楼展厅导览牌；20 余家借展单位名录以官网详情页为准。〔待核〕〔B3〕〔B5〕</div>
+  <p>行程关联：元代主题与通史「北方重镇（元）」段落呼应，建议先看通史元代段，再进特展对照。〔B4〕〔A1〕媒体配图为现场拍摄新闻记录；本卡不下载、不生成、不以相似图冒充原件。</p>
+  <p class="src">来源：〔B3〕〔B4〕〔B5〕〔B6〕〔A10〕；详见「核查与来源」面板来源表。</p>
+</section>
+
+<!-- ============ 博物馆组 ============ -->
+
+<section data-panel="museum:overview" data-view="museum" hidden>
+  <h2>馆况总览（机构身份与参观信息）</h2>
+  <button class="art-card" data-art="f-overview" type="button">
+    <div class="body">
+      <div class="title">首都博物馆 · 机构身份与参观信息（正式卡）</div>
+      <div class="meta"><span class="badge green">国家一级博物馆</span><span class="badge gold">预约/票务细则待核</span><span>来源 〔A1〕〔A6〕〔A8〕</span></div>
+      <div class="desc">1953 年开始筹备，1981 年正式开放，原馆址在北京孔庙；现址 2006-05-18 开放运行；馆藏文物 12 万余件套（馆藏总量，非在展件数）。</div>
+    </div>
+  </button>
+
+  <h3>看见 · 基本事实</h3>
+  <ul>
+    <li><b>官方全称</b>：首都博物馆。北京市属大型地志类综合性城市博物馆，国家一级博物馆。〔A6〕〔A8〕</li>
+    <li><b>馆址</b>：北京市西城区复兴门外大街 16 号。〔A8〕</li>
+    <li><b>藏品规模（馆藏总量，非在展件数）</b>：馆藏文物 12 万余件套；常设展陈展出文物约 1800 余件套。12 万余件套是馆藏总量，不得写成在展件数；1800 余件套为常设展出规模的官方概数，官网未提供逐件在展名录。〔A6〕〔A8〕</li>
+    <li><b>开放时间（官网首页口径）</b>：9:00–17:00，16:00 停止入馆；每周二闭馆。〔A1〕</li>
+  </ul>
+
+  <h3>证明 · 陈列体系与主题</h3>
+  <p>本馆基本陈列以「中华文明的有力见证——北京通史陈列」与「岁华纪胜——老北京民俗展」为核心，系统展示北京 3000 余年建城史、800 余年建都史；围绕「解读灿烂中华、品鉴智慧北京、世界文明互鉴」三大主题组织临时展览。〔A8〕〔A1〕官网典藏鉴赏按门类分组：青铜器、陶瓷器、金银器、绘画、书法、文玩、佛造像、织绣、玉器、钱币、其他。〔A9〕</p>
+
+  <h3>真复 / 状态 · 藏品与展品性质口径</h3>
+  <p>本卡涉及的青铜礼器、瓷器、佛像等，除特展注明借展者外，均按首博馆藏表述；官网未在本次检索中提供逐件「原件 / 复制品 / 摹本 / 拓本」标注，现场须以展签为准。当前元大都特展为跨馆借展，展品非首博馆藏。〔B3〕〔B5〕</p>
+
+  <h3>行程关联与机构边界</h3>
+  <p>本馆位于西城区复兴门外大街；与东馆（通州）分属不同城区，不可安排在同一半天步行衔接；若行程同时涉及两处，须分别预留交通时间。〔A7〕〔A8〕〔C2，仅辅助区位参考〕</p>
+  <div class="note">机构边界（一馆多址）：本馆（西城）＋北京大运河博物馆（东馆，通州城市绿心，2023-12-27 开放）＋北京四合院博物馆＋北京市白塔寺管理处＋北京文博交流馆（北京市智化寺管理处）＋老舍纪念馆；后四家于 2021 年 5 月作为分支机构并入。〔A7〕〔A8〕</div>
+
+  <h3>偏好档（观展取向 · 未确认项标待确认）</h3>
+  <ul>
+    <li><b>亲子 / 民俗向</b>：五层民俗展场景复原、人生礼俗章节。〔A3〕</li>
+    <li><b>青铜 / 考古向</b>：通史西周燕都段落（堇鼎、伯矩鬲、克盉、克罍）。〔B1〕</li>
+    <li><b>陶瓷向</b>：瓷器专题展历代序列＋元大都特展凤首扁壶对照。〔A4〕〔B5〕</li>
+    <li><b>造像艺术向</b>：E1 汉藏佛像群像。〔A5〕</li>
+    <li>同行人、体力与时间约束、当前行程联动：待确认；未取得用户历史偏好前不臆测。</li>
+  </ul>
+</section>
+
+<section data-panel="museum:floor" data-view="museum" hidden>
+  <h2>楼层与常设（空间动线与陈列分布）</h2>
+
+  <h3>楼层分布（在册展厅；未闭合厅号见待核清单）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>楼层</th><th>展厅 / 陈列</th><th>性质</th><th>状态口径与来源</th></tr></thead>
+    <tbody>
+      <tr><td>方厅二、三、四层</td><td>中华文明的有力见证——北京通史陈列</td><td>基本陈列主干</td><td>常设在册；器物当日展柜/轮换以现场展签为准〔A1〕〔B1〕</td></tr>
+      <tr><td>方厅五层 F 厅</td><td>岁华纪胜·老北京民俗展</td><td>基本陈列</td><td>常设在册；场景复原＋民俗器物组合〔A3〕</td></tr>
+      <tr><td>方厅四层 E2 厅</td><td>古代瓷器艺术精品展（170 组件）</td><td>专题常设</td><td>常设在册；当日开放与轮换待现场确认〔A4〕〔待核〕</td></tr>
+      <tr><td>方厅四层 E1 厅</td><td>古代佛像艺术精品展（262 尊）</td><td>专题常设</td><td>常设在册；当日开放与轮换待现场确认〔A5〕〔待核〕</td></tr>
+      <tr><td>楼层 / 厅号未闭合</td><td>燕地青铜艺术精品展、古代玉器艺术精品展、千年宝藏佛塔文物展</td><td>专题常设 · 线索</td><td>官网目录在册；详情页与厅号未取得，见「专题与轮换」线索卡〔A2〕〔A9〕</td></tr>
+      <tr><td>临展厅（位置待核）</td><td>马可·波罗眼中的元大都特展</td><td>当前临展 · 借展</td><td>2026-12-26 开展；厅号、闭幕日、票务待官网 A 级详情页〔B3〕〔B5〕〔待核〕</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>动线 · 标准版</h3>
+  <ol>
+    <li>入馆先取导览；</li>
+    <li>方厅二 / 三层通史（西周青铜重点锚：堇鼎、伯矩鬲）；</li>
+    <li>方厅四层瓷器 E2、佛像 E1；</li>
+    <li>五层民俗收尾；</li>
+    <li>临展厅元大都特展（时间允许时）。〔底稿 §8.4.1〕</li>
+  </ol>
+  <h3>动线 · 极限压缩版</h3>
+  <ol>
+    <li>通史西周青铜段落（堇鼎、伯矩鬲）→ 瓷器 E2 凤首扁壶 → 五层民俗；时间允许再进特展。</li>
+  </ol>
+  <div class="note">时长与停留点：底稿未获官方游览时长；各展厅建议按现场规模预留，不臆测具体分钟数。专题厅可能轮换，名称在册不等于当日在展。〔A2〕</div>
+
+  <h3>避坑与扑空提示</h3>
+  <ul>
+    <li><b>周二闭馆</b>：勿安排周二参观。〔A1〕</li>
+    <li><b>东馆在通州</b>：不能与本馆同日步行衔接；两处须分别预留交通时间。〔A7〕</li>
+    <li><b>借展标注</b>：临展器物多为借展，讲解与卡片须标注来源单位，不得写成首博馆藏。〔B5〕</li>
+    <li><b>轮换风险</b>：专题厅可能轮换；名称在册不等于当日在展。〔A2〕</li>
+    <li><b>预约 / 票务</b>：官网首页未列预约细则；是否实名预约、基本陈列免费凭证、临展是否单独售票，以官网/官方公众号当日公告为准。〔A1〕〔待核〕</li>
+  </ul>
+</section>
+
+<section data-panel="museum:topic" data-view="museum" hidden>
+  <h2>专题与轮换（在册专题、筹备与即将推出展览 · 线索卡）</h2>
+  <p>以下条目未取得 A 级当日状态确认或官网详情页；按线索处理，含已知事实、缺项、未闭环原因与现场动作，不冒充当前在展展览。</p>
+
+  <button class="art-card clue-card" data-art="c-bronze" type="button">
+    <div class="body">
+      <div class="title">线索 · 燕地青铜艺术精品展 <span class="clue-tag">（在册，楼层 / 状态待核）</span></div>
+      <div class="meta"><span class="badge gold">线索 · 非正式文物卡</span><span>来源 〔A2〕〔A9〕</span></div>
+      <div class="desc">官网展览目录在册为青铜专题陈列；本次检索未取得官网详情页与楼层厅号。现场：一楼导览图确认青铜专题厅楼层，核对展签与官网典藏青铜器门类对应关系。</div>
+    </div>
+  </button>
+
+  <button class="art-card clue-card" data-art="c-jade" type="button">
+    <div class="body">
+      <div class="title">线索 · 古代玉器艺术精品展 <span class="clue-tag">（在册，楼层 / 状态待核）</span></div>
+      <div class="meta"><span class="badge gold">线索 · 非正式文物卡</span><span>来源 〔A2〕〔A9〕〔B2〕</span></div>
+      <div class="desc">官网典藏鉴赏设玉器门类；专题玉器展在册于展览目录。缺展厅楼层/厅号、当前在展状态、具名器物清单；媒体提及夔龙纹凤纹玉卮（仿古观赏器），陈列位置未确认。</div>
+    </div>
+  </button>
+
+  <button class="art-card clue-card" data-art="c-pagoda" type="button">
+    <div class="body">
+      <div class="title">线索 · 千年宝藏 盛世重光——北京古代佛塔文物展 <span class="clue-tag">（在册，楼层 / 状态待核）</span></div>
+      <div class="meta"><span class="badge gold">线索 · 非正式文物卡</span><span>来源 〔A2〕</span></div>
+      <div class="desc">官网目录在册为佛塔文物专题陈列。注意：佛塔出土供养文物与 E1 汉藏佛像造像属不同体系，勿混；现场导览图确认展厅。</div>
+    </div>
+  </button>
+
+  <button class="art-card clue-card" data-art="c-qingbai" type="button">
+    <div class="body">
+      <div class="title">线索 · 唯我青白——宋元景德镇青白瓷展 <span class="clue-tag">（筹备 / 待官宣开幕）</span></div>
+      <div class="meta"><span class="badge gold">筹备 · 待官宣</span><span>来源 〔B6〕〔A10〕〔B7〕</span></div>
+      <div class="desc">据 2026-12-22 北京市文物局新闻发布会通稿，展出 14 家文博单位 280 余件文物；与元大都特展、丰台历史文化展同期安排。开幕日期、厅号、票务、名录待官网详情页。</div>
+    </div>
+  </button>
+
+  <button class="art-card clue-card" data-art="c-fengtai" type="button">
+    <div class="body">
+      <div class="title">线索 · 丰采永定——丰台历史文化展 <span class="clue-tag">（即将推出）</span></div>
+      <div class="meta"><span class="badge gold">即将推出 · 待官宣</span><span>来源 〔B6〕〔A10〕〔B7〕</span></div>
+      <div class="desc">列入 2027 年元旦春节期间首博同期推出展览名单。开幕/闭幕日期、展厅、件数、借展与馆藏构成、名录均缺；开展前查看官网公告与一楼导览。</div>
+    </div>
+  </button>
+
+  <button class="art-card clue-card" data-art="c-dabaotai" type="button">
+    <div class="body">
+      <div class="title">线索 · 大葆台汉墓文物分藏边界 <span class="clue-tag">（未取得首博逐件清单）</span></div>
+      <div class="meta"><span class="badge gray">边界线索 · 待核</span><span>来源 〔B5〕〔底稿 §5.2〕</span></div>
+      <div class="desc">大葆台汉墓（丰台）为汉代诸侯王陵遗存；相关出土文物分藏大葆台遗址展示机构与首博。本次检索未取得首博藏大葆台器物逐件清单；未核实前不在卡片中具名。</div>
+    </div>
+  </button>
+
+  <h3>历史展与零收录说明</h3>
+  <ul>
+    <li>无官方独立「书画常设专题展」在册详情；绘画、书法门类仅见于典藏分组，本次未取得展厅条目，归线索缺口。〔A9〕</li>
+    <li>旧展讯只能写「曾展 / 历史展」，不进入当前展览导航；本卡未取得需归档的已闭幕临展名录。</li>
+  </ul>
+</section>
+
+<section data-panel="museum:artifacts" data-view="museum" hidden>
+  <h2>重点文物与群像（三类判断显式完成）</h2>
+
+  <h3>重点锚 · 镇展锚（非官方「镇馆之宝」排名）</h3>
+  <div class="note">官网未发布官方「镇馆之宝」定级名单；媒体报道使用「镇馆之宝」为报道用语。本卡仅称重点锚 / 镇展锚，不替官方排名。〔B2〕〔A9〕</div>
+  <button class="art-card" data-art="a-jinding" type="button">
+    <div class="body">
+      <div class="title">锚 1 · 堇鼎（通史西周青铜）</div>
+      <div class="meta"><span class="badge green">馆藏青铜礼器</span><span class="badge gold">原件 / 复制件标注待展签核</span><span>〔B1〕〔B2〕〔A9〕</span></div>
+      <div class="desc">北京地区迄今出土体形最大、最重的青铜礼器；铭文记录作器者「堇」赴周王都奉献食物之事。</div>
+    </div>
+  </button>
+  <button class="art-card" data-art="a-bojuli" type="button">
+    <div class="body">
+      <div class="title">锚 2 · 伯矩鬲（通史西周青铜）</div>
+      <div class="meta"><span class="badge green">馆藏青铜器</span><span class="badge gold">原件 / 复制件标注待展签核</span><span>〔B2〕〔B1〕〔A9〕</span></div>
+      <div class="desc">七个牛首青铜纹饰极为罕见；一次浑铸成型，反映西周高超青铜冶铸水平。</div>
+    </div>
+  </button>
+  <button class="art-card" data-art="a-fengshou" type="button">
+    <div class="body">
+      <div class="title">锚 3 · 青花凤首扁壶（瓷器专题＋特展对照）</div>
+      <div class="meta"><span class="badge green">馆藏（专题展内）</span><span class="badge blue">特展语境：另一件外馆借展</span><span>〔A4〕〔B5〕</span></div>
+      <div class="desc">元代景德镇窑产品；首博藏件与新疆伊犁州博物馆藏同类器物对照展出，为跨区域交流物证。</div>
+    </div>
+  </button>
+
+  <h3>惊喜出圈 · 值得单拎</h3>
+  <ul>
+    <li><b>两件青花凤首扁壶跨馆聚首对照</b>：一件首博馆藏、一件新疆伊犁哈萨克自治州博物馆藏；借展对照看点，须分藏标注，非同一件器物副本。〔B5〕证据等级 B；展示性质：馆藏件＋外馆借展件对照；现场验证：特展展签收藏单位与器名。</li>
+    <li><b>民俗展四合院—戏台—市井场景复原</b>：戏剧化场景复原，文物作为道具，配合场景画与投影短片；场景化叙事看点。〔A3〕证据等级 A；展示性质：场景复原＋民俗器物组合；现场验证：五层 F 厅场景与展签说明。</li>
+  </ul>
+
+  <h3>群像带过（兜底覆盖 · 不逐件开卡）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>群像条目</th><th>规模 / 时代或器类</th><th>位置</th><th>展示性质</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>佛像 262 尊群像</td><td>汉传、藏传佛教造像</td><td>方厅四层 E1 厅</td><td>馆藏造像群像；真复以展签为准〔待核〕</td><td>〔A5〕</td></tr>
+      <tr><td>瓷器 170 组件群像</td><td>宋辽金—明清瓷器序列</td><td>方厅四层 E2 厅</td><td>馆藏瓷器群像；真复以展签为准〔待核〕</td><td>〔A4〕</td></tr>
+      <tr><td>通史各时代器物群</td><td>先秦—辽金、元、明清、近代、人民首都；陶瓷、货币、书画、织绣、民俗器物</td><td>方厅二至四层通史陈列</td><td>通史段落群像；官方无逐件名录</td><td>〔A1〕〔A9〕</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>覆盖台账</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>项目</th><th>数值 / 状态</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>官方馆藏总量</td><td>12 万余件套（馆藏，非在展）</td><td>〔A6〕〔A8〕</td></tr>
+      <tr><td>常设展出规模概数</td><td>约 1800 余件套</td><td>〔A6〕</td></tr>
+      <tr><td>官网具名重点器物（青铜）</td><td>伯矩鬲、堇鼎、克罍、宣德款铜炉</td><td>〔A9〕</td></tr>
+      <tr><td>媒体报道补名器物（青铜 / 玉）</td><td>克盉、伯矩鬲七牛首、堇鼎细节、夔龙纹凤纹玉卮</td><td>〔B1〕〔B2〕</td></tr>
+      <tr><td>瓷器展官网具名器物</td><td>11 件 / 组（清单见瓷器专题面板单元看点）</td><td>〔A4〕</td></tr>
+      <tr><td>已写正式卡数</td><td>6（总览、通史、民俗、瓷器、佛像、元大都特展）</td><td>本卡 6 张正式卡</td></tr>
+      <tr><td>线索卡数</td><td>6（青铜、玉器、佛塔、青白瓷、丰台、大葆台边界）</td><td>专题与轮换面板</td></tr>
+      <tr><td>未取得名录原因</td><td>官网展览列表未提供逐件在展名录；专题厅详情页哈希未留存；临展 A 级详情页未上线；大葆台分藏清单未检索到官方目录</td><td>〔A2〕〔A9〕</td></tr>
+      <tr><td>不得使用的口径</td><td>不得把 12 万余件套写成在展件数；不得替官方发布「镇馆之宝」排名；不得把借展器物写成首博馆藏；不得把东馆 / 分支陈列并入本馆</td><td>全文约束</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section data-panel="museum:verify" data-view="museum" hidden>
+  <h2>核查与来源（待核清单、边界、来源表、图片政策）</h2>
+
+  <h3>待核清单与现场动作（按优先级）</h3>
+  <ol>
+    <li><b>预约与票务</b>：官网首页未列预约细则；入馆前核对官方公众号 / 官网：是否实名预约、基本陈列免费凭证、元大都特展及后续临展是否单独售票、延时开放安排（发布会提及首博双节期间实施延时开放，具体时段以公告为准）。〔A1〕〔A10〕</li>
+    <li><b>专题厅当日状态</b>：青铜、玉器、佛塔三个专题展厅的楼层 / 厅号与当日开放情况；瓷器 E2、佛像 E1 两厅是否正常开放、有无轮换调整。〔A2〕〔A4〕〔A5〕</li>
+    <li><b>元大都特展</b>：展厅位置、闭幕日期、票务；20 余家借展单位名录以官网详情页为准。〔B3〕〔B5〕</li>
+    <li><b>青白瓷展 / 丰台展</b>：开幕日期、展厅、件数、馆藏与借展构成；官网详情页上线后补录。〔B6〕〔A10〕</li>
+    <li><b>器物真复标注</b>：堇鼎、伯矩鬲、凤首扁壶、玉卮及瓷器 / 佛像各件，现场核对展签「原件 / 复制品 / 摹本 / 拓本」标注。</li>
+    <li><b>大葆台汉墓相关藏品</b>：核实首博是否藏有大葆台出土器物及清单；未核实前不在卡片中具名。</li>
+    <li><b>东馆与分支</b>：若行程需要，另行建立东馆（大运河陈列）与四个分支机构条目，不在本底稿扩写。</li>
+  </ol>
+
+  <h3>机构与藏品边界（防混藏 · 必写）</h3>
+  <ul>
+    <li><b>本馆 vs 北京大运河博物馆（东馆）</b>：东馆位于通州城市副中心城市绿心，2023-12-27 开放，官网简介载总建筑面积约九点九七万平方米；基本陈列以「京华通惠 运河永济——北京与大运河历史文化陈列」为核心。东馆陈列与本馆通史、民俗、专题展分属不同空间与叙事主线，本卡不收录东馆展品。〔A8〕〔A6〕</li>
+    <li><b>本馆 vs 北京考古遗址博物馆（琉璃河、大葆台等遗址机构）</b>：琉璃河遗址（房山）为西周燕都所在地；堇鼎、伯矩鬲、克盉、克罍等礼器为遗址出土、现藏首博并在通史陈列展出。遗址展示机构的现场陈列、出土文物与本馆馆藏分属不同保管与展览体系；勿把遗址馆现场展示的器物、复原场景写成首博在展。〔B1〕〔B2〕</li>
+    <li><b>借展与同墓分藏</b>：同一墓葬出土器物可能分藏多家机构；跨馆特展中每件展品以展签标注的收藏单位为准，避免「同墓即同馆」误判。〔B5〕</li>
+    <li><b>同名 / 同类器物区分</b>：青花凤首扁壶首博藏一件、新疆伊犁州博物馆藏一件，为同类器物对照，非同一器物两件副本，卡片须分藏标注。〔B5〕佛塔文物 vs 佛像造像：佛塔出土供养文物与汉藏佛像造像为两类陈列，主题、器类、展柜体系不同。〔A2〕〔A5〕</li>
+    <li><b>分支机构</b>：四合院博物馆、白塔寺管理处、智化寺（北京文博交流馆）、老舍纪念馆为独立空间与陈列，其建筑、碑刻、家具、书画等藏品不计入本馆卡片。〔A7〕〔A8〕</li>
+  </ul>
+
+  <h3>图片政策</h3>
+  <div class="warn">本卡无可靠单件图：未下载、未生成任何展品图片；不使用相似图、AI 图、其他馆文物图或复原图冒充原件。官网详情页图片仅记录为官方来源用途（陈列场景 / 器物配图），进入素材包前须二次核对版权与可用范围。〔A3〕〔A4〕〔A5〕</div>
+
+  <h3>唯一来源与引用统计（分开统计）</h3>
+  <ul>
+    <li><b>唯一来源 18</b>：A 级 10（A1–A10）、B 级 7（B1–B7）、C 级 1（C2）；同一来源在正文多次出现只计一次唯一来源。</li>
+    <li><b>文内引用 158</b>：按正文来源标签出现次数统计，可重复计数；来源清单本身不计入正文引用。C 级（C2）仅辅助区位参考，不支撑藏品、展期或在展结论。</li>
+  </ul>
+
+  <h3>A / B / C 来源表</h3>
+  <div class="table-scroll">
+  <table class="srctable">
+    <thead><tr><th>等级</th><th>机构</th><th>标题 / 发布日期</th><th>核验日</th><th>支撑字段</th><th>URL</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>首都博物馆官网</td><td>官网首页（开放时间、基本陈列、一馆多址入口）；页面未标注发布日期</td><td>2026-12-26</td><td>开放时间；两大基本陈列名称与通史展厅位置；通史五部分叙事；一馆多址概览</td><td class="src"><a href="https://www.capitalmuseum.org.cn" target="_blank" rel="noopener">https://www.capitalmuseum.org.cn</a></td></tr>
+      <tr><td>A2</td><td>首都博物馆官网</td><td>展览目录（常设 / 专题 / 临展卡片清单）；页面未标注发布日期</td><td>2026-12-26</td><td>青铜、玉器、佛塔专题在册；瓷器、佛像在册入口；目录不等于当日在展</td><td class="src"><a href="https://capitalmuseum.org.cn/exhibition" target="_blank" rel="noopener">https://capitalmuseum.org.cn/exhibition</a></td></tr>
+      <tr><td>A3</td><td>首都博物馆官网</td><td>京城旧事·老北京民俗展详情；页面未标注发布日期</td><td>2026-12-26</td><td>五层 F 厅；五章节结构；场景复原叙事；官网场景配图仅记录来源用途</td><td class="src"><a href="https://capitalmuseum.org.cn/exhibition/e83321c5aa424575ab3d0bd45fbea4d1" target="_blank" rel="noopener">capitalmuseum.org.cn/exhibition/e83321c5…</a></td></tr>
+      <tr><td>A4</td><td>首都博物馆官网</td><td>古代瓷器艺术精品展详情；页面未标注发布日期</td><td>2026-12-26</td><td>四层 E2 厅；170 组件四部分；具名器物清单</td><td class="src"><a href="https://capitalmuseum.org.cn/exhibition/2fd349b09535430db776568174e55705" target="_blank" rel="noopener">capitalmuseum.org.cn/exhibition/2fd349b0…</a></td></tr>
+      <tr><td>A5</td><td>首都博物馆官网</td><td>古代佛像艺术精品展详情；页面未标注发布日期</td><td>2026-12-26</td><td>四层 E1 厅；262 尊；汉传、藏传两部分；大部分首次公开展出</td><td class="src"><a href="https://capitalmuseum.org.cn/exhibition/05ad16a6a9624b43bf353d3cdf42c596" target="_blank" rel="noopener">capitalmuseum.org.cn/exhibition/05ad16a6…</a></td></tr>
+      <tr><td>A6</td><td>首都博物馆官网</td><td>首博简介（馆藏规模、建筑面积、东馆概况）；页面未标注发布日期</td><td>2026-12-26</td><td>馆藏 12 万余件套（非在展）；常设约 1800 余件套；成立与现址开放；建筑面积</td><td class="src"><a href="https://capitalmuseum.org.cn/article/e51d02b1bb844e60a14b06d6c12f12a0" target="_blank" rel="noopener">capitalmuseum.org.cn/article/e51d02b1…</a></td></tr>
+      <tr><td>A7</td><td>首都博物馆官网</td><td>关于我们（一馆多址机构清单）；更新 2026-05-26</td><td>2026-12-26</td><td>本馆、东馆、四合院、白塔寺、智化寺、老舍纪念馆机构归属；分支机构并入</td><td class="src"><a href="https://www.capitalmuseum.org.cn/about" target="_blank" rel="noopener">https://www.capitalmuseum.org.cn/about</a></td></tr>
+      <tr><td>A8</td><td>全国博物馆年度报告信息系统（国家文物局主管）</td><td>首都博物馆年度机构条目；2025 年度报告</td><td>2026-12-26</td><td>1953 筹备、1981 开放；2021 年 5 月四家分支并入；东馆 2023-12-27 开放；本馆与东馆陈列区分；藏品数量</td><td class="src"><a href="http://nb.ncha.gov.cn/museumdetail.html?msg=43924bba9a8741f99a5205285560b3e2&amp;nianfen=2025" target="_blank" rel="noopener">nb.ncha.gov.cn/museumdetail.html…</a></td></tr>
+      <tr><td>A9</td><td>首都博物馆官网</td><td>典藏鉴赏（馆藏门类分组与具名青铜器）；页面未标注发布日期</td><td>2026-12-26</td><td>典藏门类分组；具名青铜：伯矩鬲、堇鼎、克罍、宣德款铜炉；无官方定级名单；书画无独立展厅条目</td><td class="src"><a href="https://capitalmuseum.org.cn/collection" target="_blank" rel="noopener">https://capitalmuseum.org.cn/collection</a></td></tr>
+      <tr><td>A10</td><td>国家文物局官网（转载北京市政府新闻发布会）</td><td>北京地区博物馆将推出百余项精品展览活动；2026-12-23</td><td>2026-12-26</td><td>元大都、青白瓷、丰台三展同期；双节延时开放背景（时段以公告为准）</td><td class="src"><a href="http://www.ncha.gov.cn/art/2026/12/23/art_723_206578.html" target="_blank" rel="noopener">ncha.gov.cn/art/2026/12/23/art_723_206578.html</a></td></tr>
+      <tr><td>B1</td><td>京报网（北京日报）</td><td>首博基本陈列 18 年来首次大规模换展；2024-04-15</td><td>2026-12-26</td><td>通史换展背景；西周燕礼器入陈；克盉克罍 43 字铭文；堇鼎出土信息；伯矩鬲、堇鼎亮相</td><td class="src"><a href="https://xinwen.bjd.com.cn/content/s661ccf4ae4b0fa9ed6b8f58a.html" target="_blank" rel="noopener">xinwen.bjd.com.cn/content/s661ccf4…</a></td></tr>
+      <tr><td>B2</td><td>司法部官网（转载北京日报）</td><td>从首都博物馆「镇馆之宝」看北京历史文化多元融汇；2025-05-17</td><td>2026-12-26</td><td>伯矩鬲七牛首纹饰与浑铸工艺；夔龙纹凤纹玉卮仿古观赏器；媒体称谓非官方定级</td><td class="src"><a href="https://www.moj.gov.cn/pub/sfbgw/gwxw/ttxw/202505/t20250517_519516.html" target="_blank" rel="noopener">moj.gov.cn/…/t20250517_519516.html</a></td></tr>
+      <tr><td>B3</td><td>新京报</td><td>「马可·波罗眼中的元大都」特展开幕；2026-12-25</td><td>2026-12-26</td><td>特展 2026-12-26 开展；二十余家借展单位</td><td class="src"><a href="https://www.bjnews.com.cn/detail/1798197721129776.html" target="_blank" rel="noopener">bjnews.com.cn/detail/1798197721129776.html</a></td></tr>
+      <tr><td>B4</td><td>中国新闻网</td><td>纪念元大都建成 750 周年特展将登陆首都博物馆；2026-12-25</td><td>2026-12-26</td><td>三单元：美善之城、繁盛之城、荟萃之城；各单元叙事主题</td><td class="src"><a href="http://www.chinanews.com.cn/cul/shipin/cns-d/2026/12-25/news1079035.shtml" target="_blank" rel="noopener">chinanews.com.cn/…/news1079035.shtml</a></td></tr>
+      <tr><td>B5</td><td>新浪财经转载中国新闻网</td><td>258 件/套元代文物亮相北京；2026-12-25</td><td>2026-12-26</td><td>258 件/套与门类；两件凤首扁壶分藏；借展单位补充；同墓分藏边界提示</td><td class="src"><a href="http://finance.sina.cn/2026-12-25/detail-inkfkfzc7028225.d.html" target="_blank" rel="noopener">finance.sina.cn/…/detail-inkfkfzc7028225.d.html</a></td></tr>
+      <tr><td>B6</td><td>千龙网·中国首都网</td><td>元旦春节期间北京地区博物馆百余项精品展览和文化活动；2026-12-22</td><td>2026-12-26</td><td>青白瓷展 14 家 280 余件；元大都、丰台同期；延时开放背景</td><td class="src"><a href="http://beijing.qianlong.com/2026/1222/8766191.shtml" target="_blank" rel="noopener">beijing.qianlong.com/2026/1222/8766191.shtml</a></td></tr>
+      <tr><td>B7</td><td>北青网（北京青年报）</td><td>元旦春节期间北京地区博物馆百余项精品展览和文化活动；2026-12-22</td><td>2026-12-26</td><td>青白瓷展 14 家 280 余件与三展同期交叉印证；不承担独有事实</td><td class="src"><a href="https://news.ynet.com/2026/12/22/4073478t70.html" target="_blank" rel="noopener">news.ynet.com/2026/12/22/4073478t70.html</a></td></tr>
+      <tr><td>C2</td><td>The China Journey（个人站点）</td><td>Capital Museum or Beijing Grand Canal Museum: A Museum Day in Beijing 2026；2026-12-17</td><td>2026-12-26</td><td>本馆（西城）与东馆（通州）区位分离辅助参考；边界关键事实以 A7、A8 为准，不用于藏品或展期结论</td><td class="src"><a href="https://www.thechinajourney.com/beijing-capital-museum-vs-grand-canal-museum/" target="_blank" rel="noopener">thechinajourney.com/…/beijing-capital-museum…</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">注：JSON 备注中 C1（腾讯转载中新网）本次未在文内引用，未列入唯一来源清单。</p>
+
+  <a class="backtop" href="#top">回到顶部</a>
+</section>
+
+</main>
+
+<!-- 文物 / 展项弹层 -->
+<div class="modal" id="artModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="关闭">×</button>
+    <div id="modalBody"></div>
+    <div class="modal-nav">
+      <button type="button" id="modalPrev">← 上一件</button>
+      <button type="button" id="modalNext">下一件 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var ARTIFACTS = {
+    "f-overview": {
+      title: "首都博物馆 · 机构身份与参观信息",
+      tags: ["国家一级博物馆", "馆藏 12 万余件套（非在展）", "预约 / 票务待核"],
+      blocks: {
+        see: "官方全称首都博物馆，北京市属大型地志类综合性城市博物馆、国家一级博物馆。馆址北京市西城区复兴门外大街 16 号。开放 9:00–17:00，16:00 停止入馆，每周二闭馆。1953 年筹备，1981 年正式开放，原馆址北京孔庙；现址 2006-05-18 开放运行。〔A1〕〔A6〕〔A8〕",
+        proof: "基本陈列以「中华文明的有力见证——北京通史陈列」与「岁华纪胜——老北京民俗展」为核心，展示北京 3000 余年建城史、800 余年建都史；馆藏总量 12 万余件套、常设展出概数约 1800 余件套；官网未提供逐件在展名录。〔A8〕〔A1〕〔A6〕",
+        status: "除特展注明借展者外，涉及青铜礼器、瓷器、佛像等按首博馆藏表述；官网未提供逐件原件 / 复制 / 摹本 / 拓本标注，现场以展签为准。预约渠道、实名要求、临展票务为待核项。〔B3〕〔B5〕〔待核〕",
+        route: "本馆在西城，东馆在通州，两处不可同日步行衔接；同时涉及须分别预留交通时间。〔A7〕〔A8〕〔C2，仅辅助区位参考〕",
+        source: "〔A1〕〔A6〕〔A7〕〔A8〕〔A9〕；辅助〔C2〕。详见「核查与来源」面板来源表。"
+      }
+    },
+    "f-tongshi": {
+      title: "北京通史陈列（基本陈列主干）",
+      tags: ["基本陈列", "方厅二至四层", "器物当日展柜以现场为准"],
+      blocks: {
+        see: "展厅位于方厅二、三、四层；叙事分古都北京（先秦—辽金）、北方重镇（元）、帝国中心（明清）、近代风云（1840–1949）、人民首都（1949 至今）五部分。〔A1〕",
+        proof: "2024 年完成基本陈列 18 年来首次大规模换展，多项考古新发现、新成果进入展厅；西周燕国青铜礼器为早期段落重点；克盉、克罍同铭 43 字实证建城史。〔B1〕",
+        status: "通史展厅内具体器物当日展柜位置、是否轮换，官网未提供逐件名录；所列器物为媒体报道确认进入基本陈列者，现场以展签与展柜为准。〔B1〕〔待核〕",
+        route: "通史为本馆第一主线，建议优先安排；方厅二至四层纵向动线，可与同方厅四层瓷器、佛像专题展衔接。〔A1〕",
+        source: "〔A1〕〔B1〕〔B2〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "f-minsu": {
+      title: "岁华纪胜 · 老北京民俗展（基本陈列）",
+      tags: ["基本陈列", "方厅五层 F 厅", "场景复原＋民俗器物组合"],
+      blocks: {
+        see: "官网首页名「岁华纪胜——老北京民俗展」，详情页标题「京城旧事·老北京民俗展」，指同一陈列。展览以胡同、四合院为符号，将人生礼俗浓缩进一户「胡同人家」。〔A3〕〔A1〕",
+        proof: "五章节：洞房花烛美姻缘、降龙诞凤添人丁、古稀大寿福如海、爆竹辞旧迎新春、老北京的生活；采用戏剧化场景复原，文物作为道具，配合场景画与投影短片。〔A3〕",
+        status: "展陈以场景复原＋民俗器物组合为主；单件器物原件 / 复制品属性以展签为准。〔A3〕〔待核〕",
+        route: "位于五层，适合通史参观结束后收尾；场景化、叙事性强，对亲子观众友好。〔A3〕",
+        source: "〔A3〕〔A1〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "f-ciqi": {
+      title: "古代瓷器艺术精品展（专题常设 · E2 厅）",
+      tags: ["专题常设", "方厅四层 E2", "170 组件"],
+      blocks: {
+        see: "共展出文物 170 组件，分宋辽金、元、明、清四部分；以北京地区遗址、墓葬、窖藏出土瓷器为特色。〔A4〕",
+        proof: "具名器物：宋辽金越窑注壶、定窑诵经壶、杜家款净水瓶；元代多穆壶、凤首扁壶、玉壶春瓶、钧窑瓶、磁州窑扁壶；明代洒蓝釉钵、斗彩葡萄杯；清代珐琅彩花鸟瓶、粉彩多穆壶。〔A4〕",
+        status: "官网标注常设展陈 / 基本陈列；页面未标注 2026-12-26 当日开放状态与轮换说明；开展前现场确认 E2 厅是否正常开放。〔A4〕〔待核〕",
+        route: "方厅四层，可与通史四层段落、同层 E1 佛像展连看。〔A4〕〔A5〕",
+        source: "〔A4〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "f-foxiang": {
+      title: "古代佛像艺术精品展（专题常设 · E1 厅）",
+      tags: ["专题常设", "方厅四层 E1", "262 尊"],
+      blocks: {
+        see: "共展出佛像 262 尊，分汉传佛教、藏传佛教两部分；大部分为首次向公众展示的馆藏珍品。〔A5〕",
+        proof: "系统展示汉藏佛像艺术历史风貌，呈现北京地区佛教文化底蕴与地域特色，展现佛像艺术在汉族、藏族地区发展演变脉络与不同文化艺术风貌。〔A5〕",
+        status: "官网标注常设展陈 / 基本陈列；当日开放状态与个别造像轮换须现场确认。〔A5〕〔待核〕",
+        route: "与 E2 瓷器展同层；造像群像密度高，建议预留独立观看时间。〔A5〕〔A4〕本展为佛像造像陈列，与佛塔出土供养文物专题勿混。",
+        source: "〔A5〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "f-yuandadu": {
+      title: "马可·波罗眼中的元大都 · 建城 750 周年特展",
+      tags: ["当前临展", "258 件/套", "跨馆借展"],
+      blocks: {
+        see: "2026-12-26 开展；展品 258 件/套元代文物，涵盖城市遗存、货币文献、陶瓷玉器、金银首饰、书画墨迹、工艺杂项等门类。〔B5〕〔B3〕",
+        proof: "三单元：美善之城（礼制格局）、繁盛之城（商贸活力）、荟萃之城（文明交汇）。〔B4〕展品汇聚首博、国博、内蒙古博物院、福建博物院、吉林省博物院、辽宁省博物馆、新疆伊犁州博物馆、敖汉旗博物馆等 20 余家单位。〔B3〕〔B5〕",
+        status: "除首博藏品外其余均为外馆借展，须标注来源单位，不得写成首博馆藏。展厅位置、闭幕日期、票务未取得官网 A 级详情页确认，列为待核；现场动作：入馆前查看官网详情页与一楼导览牌。〔B3〕〔B5〕〔待核〕",
+        route: "元代主题与通史「北方重镇（元）」段落呼应，建议先看通史元代段，再进特展对照。〔B4〕〔A1〕",
+        source: "〔B3〕〔B4〕〔B5〕〔B6〕〔A10〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "a-jinding": {
+      title: "堇鼎 · 西周青铜（重点锚 · 镇展锚）",
+      tags: ["馆藏青铜礼器", "真复标注待展签核", "重点锚"],
+      blocks: {
+        see: "1974 年出土于房山琉璃河遗址 253 号墓；鼎口微敛、鼓腹、兽蹄形足，两耳外侧饰两头相对龙纹，口沿下饰兽面纹带；重 40 余公斤。〔B1〕",
+        proof: "北京地区迄今出土体形最大、最重的青铜礼器；鼎内铭文记录作器者「堇」（第一代燕侯「克」的近臣）赴周王都奉献食物之事；器形、纹饰、铭文与黄河流域商周同类器物相近，说明 3000 多年前北京地区已与中原在政治、文化、经济上形成统一整体。〔B1〕",
+        status: "馆藏青铜礼器；原件 / 复制件标注以现场展签为准。〔待核〕官网未发布官方「镇馆之宝」定级名单；媒体「镇馆之宝」称谓为报道用语，本卡仅称重点锚 / 镇展锚，不替官方排名。〔B2〕〔A9〕",
+        route: "通史西周燕都段落核心器物，建议与伯矩鬲、克盉、克罍同段对照观看。〔B1〕",
+        source: "〔B1〕〔B2〕〔A9〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "a-bojuli": {
+      title: "伯矩鬲 · 西周青铜（重点锚 · 镇展锚）",
+      tags: ["馆藏青铜器", "真复标注待展签核", "重点锚"],
+      blocks: {
+        see: "西周燕国青铜鬲；造型庄重、纹饰奇巧，铭文清晰，研究价值较高。〔B2〕",
+        proof: "以牛为题材的兽面纹在商周青铜器中常见，而伯矩鬲多达七个牛首的青铜纹饰极为罕见；纹饰复杂的铜器一次浑铸成型，反映西周高超的青铜冶铸水平。〔B2〕",
+        status: "馆藏青铜器；现场展签确认真复属性。〔待核〕",
+        route: "与堇鼎同属琉璃河出土燕礼器组，建议在通史西周段落连看。〔B1〕",
+        source: "〔B2〕〔B1〕〔A9〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "a-fengshou": {
+      title: "青花凤首扁壶 · 元代景德镇窑（重点锚 · 镇展锚）",
+      tags: ["馆藏（专题展内）", "特展语境：另一件外馆借展", "重点锚"],
+      blocks: {
+        see: "元代景德镇窑产品，元大都出土器物群代表器型之一；瓷器专题展元代段落具名展出。〔A4〕",
+        proof: "在元大都特展中，首博藏一件青花凤首扁壶与新疆伊犁哈萨克自治州博物馆藏另一件同类器物「时隔多年再度聚首京城」，作为跨区域文化交流物证；两件器形工艺对照是本次特展看点之一。〔B5〕",
+        status: "本馆专题展内为馆藏；特展中首博藏件为展出语境，另一件为外馆借展，勿混为同一件。两件为同类器物对照，非同一件器物副本，须分藏标注。〔A4〕〔B5〕",
+        route: "陶瓷向观展主线：瓷器专题展历代序列＋特展凤首扁壶对照。〔A4〕〔B5〕",
+        source: "〔A4〕〔B5〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "c-bronze": {
+      title: "线索 · 燕地青铜艺术精品展（在册，楼层 / 状态待核）",
+      tags: ["线索 · 非正式文物卡", "专题常设 · 待核"],
+      blocks: {
+        see: "已知事实：官网展览目录在册为青铜专题陈列；本次检索未取得官网详情页与楼层厅号。〔A2〕",
+        proof: "官网典藏鉴赏青铜器门类具名精品：伯矩鬲、堇鼎、克罍、宣德款铜炉；专题陈列与典藏门类对应关系需现场核对。〔A9〕",
+        status: "缺项：当前是否在展、展厅楼层 / 厅号、展品件数与具名器物清单。未闭环原因：官网展览列表为卡片式呈现，详情页哈希未在本次检索中留存；专题厅存在轮换调整可能。",
+        route: "现场动作：入馆后在一楼导览图确认青铜专题厅所在楼层；核对展签与官网典藏青铜器门类对应关系。〔A9〕",
+        source: "〔A2〕〔A9〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "c-jade": {
+      title: "线索 · 古代玉器艺术精品展（在册，楼层 / 状态待核）",
+      tags: ["线索 · 非正式文物卡", "专题常设 · 待核"],
+      blocks: {
+        see: "已知事实：官网典藏鉴赏设玉器门类；专题玉器展在册于官网展览目录。〔A9〕〔A2〕",
+        proof: "媒体报道提及一件夔龙纹凤纹玉卮（仿古器，供观赏把玩），但其当前陈列位置未确认。〔B2〕",
+        status: "缺项：展厅楼层 / 厅号、当前在展状态、具名器物清单。未闭环原因：详情页未取得；玉器展品可能随专题轮换。",
+        route: "现场动作：导览图确认玉器厅；核对玉卮等重点器物是否在展。",
+        source: "〔A2〕〔A9〕〔B2〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "c-pagoda": {
+      title: "线索 · 千年宝藏 盛世重光——北京古代佛塔文物展",
+      tags: ["线索 · 非正式文物卡", "佛塔供养文物 · 区别于佛像造像"],
+      blocks: {
+        see: "已知事实：官网展览目录在册为佛塔文物专题陈列。〔A2〕",
+        proof: "佛塔出土文物与 E1 汉藏佛像造像属不同体系：主题、器类、展柜体系不同，现场勿混。〔A2〕〔A5〕",
+        status: "缺项：展厅楼层 / 厅号、当前在展状态、展品清单。未闭环原因：详情页未取得；佛塔文物展历史上随修复工程与借展安排调整。",
+        route: "现场动作：导览图确认展厅；区分「佛塔出土供养文物」与「佛像造像展」两类陈列。",
+        source: "〔A2〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "c-qingbai": {
+      title: "线索 · 唯我青白——宋元景德镇青白瓷展（筹备 / 待官宣）",
+      tags: ["筹备 · 待官宣", "14 家 280 余件", "跨馆临展"],
+      blocks: {
+        see: "已知事实：据 2026-12-22 北京市文物局新闻发布会公开信息，首博以景德镇手工瓷业遗存列入世界遗产名录为契机推出该展，展出 14 家文博单位 280 余件文物；与元大都特展、丰台历史文化展同期安排。〔B6〕〔A10〕〔B7〕",
+        proof: "本展为宋元青白瓷跨馆临展；须与 §瓷器专题常设区分——后者为馆藏历代瓷器常设。",
+        status: "缺项：开幕日期、闭幕日期、展厅、票务、展品名录；是否含首博馆藏青白瓷及具体件数。未闭环原因：本次检索未取得官网展览详情页（A 级）；发布会通稿仅给主题、单位数与件数概数。",
+        route: "现场动作：开幕后核对官网展览详情页；与瓷器专题常设展厅分开规划。",
+        source: "〔B6〕〔A10〕〔B7〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "c-fengtai": {
+      title: "线索 · 丰采永定——丰台历史文化展（即将推出）",
+      tags: ["即将推出 · 待官宣", "展期 / 厅号 / 名录缺"],
+      blocks: {
+        see: "已知事实：列入 2027 年元旦春节期间首博同期推出展览名单。〔B6〕〔A10〕〔B7〕",
+        proof: "通稿仅确认展览名称与同期安排；未保留可追溯的展期、厅号、件数 URL；上述细节不得据过期检索片段填写。",
+        status: "缺项：开幕 / 闭幕日期、展厅位置、展品件数、借展与馆藏构成、展品名录。未闭环原因：官方 / 媒体通稿未留可追溯细节链接。",
+        route: "现场动作：开展前查看官网公告与一楼导览；关注展品是否来自丰台区域考古遗址单位及借展边界。",
+        source: "〔B6〕〔A10〕〔B7〕；详见「核查与来源」面板来源表。"
+      }
+    },
+    "c-dabaotai": {
+      title: "线索 · 大葆台汉墓文物分藏边界",
+      tags: ["边界线索 · 待核", "未取得首博逐件清单"],
+      blocks: {
+        see: "大葆台汉墓（丰台）为汉代诸侯王陵遗存；相关出土文物分藏大葆台遗址展示机构与首博。〔底稿 §5.2〕",
+        proof: "同一墓葬出土器物可能分藏多家机构；跨馆特展中每件展品以展签标注的收藏单位为准，避免「同墓即同馆」误判。〔B5〕",
+        status: "缺项：首博藏大葆台器物逐件清单。未闭环原因：本次检索未检索到官方目录；未核实前不在卡片中具名。",
+        route: "现场动作：若见汉墓出土器物展签，核对收藏单位与出土地；不据媒体二手概述推定首博藏件。",
+        source: "〔B5〕〔底稿 §5.2〕；详见「核查与来源」面板来源表。"
+      }
+    }
+  };
+
+  var ORDER = ["f-overview","f-tongshi","f-minsu","f-ciqi","f-foxiang","f-yuandadu","a-jinding","a-bojuli","a-fengshou","c-bronze","c-jade","c-pagoda","c-qingbai","c-fengtai","c-dabaotai"];
+
+  // 路由
+  var levelNav = document.getElementById('tabs');
+  var subNav = document.getElementById('subTabs');
+  var panels = Array.prototype.slice.call(document.querySelectorAll('main section[data-panel]'));
+  var VALID_SUBS = new Set(panels.map(function(p){ return p.dataset.panel; }));
+  var DEFAULT_SUB = { exhibitions: 'exh:tongshi', museum: 'museum:overview' };
+
+  function parseHash(){
+    var raw = location.hash.replace(/^#\/?/, '');
+    if(!raw) return { view:'exhibitions', sub:DEFAULT_SUB.exhibitions, anchor:null };
+    var hp = raw.split('#');
+    var path = hp[0], anc = hp[1] || null;
+    var parts = path.split('/');
+    var view = parts[0], slug = parts[1];
+    if(view === 'exhibitions' || view === 'museum'){
+      var sub = slug ? (view === 'exhibitions' ? 'exh:' : 'museum:') + slug : DEFAULT_SUB[view];
+      return { view: view, sub: VALID_SUBS.has(sub) ? sub : DEFAULT_SUB[view], anchor: anc };
+    }
+    var anchorId = anc || path;
+    var el = document.getElementById(anchorId);
+    if(el){
+      var p = el.closest('section[data-panel]');
+      if(p) return { view: p.dataset.view, sub: p.dataset.panel, anchor: anchorId };
+    }
+    return { view:'exhibitions', sub:DEFAULT_SUB.exhibitions, anchor:null };
+  }
+  function hashFor(st){
+    if(st.anchor) return '#' + st.anchor;
+    var s = st.sub.split(':');
+    return '#/' + st.view + '/' + s[1];
+  }
+  function applyView(st){
+    panels.forEach(function(p){ p.hidden = (p.dataset.panel !== st.sub); });
+    levelNav.querySelectorAll('.tab-btn').forEach(function(a){ a.classList.toggle('active', a.dataset.view === st.view); });
+    subNav.querySelectorAll('.subgroup').forEach(function(g){ g.hidden = (g.dataset.subgroup !== st.view); });
+    subNav.querySelectorAll('button[data-sub]').forEach(function(b){ b.classList.toggle('active', b.dataset.sub === st.sub); });
+    var hc = document.getElementById('mainCover');
+    var compact = (st.sub !== 'exh:tongshi');
+    if(hc) hc.hidden = compact;
+    var ch = document.getElementById('coverHead');
+    if(ch) ch.classList.toggle('compact', compact);
+  }
+  function jumpAnchor(id){
+    var el = document.getElementById(id); if(!el) return;
+    var doScroll = function(){ try{ el.scrollIntoView({behavior:'auto', block:'start'}); }catch(e){} };
+    requestAnimationFrame(doScroll);
+    var sec = el.closest('section[data-panel]') || document;
+    var imgs = Array.prototype.slice.call(sec.querySelectorAll('img'));
+    Promise.all(imgs.map(function(i){ return i.complete ? Promise.resolve() : i.decode().catch(function(){}); }))
+      .then(function(){ requestAnimationFrame(doScroll); });
+    setTimeout(doScroll, 900);
+  }
+  function render(st){
+    applyView(st);
+    if(st.anchor) jumpAnchor(st.anchor); else window.scrollTo({top:0, behavior:'auto'});
+  }
+  function navigate(st, push){
+    history.pushState(null, "", hashFor(st));
+    render(st);
+  }
+  levelNav.addEventListener('click', function(e){
+    var a = e.target.closest('a.tab-btn'); if(!a) return; e.preventDefault();
+    navigate({ view: a.dataset.view, sub: DEFAULT_SUB[a.dataset.view] });
+  });
+  subNav.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-sub]'); if(!b) return;
+    var view = b.dataset.sub.indexOf('exh:') === 0 ? 'exhibitions' : 'museum';
+    navigate({ view: view, sub: b.dataset.sub });
+  });
+  window.addEventListener('hashchange', function(){ render(parseHash()); });
+  window.addEventListener('popstate', function(){
+    render({ view:'exhibitions', sub: DEFAULT_SUB.exhibitions, anchor:null });
+  });
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var init = parseHash();
+  if(location.hash !== hashFor(init)) history.replaceState(null, '', hashFor(init));
+  render(init);
+
+  // 弹层
+  var modal = document.getElementById('artModal');
+  var modalBody = document.getElementById('modalBody');
+  var modalPrev = document.getElementById('modalPrev');
+  var modalNext = document.getElementById('modalNext');
+  var modalClose = document.getElementById('modalClose');
+  var currentId = null;
+  var lastTrigger = null;
+
+  function blockHtml(key, label){
+    var art = ARTIFACTS[currentId];
+    var val = art.blocks[key] || '';
+    return '<div class="modal-block"><h3>' + label + '</h3><p>' + val + '</p></div>';
+  }
+  function openModal(id, trigger){
+    currentId = id;
+    lastTrigger = trigger || null;
+    var art = ARTIFACTS[id];
+    if(!art) return;
+    var tags = art.tags.map(function(t){ return '<span class="badge gray">' + t + '</span>'; }).join('');
+    var html = '<h2 id="modalTitle">' + art.title + '</h2>'
+      + '<div class="meta">' + tags + '</div>'
+      + '<figure><div class="figure-ph">无可靠单件图：本卡不使用相似图、AI 图、其他馆文物图或复原图冒充原件。〔A3〕〔A4〕〔A5〕</div></figure>'
+      + blockHtml('see', '看见')
+      + blockHtml('proof', '证明')
+      + blockHtml('status', '真复 / 状态')
+      + blockHtml('route', '行程关联')
+      + blockHtml('source', '来源');
+    modalBody.innerHTML = html;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if(modalPrev) modalPrev.disabled = (ORDER.indexOf(id) <= 0);
+    if(modalNext) modalNext.disabled = (ORDER.indexOf(id) >= ORDER.length - 1);
+    var closeBtn = modalClose;
+    setTimeout(function(){ closeBtn.focus(); }, 30);
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if(lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    currentId = null;
+  }
+  document.addEventListener('click', function(e){
+    var card = e.target.closest('[data-art]');
+    if(!card) return;
+    openModal(card.dataset.art, card);
+  });
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape'){ closeModal(); }
+    if(e.key === 'ArrowLeft' && modalPrev && !modalPrev.disabled){ modalPrev.click(); }
+    if(e.key === 'ArrowRight' && modalNext && !modalNext.disabled){ modalNext.click(); }
+  });
+  modalPrev.addEventListener('click', function(){
+    var i = ORDER.indexOf(currentId); if(i > 0) openModal(ORDER[i-1], lastTrigger);
+  });
+  modalNext.addEventListener('click', function(){
+    var i = ORDER.indexOf(currentId); if(i >= 0 && i < ORDER.length - 1) openModal(ORDER[i+1], lastTrigger);
+  });
+})();
+</script>
+<script>
+/* release-backhome-file-fallback */
+(function () {
+  function isChineseSourceName() {
+    var name = decodeURIComponent(location.pathname.split('/').pop() || '');
+    return location.protocol === 'file:' && /[\u4e00-\u9fff]/.test(name) && name.indexOf('.html') !== -1;
+  }
+  document.querySelectorAll('a.back-home').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!isChineseSourceName()) return;
+      e.preventDefault();
+      location.href = './' + encodeURIComponent('博物馆说明卡汇总入口.html');
+    });
+  });
+})();
+</script>
+</body>
+</html>

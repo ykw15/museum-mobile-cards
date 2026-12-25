@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国考古博物馆 · 手机端展览文物说明卡（核验日 2026-12-26）</title>
+<style>
+:root{
+  --paper:#fbf7ef; --card:#fffdf8; --bg:#f5ecdc; --ink:#2b2620; --muted:#6f6353;
+  --line:#e3d4bd; --cinnabar:#9c4a35; --ochre:#b9823f; --jade:#4f7a6a; --blue:#365d78;
+  --shadow:0 6px 20px rgba(120,90,50,.12); --radius:18px;
+  --nav-h:46px; --subnav-h:44px;
+  --font-serif:"Noto Serif CJK SC","Source Han Serif SC","Microsoft YaHei",serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-serif);line-height:1.7;font-size:14.5px}
+a{color:var(--blue)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 90px}
+
+/* 一级 / 二级导航 */
+.tabs{position:sticky;top:0;z-index:60;display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:rgba(251,247,239,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .tab-btn{flex:0 0 auto;text-decoration:none;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:8px 15px;font-size:14px;font-weight:850;white-space:nowrap;cursor:pointer;font-family:var(--font-sans)}
+.tabs .tab-btn.active{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+#subTabs{position:sticky;top:var(--nav-h);z-index:55;display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:rgba(251,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);scrollbar-width:none}
+#subTabs::-webkit-scrollbar{display:none}
+#subTabs .subgroup{display:flex;gap:7px;overflow-x:auto}
+#subTabs .subgroup[hidden]{display:none}
+#subTabs button{flex:0 0 auto;border:1px solid var(--line);background:#fffaf1;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12.8px;font-weight:850;white-space:nowrap;cursor:pointer;font-family:var(--font-sans)}
+#subTabs button.active{background:var(--cinnabar);border-color:var(--cinnabar);color:#fff}
+
+/* 头部 */
+header.cover{padding:14px 16px 10px}
+.back-home{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--cinnabar);text-decoration:none;font-size:13px;font-weight:900;border:1px solid var(--line);box-shadow:0 2px 8px rgba(74,52,31,.08);font-family:var(--font-sans)}
+.back-home-fab{position:fixed;left:14px;bottom:18px;z-index:45;padding:9px 13px;box-shadow:0 8px 24px rgba(74,52,31,.22)}
+.kicker{display:block;margin:6px 0 10px;padding:8px 12px;font-size:12px;line-height:1.6;color:var(--muted);background:var(--bg);border-radius:12px;font-family:var(--font-sans)}
+h1{font-size:21px;line-height:1.4;margin:6px 0 8px;color:var(--cinnabar)}
+.sub{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.meta{font-size:12.5px;color:var(--muted);font-family:var(--font-sans);margin-bottom:8px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.stats .chip{border:1px solid var(--line);background:#fffaf1;border-radius:999px;padding:5px 10px;font-size:12px;font-family:var(--font-sans);color:var(--muted)}
+.stats .chip b{color:var(--cinnabar)}
+.current-note{font-size:12.5px;color:#8a6420;background:#f7ecd2;border:1px solid #ecd9a8;border-radius:12px;padding:8px 12px;margin:8px 0}
+
+/* 面板 */
+main section[hidden]{display:none}
+section{scroll-margin-top:calc(var(--nav-h) + var(--subnav-h) + 12px)}
+h2{font-size:17px;margin:20px 2px 10px;padding:8px 12px;border-left:4px solid var(--cinnabar);background:linear-gradient(90deg,#f3e6d0,transparent);color:#4b3828;font-family:var(--font-sans)}
+h3{font-size:15px;margin:16px 2px 8px;color:var(--jade);font-family:var(--font-sans)}
+h4{font-size:13.5px;margin:12px 2px 6px;color:var(--muted);font-family:var(--font-sans)}
+p{margin:8px 2px}
+ul,ol{margin:8px 2px 8px 20px}
+li{margin:5px 0}
+.note{font-size:12.5px;color:var(--muted)}
+.in-anchors{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.in-anchors a{font-size:12px;font-family:var(--font-sans);border:1px solid var(--line);border-radius:999px;padding:5px 10px;text-decoration:none;color:var(--blue);background:#fffaf1}
+
+/* 卡片 */
+.art-card{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;overflow:hidden;margin:12px 0;cursor:pointer;color:inherit;box-shadow:var(--shadow);font-family:var(--font-serif)}
+.art-card .title{font-size:15.5px;font-weight:800;margin-bottom:4px}
+.art-card .meta{font-size:12px;color:var(--muted);margin-bottom:7px;font-family:var(--font-sans)}
+.art-card .desc{font-size:13px;color:#4d4035;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clue-card{width:100%;text-align:left;border:1px dashed var(--ochre);background:#fffaf1;border-radius:16px;padding:12px 14px;margin:12px 0;cursor:pointer;color:inherit;font-family:var(--font-serif)}
+.clue-card .title{font-size:15px;font-weight:800;margin-bottom:4px;color:#8a6420}
+.clue-card .meta{font-size:12px;color:var(--muted);margin-bottom:7px;font-family:var(--font-sans)}
+.clue-card .desc{font-size:13px;color:#4d4035}
+.badge{display:inline-block;font-size:11.5px;line-height:1.5;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;background:#f0e4d2;color:#6b4b2f;white-space:nowrap;font-family:var(--font-sans)}
+.badge.green{background:#e5f2ea;color:var(--jade)}
+.badge.blue{background:#e7f0f6;color:var(--blue)}
+.badge.gold{background:#f7ecd2;color:#8a6420}
+.badge.gray{background:#eee9e1;color:#666}
+.group-title{display:flex;align-items:center;gap:8px;margin:18px 2px 8px;font-size:15px;font-weight:800;font-family:var(--font-sans)}
+.group-title::after{content:"";height:1px;background:var(--line);flex:1}
+
+/* 表格 */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+th{background:#f3e6d0;color:#3c3328;font-family:var(--font-sans)}
+tr:nth-child(even) td{background:#fffaf1}
+.src{font-size:12px;color:var(--blue);word-break:break-all;font-family:var(--font-sans)}
+.src a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(54,93,120,.35)}
+.srcref{font-size:11.5px;color:var(--blue);font-family:var(--font-sans);white-space:nowrap}
+
+/* 弹层 */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(25,18,12,.58);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:760px;max-height:92vh;overflow-y:auto;background:var(--paper);border-radius:22px 22px 0 0;padding:16px 16px 28px;position:relative;animation:up .22s ease}
+@keyframes up{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.close{position:absolute;top:12px;right:14px;border:none;background:#eee9e1;border-radius:999px;width:32px;height:32px;font-size:18px;cursor:pointer;color:#333}
+.modal-body h3{margin-top:14px}
+.modal-block{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.modal-block h4{margin:0 0 6px;color:var(--cinnabar)}
+.modal-nav{display:flex;gap:8px;margin-top:14px}
+.modal-nav button{flex:1;border:1px solid var(--line);background:#fffaf1;border-radius:12px;padding:9px;font-size:13px;cursor:pointer;font-family:var(--font-sans)}
+.no-img{border:1px dashed var(--line);background:#fffaf1;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted);margin:10px 0}
+.backtop{display:inline-block;margin:24px 2px 0;padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--cinnabar);font-size:13px;font-weight:800;font-family:var(--font-sans)}
+details{margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+summary{cursor:pointer;font-weight:800;font-family:var(--font-sans);font-size:13.5px;color:#4b3828}
+@media(max-width:760px){table{display:block;overflow-x:auto;white-space:normal}}
+@media print{#tabs,#subTabs,.back-home-fab,.backtop,.modal{display:none}}
+</style>
+</head>
+<body id="top">
+
+<nav class="tabs" id="tabs" aria-label="一级导航">
+  <a class="tab-btn active" href="#/exhibitions" data-view="exhibitions">展览</a>
+  <a class="tab-btn" href="#/museum" data-view="museum">博物馆各馆</a>
+</nav>
+
+<nav id="subTabs" aria-label="二级导航">
+  <div class="subgroup" data-subgroup="exhibitions">
+    <button type="button" data-sub="exh:permanent">基本陈列·溯源展</button>
+    <button type="button" data-sub="exh:xinjiang">多彩新疆·待核</button>
+  </div>
+  <div class="subgroup" data-subgroup="museum" hidden>
+    <button type="button" data-sub="museum:overview">馆况与参观决策</button>
+    <button type="button" data-sub="museum:floor">楼层与常设</button>
+    <button type="button" data-sub="museum:artifacts">重点文物与群像</button>
+    <button type="button" data-sub="museum:source">来源与边界</button>
+  </div>
+</nav>
+
+<header class="cover" id="coverHead">
+  <a class="back-home" href="./index.html">← 返回博物馆汇总页</a>
+  <a class="back-home back-home-fab" href="./index.html" aria-label="返回博物馆汇总页">← 汇总页</a>
+  <span class="kicker">中国考古博物馆（中国历史文化展示中心）· 手机端说明卡 · 核查基准日 2026-12-26 · 建议档位 M1（中型馆）</span>
+  <h1>中国考古博物馆 · 考古与中华文明溯源展说明卡</h1>
+  <p class="sub">以田野考古出土文物标本与院藏古籍文献为依托，按考古学文化与遗址单位组陈的仓储式陈列；本卡只覆盖底稿具名重点件与群像线索，不冒充全馆名录。</p>
+  <div class="meta">馆址：北京市朝阳区国家体育场北路 1 号院 1 号楼（南门） · 地铁 8/15 号线奥林匹克公园站 D 出口 · 核验日 2026-12-26</div>
+  <div class="stats">
+    <span class="chip">唯一来源 <b>A 7 · B 16 · C 1</b> · 合计 <b>24</b></span>
+    <span class="chip">文内引用 <b>242</b> 次（与唯一来源数分开统计）</span>
+    <span class="chip">正式卡 <b>25</b> · 线索 <b>4</b></span>
+    <span class="chip">镇展锚 <b>5</b> · 惊喜 <b>5</b> · 群像 <b>15</b></span>
+  </div>
+  <div class="current-note">状态提示：基本陈列常设当前在展；“多彩新疆”专题展区在展状态待现场/公众号复核；玉器临展官方口径展期已到期，未获 A 级延期公告，不列入默认当前展览导航，仅在“来源与边界”折叠档案中归档。未确认的藏馆归属、真复状态、借展归还均保留“待核”标签与现场核对动作。</div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================== 展览组 ===================== -->
+
+<section data-panel="exh:permanent" data-view="exhibitions">
+  <h2>基本陈列：历史中国 鼎铸文明 —— 考古与中华文明溯源展（常设 · 当前在展）</h2>
+  <nav class="in-anchors">
+    <a href="#perm-overview">概览</a>
+    <a href="#perm-units">单元看点</a>
+    <a href="#perm-artifacts">关联文物</a>
+    <a href="#perm-status">状态来源</a>
+  </nav>
+
+  <h3 id="perm-overview">概览</h3>
+  <p><span class="badge green">常设当前在展</span><span class="badge gray">文物按月轮换上新</span></p>
+  <p>状态：常设当前在展；文物按月轮换上新，展柜标“本月文物上新”红色标签 <span class="srcref">[S007][S014]</span>。地点与楼层：博物馆 1–4 层；序厅一层，二至四层按时间线展开 <span class="srcref">[S005][S019]</span>。</p>
+  <p>规模与结构：展厅 7000 余平方米、展品 6000 余件（组）；2024 年改陈调整上展 1460 余件（组），含借展 250 余件（组）；联合全国 16 家考古文博单位 <span class="srcref">[S002][S005][S020]</span>。</p>
+  <p>叙事主线：构建“百万年人类史、一万年文化史、五千多年文明史”脉络；以社会形态变迁为经，以考古遗址与器物组合为纬，呈现中华文明与统一多民族国家的形成发展 <span class="srcref">[S005][S014]</span>。</p>
+  <p>基本陈列改名接续：2023 年开馆名“历史中国 鼎铸文明——中国历史研究院文物文献精品展”；2024 年 11 月在原陈列基础上补充文物、调整展陈，升级为“考古与中华文明溯源展”；二者为同一常设主干的改陈接续关系，不是两个独立常设大展 <span class="srcref">[S005][S014][S020]</span>。</p>
+
+  <h3 id="perm-units">单元看点</h3>
+  <ol>
+    <li><b>一层 · 序厅与百万年人类史厅</b>：历史大道、星空穹顶、殷墟出土马车遗存展示；河北泥河湾、湖北学堂梁子两处百万年人类史专题展厅（2024 改陈新增）<span class="srcref">[S005][S017][S019]</span>。</li>
+    <li><b>二层 · 文明起源</b>：旧石器时代至新石器时代；兴隆洼、庙底沟、陶寺、北首岭、尉迟寺、东胡林、上山、贾湖、梅龙达普等遗址文物；农业起源（炭化粟、黍、稻、麦）与玉器起源 <span class="srcref">[S005][S010][S019]</span>。</li>
+    <li><b>三层 · 宅兹中国</b>：夏商周三代；二里头、偃师商城、郑州商城、洹北商城、殷墟、前掌大、沣镐等仓储柜；二里头铜礼器/玉礼器/乐器/陶器组合；殷墟妇好墓器物群 <span class="srcref">[S005][S011]</span>。</li>
+    <li><b>四层 · 大国一统</b>：历代疆域、都城规划一脉相承；统一多民族国家形成与发展 <span class="srcref">[S019]</span>。</li>
+    <li><b>四层 · 和融万方</b>：丝绸之路与海上丝绸之路；东西方物质文化与精神文化交流；含“多彩新疆”专题展区 <span class="srcref">[S009][S019]</span>。</li>
+    <li><b>四层 · 民族觉醒</b>：1840 年以来近代史；“寻路—救亡图存的探索”“破晓—马克思主义传入中国”“领航—马克思主义指引中国革命实践”“铸魂—开辟马克思主义中国化的历史新路”四单元；档案文献实物与影像资料结合 <span class="srcref">[S008]</span>。</li>
+  </ol>
+  <p>真复/借展边界：展品主体为田野考古发掘出土标本精品 + 院藏古籍文献；古籍为中国历史研究院珍藏 <span class="srcref">[S017][S011]</span>。改陈含借展文物 250 余件（组），来自社科院考古所主持发掘的代表性遗址及协作单位；逐件借展清单、归还时间线上未取得 <span class="srcref">[S020]</span>。展厅内并存场景复原、智慧屏展柜、数字演示、裸眼 3D、全息投影、互动触控、球幕影院、MR 体验等展项；这些属于数字复原/影像/互动展示，不是出土原件（详见惊喜单拎 P005）<span class="srcref">[S005][S014][S015]</span>。</p>
+
+  <h3 id="perm-artifacts">关联文物</h3>
+  <p class="note">下列重点件完整卡片见“博物馆各馆 → 重点文物与群像”；本面板仅列常设主干内归属条目与位置对照，不重复放置可点击卡片。</p>
+  <ul>
+    <li>A002 嵌绿松石象牙杯（商代 · 三层·妇好墓器物群 · 在展状态待现场复核）<span class="srcref">[S004][S011][S017]</span></li>
+    <li>A003 彩绘龙纹陶盘（新石器时代陶寺文化 · 二层·文明起源 · 常设在展，待现场复核展柜）<span class="srcref">[S011][S005]</span></li>
+    <li>A004 邓仲牺尊（西周 · 三层·西周墓地器物群 · 在展状态待现场复核）<span class="srcref">[S011]</span></li>
+    <li>A005 贾湖骨笛（新石器时代贾湖文化 · 二层·农业/乐器单元 · 外单位提供，在展与归还状态待核）<span class="srcref">[S010]</span></li>
+    <li>P001 二里头象牙权杖（青铜时代 · 三层·宅兹中国 · 上新件，在展状态待核）<span class="srcref">[S020]</span></li>
+    <li>P003 朱书文字陶扁壶（陶寺文化 · 二层·文明起源 · 常设在展，待现场复核）<span class="srcref">[S019][S017]</span></li>
+    <li>P004 大甸子彩绘陶罐（夏家店下层文化 · 二层·北方文化单元 · 上新件，在展状态待核）<span class="srcref">[S012]</span></li>
+    <li>P005 数字复原/影像/互动状态锚（序厅马车、丝路 3D、民族觉醒投影与 AI、MR 寻玉篇、常设互动设备；非出土原件）<span class="srcref">[S017][S019][S008][S015][S014]</span></li>
+  </ul>
+
+  <h3 id="perm-status">状态来源</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>状态口径</th><th>依据</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>常设当前在展，按月轮换上新</td><td>2023-09-15 开放；2024-11-06 改陈升级；常设持续轮换上新</td><td><span class="srcref">[S002][S005][S020][S007][S014]</span></td></tr>
+      <tr><td>借展 250 余件（组）；逐件清单与归还时间未取得</td><td>改陈联合 16 家考古文博单位；线上未披露逐件借展名录</td><td><span class="srcref">[S020]</span></td></tr>
+      <tr><td>数字/复原/影像/互动展项不是出土原件</td><td>场景复原、智慧屏、裸眼 3D、全息、触控、球幕、MR 单列标注</td><td><span class="srcref">[S005][S014][S015]</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">更新记录：2023-09-15 开放；2023-11 起每月文物上新；2024-11-06 改陈升级为溯源展并新增两个人类史专题厅；2025-02、2025-08、2025-10、2025-11、2026-08、2026-11 多次媒体报道上新批次 <span class="srcref">[S010][S012][S007][S013][S021]</span>。</p>
+</section>
+
+<section data-panel="exh:xinjiang" data-view="exhibitions" hidden>
+  <h2>“多彩新疆——中华文明的瑰宝”专题展区（常设内专题 · 在展状态待核）</h2>
+  <nav class="in-anchors">
+    <a href="#xj-overview">概览</a>
+    <a href="#xj-units">单元看点</a>
+    <a href="#xj-artifacts">关联文物</a>
+    <a href="#xj-status">状态来源</a>
+  </nav>
+
+  <h3 id="xj-overview">概览</h3>
+  <p><span class="badge gold">常设/轮换/待核</span><span class="badge blue">含和田博物馆借展干尸</span></p>
+  <p>状态：2026-01-01 开幕；作为基本陈列第四专题“和融万方”的重要组成部分；截至 2026-12-26 未取得当前是否仍在展厅的 A 级复核公告，标注“常设/轮换/待核” <span class="srcref">[S009]</span>。地点：四层“和融万方”展区内 <span class="srcref">[S009]</span>。</p>
+  <p>规模与结构：中国历史研究院院藏 116 件（组）新疆考古出土文物 + 4 种珍贵善本文献；和田博物馆借展尼雅遗址、布扎克遗址出土 2 具干尸；多数文物为首次公开展出 <span class="srcref">[S009]</span>。</p>
+
+  <h3 id="xj-units">单元看点</h3>
+  <p>单元：根脉相连、坚定一统、光耀北庭、辉映于阗；时段从史前至宋元明清，呈现新疆纳入中央政权治理体系、各民族交往交流交融的轨迹 <span class="srcref">[S009]</span>。</p>
+  <p>真复/借展边界：院藏出土文物与善本文献为院藏体系；2 具干尸为和田博物馆借展，展期结束归还关系待核；人体遗存展陈的展签说明、拍照限制需现场核对 <span class="srcref">[S009]</span>。</p>
+
+  <h3 id="xj-artifacts">关联文物</h3>
+  <ul>
+    <li>G010 鎏金铜龙（北朝—隋唐时段 · 四层·新疆展区 · 线索件，在展与借展状态待核）<span class="srcref">[S009]</span></li>
+    <li>G011 龟兹五铢钱（汉唐时期 · 四层·新疆展区 · 线索件，待核）<span class="srcref">[S009]</span></li>
+    <li>C004 尼雅遗址、布扎克遗址出土干尸（和田博物馆借展 · 线索卡，详见重点文物与群像）<span class="srcref">[S009]</span></li>
+  </ul>
+  <button type="button" class="art-card" data-art="G010">
+    <div class="title">G010 · 鎏金铜龙</div>
+    <div class="meta">北朝—隋唐时段 · 四层·和融万方·新疆展区 · <span class="badge gold">线索件；在展与借展状态待核</span></div>
+    <div class="desc">北庭故城遗址出土；尽显中原礼制与艺术风格对西域的深远影响。</div>
+  </button>
+  <p class="note">其他报道提及件：流水墓地人群基因样本、察吾呼文化彩陶、博格达沁古城葡萄纹金器、北庭故城鎏金铜龙；逐件名录、藏馆与借展关系待官方图录/现场展签补齐 <span class="srcref">[S009]</span>。</p>
+
+  <h3 id="xj-status">状态来源</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>待核事实</th><th>现场核对动作</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>展区当前是否仍在四层“和融万方”展厅</td><td>四层展区入口查看标识与展签；核对干尸展柜借展标注、文物编号与藏馆；若已撤，记录撤展时间并转入历史展档案</td><td><span class="srcref">[S009]</span></td></tr>
+      <tr><td>2 具借展干尸的协议期限、归还时间、展签说明与拍照限制</td><td>现场核对借展标识、出土遗址、年代与保护说明；遵守现场拍照与参观限制；本卡默认不引用干尸特写</td><td><span class="srcref">[S009]</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===================== 博物馆组 ===================== -->
+
+<section data-panel="museum:overview" data-view="museum" hidden>
+  <h2>馆况与参观决策</h2>
+
+  <h3>官方名称与基本身份</h3>
+  <ul>
+    <li><b>官方全称</b>：中国考古博物馆（中国历史文化展示中心）<span class="srcref">[S001]</span>。</li>
+    <li><b>常用简称</b>：考古博物馆、中考博（非正式称谓，仅口语）。</li>
+    <li><b>主管/主办</b>：中国历史研究院下设的国家级专业考古博物馆；展品依托中国社会科学院考古研究所等田野考古发掘出土文物标本精品与中国历史研究院珍藏古籍文献 <span class="srcref">[S002][S011][S017]</span>。</li>
+    <li><b>开馆时间</b>：2023 年 9 月 15 日正式面向社会公众开放 <span class="srcref">[S002][S014]</span>。</li>
+    <li><b>馆址</b>：北京市朝阳区国家体育场北路 1 号院 1 号楼（南门）<span class="srcref">[S001][S002]</span>。</li>
+    <li><b>交通锚</b>：地铁 8 号线、15 号线奥林匹克公园站 D 出口；公交 82 路、419 路、538 路北辰东路站；自驾停车为奥林匹克公园中心区 2 号门地下停车场，团队车辆停 P4 停车场 <span class="srcref">[S001][S002]</span>。</li>
+    <li><b>咨询电话</b>：团体参观 010-87421098；观众咨询 010-87421098、010-87421099；投诉 010-87421096（B 级交叉，以官网最新公告为准）<span class="srcref">[S001]</span>。</li>
+  </ul>
+
+  <h3>开放时间、预约与票务</h3>
+  <ul>
+    <li><b>开放时间</b>：每周二至周日 9:00–16:30（16:00 停止入馆）；周三至周日对社会公众开放；周二对历史、考古、文博及相关单位团体开放；周一闭馆（节假日除外，春节、五一、十一等开闭馆时间以公告为准）<span class="srcref">[S001][S002]</span>。</li>
+    <li><b>预约方式</b>：实名制（分时段）预约；个人观众可提前 3 天预约；每个账号每日至多预约 5 人，每个证件每日只能预约一次；参观当日凭本人预约证件原件按时段核验入馆；不能按期参观须在所约时段 30 分钟前取消 <span class="srcref">[S001]</span>。</li>
+    <li><b>预约入口</b>：中国历史研究网（hrczh.cass.cn）、“中国考古博物馆”微信公众号/小程序；特展购票经“中国考古博物馆”微信服务号 <span class="srcref">[S001][S018]</span>。</li>
+    <li><b>票务口径</b>：基本陈列（常设）免费，实名预约后入馆（B 级多源交叉；官网预约须知未单列票价，票价口径以馆方购票页复核为准）<span class="srcref">[S010][S012][S014]</span>。玉器专题临展票价 198 元为 B 级媒体口径，优惠规则、儿童票、是否与入馆预约分离待官方购票页确认 <span class="srcref">[S016][S018]</span>。</li>
+    <li><b>服务设施</b>：观众服务中心位于一层东侧；轮椅、婴儿车凭有效证件免费租借；一层、四层公共区域设留言簿；二至四层公共区域设饮水机，一、二、三层设自助饮品售卖机；一层西侧出口设文创商店，三层公共区域西侧设主题邮局（B 级交叉，现场开放状态以当日为准）<span class="srcref">[S024]</span>。</li>
+  </ul>
+
+  <h3>体量、展厅与人群适配</h3>
+  <ul>
+    <li><b>体量</b>：常设展厅 7000 多平方米，展品 6000 余件（组）；2024 年改陈共计调整上展文物 1460 余件（组），其中借展文物 250 余件（组），联合全国 16 家考古文博单位策划升级 <span class="srcref">[S002][S005][S020]</span>。</li>
+    <li><b>展陈特色</b>：仓储式陈列、沉浸式体验；同一遗址/遗迹单位的成组器物密集组柜陈列，配图版说明与线图，强调考古出土背景与器物组合，而非孤立鉴赏单件 <span class="srcref">[S011][S017]</span>。</li>
+    <li><b>建议时长</b>：粗略 2–3 小时；系统看常设主干建议半天；“每月上新”轮换件适合二次到访 <span class="srcref">[S014][S010]</span>。</li>
+    <li><b>适合人群</b>：对中华文明起源、史前考古、夏商周三代、玉器/青铜/彩陶工艺、丝路与多民族交融感兴趣者；接受时间线通史叙事、愿意看组柜与考古背景说明者。</li>
+    <li><b>不适合/需注意</b>：期待大量书画真迹、佛像雕塑精品者；只有 30 分钟仓促到访者；希望在单件器物前反复细读而不接受仓储式组柜者。未成年人须由成年人陪同；展厅内禁止饮食，禁拍标识区域不得拍照，未经允许禁用闪光灯、自拍杆与支架 <span class="srcref">[S001][S024]</span>。</li>
+  </ul>
+
+  <h3>动线（标准版）</h3>
+  <ol>
+    <li>一层序厅：历史大道、星空穹顶、殷墟出土马车遗存 → 泥河湾、学堂梁子人类史专题厅 <span class="srcref">[S005][S017][S019]</span>。</li>
+    <li>二层文明起源：旧—新石器时代遗址文物 → 农业起源（炭化粟黍稻麦）与玉器起源单元 <span class="srcref">[S005][S010][S019]</span>。</li>
+    <li>三层宅兹中国：二里头仓储柜 → 妇好墓器物群 → 西周墓地器物群 <span class="srcref">[S005][S011]</span>。</li>
+    <li>四层：大国一统 → 和融万方（含新疆专题展区，待核）→ 民族觉醒四单元 <span class="srcref">[S019][S009][S008]</span>。</li>
+  </ol>
+  <h3>动线（极限压缩版 · 约 1 小时取舍）</h3>
+  <ol>
+    <li>序厅马车遗存（一层）快速停留。</li>
+    <li>三层二里头柜与妇好墓器物群：绿松石龙形器、象牙杯、铜牌饰线索、司母辛鼎线索。</li>
+    <li>二层龙纹陶盘、朱书陶扁壶、大甸子彩绘陶罐对照。</li>
+    <li>四层丝路单元与民族觉醒数字展项收尾；新疆展区若开放则按现场标识快速浏览。</li>
+  </ol>
+  <p class="note">时长与停留点基于底稿口径；未获官方参观时长统计，现场以展厅开放情况为准。</p>
+
+  <h3>避坑与扑空</h3>
+  <ul>
+    <li><b>真复边界</b>：二里头夏都遗址博物馆陈列的绿松石龙为高精度复制品；科研线稿图非原件；本馆展厅内场景复原、智慧屏、裸眼 3D、全息、触控、球幕、MR 属数字复原/影像/互动，不是出土原件 <span class="srcref">[S003][S005][S014][S015]</span>。</li>
+    <li><b>借展与轮换</b>：改陈借展 250 余件（组），逐件清单与归还时间线上未取得；贾湖骨笛由河南省文物考古研究院提供一支；轮换件可能更换，现场以展签为准 <span class="srcref">[S020][S010]</span>。</li>
+    <li><b>预约与票务</b>：常设免费实名预约；特展票价与优惠规则为 B 级口径，须以微信服务号购票页复核；周二主要面向团体，散客开放规则以官网须知最新版为准 <span class="srcref">[S001][S016][S018]</span>。</li>
+    <li><b>闭馆与入口</b>：周一闭馆（节假日除外）；16:00 停止入馆；南门为馆址入口；自驾按奥林匹克公园中心区停车场指引 <span class="srcref">[S001][S002]</span>。</li>
+    <li><b>拍照与商拍</b>：禁拍标识区域不得拍照；未经允许禁用闪光灯、自拍杆与支架；禁止擅自商拍、直播等 <span class="srcref">[S024]</span>。</li>
+    <li><b>预期管理</b>：本馆不是鉴赏式单件精品通史陈列，不期待大量书画真迹或佛像雕塑精品；仓储式组柜需结合考古背景说明阅读 <span class="srcref">[S011][S017]</span>。</li>
+  </ul>
+
+  <h3>偏好档</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>维度</th><th>本卡口径</th><th>待确认项</th></tr></thead>
+    <tbody>
+      <tr><td>门类偏好</td><td>中华文明起源、史前考古、夏商周三代、玉器/青铜/彩陶、丝路与多民族交融</td><td>个人具体偏好待确认</td></tr>
+      <tr><td>同行人</td><td>未成年人须由成年人陪同；展厅禁止饮食</td><td>同行人员构成与年龄待确认</td></tr>
+      <tr><td>时间约束</td><td>粗略 2–3 小时；系统看常设建议半天；压缩版约 1 小时</td><td>当日可支配时长待确认</td></tr>
+      <tr><td>行程联动</td><td>大甸子彩绘陶罐、兴隆洼相关件与辽西考古主题为知识对照关系；本馆不直接馆藏辽西文物</td><td>与辽西访古路线的衔接安排待确认</td></tr>
+      <tr><td>已看馆/展</td><td>底稿未记录既往观展经历</td><td>已看同类博物馆待确认</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section data-panel="museum:floor" data-view="museum" hidden>
+  <h2>楼层与常设</h2>
+
+  <h3>1–4 层空间关系</h3>
+  <p>馆内为 1–4 层单线时间叙事，无独立院区、无多层并行通史分支；序厅位于一层，二至四层按文明起源—宅兹中国—大国一统/和融万方/民族觉醒展开 <span class="srcref">[S005][S019]</span>。</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>楼层</th><th>专题单元</th><th>主要内容</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>一层</td><td>序厅与百万年人类史厅</td><td>历史大道、星空穹顶、殷墟马车遗存；泥河湾、学堂梁子专题厅（2024 改陈新增）</td><td><span class="srcref">[S005][S017][S019]</span></td></tr>
+      <tr><td>二层</td><td>文明起源</td><td>旧—新石器时代遗址文物；农业起源与玉器起源；兴隆洼、庙底沟、陶寺、北首岭、尉迟寺、东胡林、上山、贾湖、梅龙达普等</td><td><span class="srcref">[S005][S010][S019]</span></td></tr>
+      <tr><td>三层</td><td>宅兹中国</td><td>夏商周三代；二里头、偃师商城、郑州商城、洹北商城、殷墟、前掌大、沣镐仓储柜；妇好墓器物群</td><td><span class="srcref">[S005][S011]</span></td></tr>
+      <tr><td>四层</td><td>大国一统</td><td>历代疆域、都城规划一脉相承；统一多民族国家形成与发展</td><td><span class="srcref">[S019]</span></td></tr>
+      <tr><td>四层</td><td>和融万方</td><td>丝绸之路与海上丝绸之路；东西方物质与精神文化交流；含“多彩新疆”专题展区（待核）</td><td><span class="srcref">[S009][S019]</span></td></tr>
+      <tr><td>四层</td><td>民族觉醒</td><td>1840 年以来近代史四单元；档案文献实物与影像资料结合</td><td><span class="srcref">[S008]</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>仓储式陈列特色</h3>
+  <p>同一遗址/遗迹单位的成组器物密集组柜陈列，配图版说明与线图，强调考古出土背景与器物组合，而非孤立鉴赏单件；二 M4、M17 两墓出土陶器随葬品集中展示，同一考古环境出土的关联器物成组陈列，体现考古学器物组合研究方法 <span class="srcref">[S011][S017][S005]</span>。</p>
+
+  <h3>数字/复原展项边界</h3>
+  <p>展厅内并存场景复原、智慧屏展柜、数字演示、裸眼 3D、全息投影、互动触控、球幕影院、MR 体验等展项；这些属于数字复原/影像/互动展示，不是出土原件，详见惊喜单拎 P005 <span class="srcref">[S005][S014][S015]</span>。文献类展品（四层民族觉醒单元）：奏折、日记、报刊、手稿、信函、图片等档案文献实物与影像结合；郭沫若、范文澜马克思主义史学手稿为中国马克思主义史学诞生发展的见证；文献原件与投影、AI 展项须分开标注 <span class="srcref">[S008]</span>。</p>
+
+  <h3>历史专题展档案（仅归档，不得写成当前在展）</h3>
+  <details>
+    <summary>已结束/历史专题展清单（4 项）</summary>
+    <ul>
+      <li>青海都兰热水墓群精品文物展</li>
+      <li>龙·中华民族的图腾——中国八千年龙文化精品文物展</li>
+      <li>妙手活千秋——科技考古与遗产保护经典成就展</li>
+      <li>长安二千三百里——雄安古州城遗址考古成果展</li>
+    </ul>
+    <p class="note">以上为开馆以来先后推出的专题展；当前是否撤展、有无续展未取得 A 级公告，归档标注“曾展/历史展”，不进入当前展览导航 <span class="srcref">[S014]</span>。</p>
+  </details>
+</section>
+
+<section data-panel="museum:artifacts" data-view="museum" hidden>
+  <h2>重点文物与群像</h2>
+  <p class="note">说明：本馆未检索到官方发布的“镇馆之宝”名录或官方一级文物排名；以下锚点均为重点锚/镇展锚（编辑依据证据与现场价值选取），不替代官方定级。官方定级信息（如首批禁止出国境展览文物）以国家文物局目录为准 <span class="srcref">[S004]</span>。</p>
+
+  <div class="group-title">镇展锚（重点锚 · 5 件）</div>
+
+  <button type="button" class="art-card" data-art="A001">
+    <div class="title">A001 · 绿松石龙形器</div>
+    <div class="meta">二里头文化 · 三层·宅兹中国 · <span class="badge green">常设在展</span><span class="badge gold">展柜状态待现场复核</span></div>
+    <div class="desc">2002 年二里头遗址 3 号墓出土；2000 余片绿松石片组合；早期龙形象文物中体量、工艺与组合关系罕见。</div>
+  </button>
+  <button type="button" class="art-card" data-art="A002">
+    <div class="title">A002 · 嵌绿松石象牙杯</div>
+    <div class="meta">商代 · 三层·妇好墓器物群 · <span class="badge gold">在展状态待现场复核</span><span class="badge blue">禁止出境文物</span></div>
+    <div class="desc">妇好墓出土；牙雕、镶嵌与线刻复合工艺；首批禁止出国（境）展览文物，现藏中国社会科学院考古研究所。</div>
+  </button>
+  <button type="button" class="art-card" data-art="A003">
+    <div class="title">A003 · 彩绘龙纹陶盘</div>
+    <div class="meta">新石器时代陶寺文化 · 二层·文明起源 · <span class="badge green">常设在展</span><span class="badge gold">待现场复核展柜</span></div>
+    <div class="desc">陶寺遗址出土；盘内绘蟠龙形象；迄今中原地区所见蟠龙形象早期标本之一。</div>
+  </button>
+  <button type="button" class="art-card" data-art="A004">
+    <div class="title">A004 · 邓仲牺尊</div>
+    <div class="meta">西周 · 三层·西周墓地器物群 · <span class="badge gold">在展状态待现场复核</span></div>
+    <div class="desc">张家坡井叔家族墓地出土；盖内底及腹内各铸六字铭文“邓仲作宝尊彝”；西周宗法与联姻复合物证。</div>
+  </button>
+  <button type="button" class="art-card" data-art="A005">
+    <div class="title">A005 · 贾湖骨笛</div>
+    <div class="meta">新石器时代贾湖文化 · 二层·农业/乐器单元 · <span class="badge blue">外单位提供</span><span class="badge gold">在展与归还状态待核</span></div>
+    <div class="desc">丹顶鹤尺骨制作；世界最早可吹奏七声音阶乐器之一；由河南省文物考古研究院提供一支。</div>
+  </button>
+
+  <div class="group-title">惊喜出圈 / 值得单拎（5 项 · 含数字/复原状态锚 2 项）</div>
+
+  <button type="button" class="art-card" data-art="P001">
+    <div class="title">P001 · 二里头象牙权杖</div>
+    <div class="meta">青铜时代（夏—商早期）· 三层·宅兹中国 · <span class="badge gold">上新件，在展状态待核</span></div>
+    <div class="desc">权杖类权力象征元素由近东传入我国西北；这件说明青铜时代中原王朝已吸收权杖文化元素。</div>
+  </button>
+  <button type="button" class="art-card" data-art="P002">
+    <div class="title">P002 · 兴隆沟遗址“以玉示目”嵌玉玦人头骨</div>
+    <div class="meta">新石器时代兴隆洼文化 · 玉器展·玉出东方单元（临展厅）· <span class="badge gold">隶属临展，在展状态待核</span></div>
+    <div class="desc">墓主人右眼眶嵌入一枚玉玦；新石器时代考古史上首次明确发现玉器用于嵌目的特殊葬俗。</div>
+  </button>
+  <button type="button" class="art-card" data-art="P003">
+    <div class="title">P003 · 朱书文字陶扁壶</div>
+    <div class="meta">新石器时代陶寺文化 · 二层·文明起源 · <span class="badge green">常设在展</span><span class="badge gold">待现场复核</span></div>
+    <div class="desc">扁壶上以朱砂书“文”字，距今约 4000 年，比甲骨文早约千年；引发甲骨文之前文字体系探讨。</div>
+  </button>
+  <button type="button" class="art-card" data-art="P004">
+    <div class="title">P004 · 大甸子彩绘陶罐</div>
+    <div class="meta">夏家店下层文化 · 二层·北方文化单元 · <span class="badge gold">上新件，在展状态待核</span></div>
+    <div class="desc">敖汉旗大甸子遗址出土；烧成后涂彩（朱砂+方解石）；纹饰与二里头铜牌饰兽面纹接近。</div>
+  </button>
+  <button type="button" class="art-card" data-art="P005">
+    <div class="title">P005 · 数字复原 / 影像 / 互动状态锚（非出土原件）</div>
+    <div class="meta">跨时段展项 · 一层序厅、四层和融万方/民族觉醒、玉器临展 · <span class="badge gray">数字复原/影像/互动</span><span class="badge gold">现场开放状态以当日为准</span></div>
+    <div class="desc">序厅马车、丝路 3D 建模、民族觉醒投影长卷与 AI 学者、MR 寻玉篇、常设互动设备；单列标签，不计入真品锚计数。</div>
+  </button>
+
+  <div class="group-title">群像带过（15 行 · 次级重点件，一行一件）</div>
+  <p class="note">群像为次级重点件；藏馆编号与尺寸多数线上未取得，列入现场待核，不以群像行替代正式锚卡。</p>
+
+  <button type="button" class="art-card" data-art="G001">
+    <div class="title">G001 · 陶人面像</div>
+    <div class="meta">仰韶文化早期 · 二层·文明起源 · <span class="badge gray">群像；藏馆编号待核</span></div>
+    <div class="desc">宝鸡北首岭遗址出土；约 7000 年前黄河中游人物形象标本。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G002">
+    <div class="title">G002 · 大口陶尊</div>
+    <div class="meta">新石器时代 · 二层·文明起源 · <span class="badge gray">群像；待核</span></div>
+    <div class="desc">蒙城尉迟寺遗址出土；腹上部刻“日、月、山”形符号，被视为象形文字雏形之一。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G003">
+    <div class="title">G003 · 炭化粟、炭化黍（及炭化稻/麦线索）</div>
+    <div class="meta">新石器时代植物遗存 · 二层·农业起源单元 · <span class="badge gray">群像；植物遗存标本</span></div>
+    <div class="desc">东胡林遗址出土约 1 万年炭化粟、黍；世界最早人工栽培作物起源证据之一；另含上山炭化稻、通天洞炭化小麦线索。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G004">
+    <div class="title">G004 · 薄胎/蛋壳黑陶杯</div>
+    <div class="meta">大汶口晚期—龙山文化 · 二层·文明起源 · <span class="badge gray">群像；两件分属不同遗址，待现场核对</span></div>
+    <div class="desc">西夏侯遗址、三里河遗址出土；胎厚约 0.2–0.5 毫米；史前制陶工艺巅峰，具礼器性质。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G005">
+    <div class="title">G005 · 带盖彩绘陶壶</div>
+    <div class="meta">新石器时代陶寺文化 · 二层·文明起源 · <span class="badge gray">群像；待核</span></div>
+    <div class="desc">陶寺遗址出土；覆钵形盖置圆柱钮，盖绘红白方格纹；红颜料朱砂、白为石灰。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G006">
+    <div class="title">G006 · 龙凤纹瓷扁壶</div>
+    <div class="meta">元代 · 四层·大国一统/和融万方 · <span class="badge gray">群像；待核</span></div>
+    <div class="desc">元大都遗址出土；腹侧海水云龙纹、云凤纹；扁壶具草原民族器型特征，多民族交融物证。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G007">
+    <div class="title">G007 · 骑马俑</div>
+    <div class="meta">唐代 · 四层·大国一统 · <span class="badge gray">群像；待核</span></div>
+    <div class="desc">偃师杏园唐墓出土；头戴幞头、翻领窄袖衣、袴靴，端坐马上，马立于长方形托板。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G008">
+    <div class="title">G008 · 刻纹石器</div>
+    <div class="meta">新石器时代兴隆洼文化 · 二层·文明起源 · <span class="badge gray">群像；待核</span></div>
+    <div class="desc">敖汉旗兴隆洼遗址出土；梯形通体磨制；一面中部两道直 U 形槽，槽间刻圆圈纹、两侧方格纹/菱形格纹。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G009">
+    <div class="title">G009 · 多台面石核</div>
+    <div class="meta">旧石器时代 · 二层·人类史单元 · <span class="badge gray">群像；待核</span></div>
+    <div class="desc">西藏阿里梅龙达普遗址出土；该遗址为世界海拔最高的超大型史前洞穴遗址之一，含多时段遗存。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G011">
+    <div class="title">G011 · 龟兹五铢钱</div>
+    <div class="meta">汉唐时期 · 四层·和融万方·新疆展区 · <span class="badge gold">线索件；待核</span></div>
+    <div class="desc">龟兹故城出土；一面汉文“五铢”、一面龟兹文；中央政权有效治理西域的物证之一。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G012">
+    <div class="title">G012 · 錾花九曲银勺</div>
+    <div class="meta">唐代 · 四层·和融万方 · <span class="badge gray">群像；待核</span></div>
+    <div class="desc">河南偃师唐墓出土；鱼子地纹与蔓草纹，具西域风格影响，体现丝路文化交融。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G013">
+    <div class="title">G013 · 白地黑花龙凤纹瓷罐</div>
+    <div class="meta">元代 · 四层·大国一统 · <span class="badge gray">群像；与 G006 是否同器待现场核对</span></div>
+    <div class="desc">元大都遗址出土；白釉为地施黑褐釉，腹一面龙纹一面凤纹；草原游牧与中原农耕元素并存。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G014">
+    <div class="title">G014 · 西周早期铜盉</div>
+    <div class="meta">西周早期 · 三层·宅兹中国 · <span class="badge gold">上新线索件；藏馆待核</span></div>
+    <div class="desc">滕州前掌大遗址出土；深腹圆口、前流后环形鋬；印证中原文化与东方齐鲁文化交融。</div>
+  </button>
+  <button type="button" class="art-card" data-art="G015">
+    <div class="title">G015 · 北齐跽坐陶俑 / 端箕女侍仆俑</div>
+    <div class="meta">北齐 · 四层·北朝单元（位置待现场核对）· <span class="badge gray">出土陶俑群；逐件编号待核</span></div>
+    <div class="desc">河北磁县湾漳壁画墓出土；该墓为迄今规模最大、等级最高的北齐壁画墓之一，出土陶俑 1800 余件；俑呈跪坐姿态。</div>
+  </button>
+
+  <div class="group-title">线索条目（4 条 · 已知事实 / 缺项 / 未闭环原因 / 现场动作）</div>
+
+  <button type="button" class="clue-card" data-art="C001">
+    <div class="title">C001 · 司母辛铜方鼎（妇好墓）</div>
+    <div class="meta">商代 · 三层·妇好墓器物群 · <span class="badge gold">线索；藏馆编号与展柜位置待核</span></div>
+    <div class="desc">妇好墓随葬一对司母辛铜方鼎；一件陈列于本馆三层，另一件收藏于安阳殷墟博物馆。</div>
+  </button>
+  <button type="button" class="clue-card" data-art="C002">
+    <div class="title">C002 · 妇好玉马</div>
+    <div class="meta">商代 · 玉器展（临展厅）· <span class="badge gold">隶属临展；当前是否仍在展厅待核</span></div>
+    <div class="desc">扁平玉雕，长约 6 厘米；目前所知墓葬出土玉器中年代最早的马形象之一；玉器展重点展品。</div>
+  </button>
+  <button type="button" class="clue-card" data-art="C003">
+    <div class="title">C003 · 嵌绿松石兽面纹铜牌饰（二里头遗址）</div>
+    <div class="meta">二里头文化（约 3700 余年）· 三层·宅兹中国 · <span class="badge gold">线索；尺寸、藏馆与配对关系待核</span></div>
+    <div class="desc">绿松石片严丝合缝镶嵌；被视为商周青铜兽面纹源头之一、早期“金镶玉”工艺代表。</div>
+  </button>
+  <button type="button" class="clue-card" data-art="C004">
+    <div class="title">C004 · 尼雅遗址、布扎克遗址出土干尸（和田博物馆借展）</div>
+    <div class="meta">汉唐时段 · 四层·和融万方·新疆展区 · <span class="badge gold">线索；在展状态与借展期限待核</span></div>
+    <div class="desc">2 具干尸为和田博物馆借展；同展另有院藏 116 件（组）新疆出土文物与 4 种善本文献。默认不引用干尸特写。</div>
+  </button>
+
+  <h3>覆盖台账</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>台账字段</th><th>数值 / 说明</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>官方总件数（常设展品）</td><td>6000 余件（组）；展厅 7000 余平方米</td><td><span class="srcref">[S002][S014]</span></td></tr>
+      <tr><td>改陈调整上展文物</td><td>1460 余件（组）；其中借展 250 余件（组）；联合 16 家考古文博单位</td><td><span class="srcref">[S005][S020]</span></td></tr>
+      <tr><td>本底稿已具名件（锚 + 惊喜 + 群像 + 线索）</td><td>锚 5；惊喜 5；群像 15；线索 4；合计 29 件/组（不含群像内植物遗存与陶俑群合并计数）</td><td>本底稿统计</td></tr>
+      <tr><td>已写正式卡片数</td><td>锚 5 + 惊喜 5 + 群像 15 = 25；线索 4 单列</td><td>本底稿统计</td></tr>
+      <tr><td>线索数</td><td>4（C001–C004）</td><td>本底稿统计</td></tr>
+      <tr><td>未取得逐件名录原因</td><td>官网/公众号未公开全量展品与藏品号清单；仓储式组柜以遗址单位陈列；媒体仅报道精选上新件；外单位协作/借展清单未披露；需现场展签、藏品号与官方图录补齐</td><td><span class="srcref">[S005][S011][S020]</span></td></tr>
+      <tr><td>总量口径提示</td><td>“6000 余件（组）”为常设展品规模口径，不等于已核展品数；本底稿具名覆盖率低，HTML 不得以群像/线索填充冒充全馆名录</td><td><span class="srcref">[S002][S014]</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">专题展台账（玉器临展）：155 件（组）玉器 <span class="srcref">[S006][S018]</span>；本底稿具名重点件为妇好玉马（C002）、兴隆沟嵌玉人头骨（P002）及玉璋、玉覆面、玉具剑、唐哀帝玉册、北庭玉饰、明蜀王世子墓组玉佩等报道提及件；逐件名录、藏馆与借展关系待官方图录/现场展签补齐。专题展台账（新疆展区）：院藏 116 件（组）+ 4 种善本 + 借展干尸 2 具 <span class="srcref">[S009]</span>。</p>
+</section>
+
+<section data-panel="museum:source" data-view="museum" hidden>
+  <h2>来源与边界</h2>
+
+  <h3>机构边界对照（不得混藏、混称）</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>机构</th><th>关系与区别</th><th>边界提示</th></tr></thead>
+    <tbody>
+      <tr><td>中国国家博物馆</td><td>独立国家级综合博物馆，馆址东长安街 16 号，馆藏体系、通史陈列与本馆不同</td><td>本馆不是国博分馆；国博古代通史中的青铜重器不等于本馆展品 <span class="srcref">[S017]</span></td></tr>
+      <tr><td>中国社会科学院考古研究所</td><td>科研机构，主持田野发掘、保管出土标本；本馆依托其发掘成果组陈</td><td>考古所是发掘与保管单位之一，不是本馆展区；部分文物藏馆标注为考古所（见 A002），不等同于“在本馆库房永久收藏” <span class="srcref">[S004][S011]</span></td></tr>
+      <tr><td>二里头夏都遗址博物馆、殷墟博物馆等考古遗址博物馆</td><td>遗址所在地专题馆；与本馆存在复制品、线稿、出土品分藏关系</td><td>二里头夏都遗址博物馆陈列的绿松石龙为高精度复制品；科研线稿图亦非原件，不得将遗址馆陈列件当作北京本馆原件 <span class="srcref">[S003]</span></td></tr>
+      <tr><td>各地省级考古研究院/博物馆（河南、辽宁、郑州、巴林右旗等）</td><td>玉器展等专题展的支持/协作单位，部分展品为外单位提供</td><td>外单位提供件的展陈结束归还关系，线上未取得逐件清单，需现场展签与借展标注核对 <span class="srcref">[S015]</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>待核清单与现场动作</h3>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>编号</th><th>待核事实</th><th>为何线上未闭环</th><th>优先级</th><th>建议核对渠道 / 展签 / 藏品号 / 拍照规则</th></tr></thead>
+    <tbody>
+      <tr><td>T01</td><td>玉器临展当前是否开放、是否延期、最新闭幕日与票价</td><td>官方口径 2026-10-31 到期；C 级线索称至 2027-01-03；无 2026-12 A 级公告</td><td>高</td><td>出发前查“中国考古博物馆”微信服务号/公众号公告；临展厅门口展牌；官方购票页票价与优惠</td></tr>
+      <tr><td>T02</td><td>“多彩新疆”展区当前是否仍在四层“和融万方”展厅</td><td>开幕报道未公布闭幕日；缺 2026-12 复核</td><td>高</td><td>四层展区入口标识、展签；干尸借展标注与归还说明</td></tr>
+      <tr><td>T03</td><td>A001 绿松石龙形器现场展柜位置、说明牌原件/复制口径</td><td>影像志确认现藏本馆；展柜轮换与最新说明未线上发布</td><td>中</td><td>三层“宅兹中国”柜位；核对展签“原件/复制品”、藏品号；区分二里头夏都遗址博物馆复制品</td></tr>
+      <tr><td>T04</td><td>A002 象牙杯藏馆标注、本馆陈列性质（常设院藏 / 库房调拨 / 借展）</td><td>禁止出境目录只标现藏考古所；缺逐件陈列清单</td><td>高</td><td>三层妇好墓区展签与藏馆标注；记录编号；不得改写藏馆归属</td></tr>
+      <tr><td>T05</td><td>正式件与群像件的尺寸、材质、出土地、藏品号</td><td>官网无逐件名录；媒体只给精选描述</td><td>中</td><td>现场展签正面/背面；官方图录或藏品系统；拍照留档</td></tr>
+      <tr><td>T06</td><td>二里头铜牌饰、司母辛鼎等与外馆配对/分藏件的对应关系</td><td>多件同类器物分藏不同馆；媒体未列编号</td><td>中</td><td>三层相关柜展签铭文、出土地、配对说明</td></tr>
+      <tr><td>T07</td><td>数字展项清单与现场开放状态（MR、裸眼 3D、球幕、触控、陶片触摸、编钟体验）</td><td>报道描述设备类型；当日开放/收费情况未线上确认</td><td>低</td><td>现场观众服务中心与各层互动区标识；是否另收费以服务号为准</td></tr>
+      <tr><td>T08</td><td>常设展轮换件最新批次（2026-11 及之后）</td><td>媒体批次报道截至 2026-11；后续上新未检索到公告</td><td>低</td><td>展厅“本月文物上新”红色标签；公众号上新推文</td></tr>
+      <tr><td>T09</td><td>周二团体开放与散客预约规则、每日限流人数、儿童预约要求</td><td>官网须知给预约框架；限流细节多为 B/C 级平台口径</td><td>中</td><td>官网预约须知最新版；服务号预约页面；团体电话 010-87421098</td></tr>
+      <tr><td>T10</td><td>历史专题展（都兰热水、龙图腾、妙手活千秋、雄安古州城）是否已全部撤展</td><td>上观综述列先后推出；无逐展闭幕公告</td><td>低</td><td>公众号历史展讯；现场临展厅轮换记录；归档时标注曾展状态</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>图片政策</h3>
+  <div class="no-img">无可靠单件图：除国家文物局影像志收录的绿松石龙形器外，本馆多数重点件未检索到馆方统一发布的标准藏品照片。本卡不使用相似图、其他博物馆同类器物图、AI 图或复原图冒充原件；未取得官方图的卡片一律写“无可靠原件图”。人体遗存（借展干尸）图片受展陈规范限制，本卡默认不引用特写，仅文字说明 <span class="srcref">[S003][S004][S011][S009]</span>。</div>
+
+  <h3>待核专题展档案：“玉文化与中华文明——中国历史研究院珍藏玉器展”</h3>
+  <details>
+    <summary>玉器临展（官方口径已到期 · 当前在展/延期状态待核 · 不列入默认当前展览导航）</summary>
+    <p><span class="badge gold">状态待核</span><span class="badge gray">临展厅</span></p>
+    <p>状态：2026-02-05 开幕；官方口径“持续至 2026-10-31” <span class="srcref">[S006][S015][S018]</span>；截至核验日 2026-12-26 已超出口径闭幕日。另有 C 级平台线索标注展期至 2027-01-03，与官方口径不一致，未获 A 级确认前不得写成当前在展 <span class="srcref">[S023]</span>。</p>
+    <p>主办/承办/支持：中国历史研究院主办；中国考古博物馆、中国历史研究院考古研究所承办；辽宁省文物考古研究院、浙江省文物考古研究所、郑州市文物考古研究院、巴林右旗博物馆为支持单位 <span class="srcref">[S015]</span>。</p>
+    <p>规模与结构：155 件（组）珍贵玉器，时代自新石器时代纵贯夏商周、秦汉至明清；四篇章：玉出东方、玉见文明、玉礼天下、玉润中华 <span class="srcref">[S006][S018]</span>。单元要点：玉出东方（西辽河兴隆洼文化与长江下游两大玉文化起源中心；距今约 8000 年玉玦、玉匕形器为中国迄今所知年代最早真玉器之一）；玉见文明（红山、凌家滩、良渚；陶寺、二里头、大甸子玉器由祭祀神器演变为王权礼器）；玉礼天下（殷墟妇好墓、滕州前掌大、长安张家坡西周墓地玉器；组玉佩与礼玉）；玉润中华（秦汉以后佛教元素与草原风格、丝路异域器形纹样、清代“西番作”痕都斯坦工艺）<span class="srcref">[S015]</span>。</p>
+    <p>真复/借展边界：展品为中国历史研究院珍藏玉器；支持单位协作件的逐件来源与借展关系未取得清单；MR《神奇考古队之寻玉篇》为虚拟空间互动体验，属数字展项，不是出土文物 <span class="srcref">[S015]</span>。票务（待复核）：B 级口径票价 198 元；经“中国考古博物馆”微信服务号预约购票 <span class="srcref">[S016][S018]</span>。现场核对动作：临展厅门口查看是否仍开放、最新闭幕公告与票价；核对妇好墓玉马、兴隆沟嵌玉人头骨等重点件展签与藏馆标注；若已撤展，本卡转入历史展档案，不保留在默认当前展览导航。</p>
+  </details>
+
+  <h3>A / B / C 来源表</h3>
+  <p class="note">A = 馆方官网/政府门户/国家文物局/中国社科院等官方机构；B = 权威媒体、党报党台、正规出版物；C = 社交/平台转载，仅作线索，不支撑定级、在展状态或出土信息。发布/更新日期缺失者标“页面未标注发布日期”；核验日期统一为 2026-12-26。</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>等级</th><th>机构</th><th>标题</th><th>发布/更新</th><th>URL / 支撑字段</th></tr></thead>
+    <tbody id="sourceRows"></tbody>
+  </table>
+  </div>
+</section>
+
+</main>
+
+<a class="backtop" href="#top">回到顶部</a>
+
+<div class="modal" id="artModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="modalClose" aria-label="关闭">×</button>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-nav">
+      <button type="button" id="modalPrev">← 上一件</button>
+      <button type="button" id="modalNext">下一件 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- 来源数据 ---------- */
+var SOURCES = [
+  {id:"S001",level:"A",institution:"中国历史研究院（中国考古博物馆官网预约须知）",title:"中国考古博物馆（中国历史文化展示中心）预约须知",date:"页面未标注发布日期",url:"http://hrczh.cass.cn/zgkgbwg/",supports:"官方全称、开放时间、预约规则、账号与证件限制、团体电话、馆址与交通"},
+  {id:"S002",level:"A",institution:"中国政府网（新华社通稿）",title:"中国考古博物馆正式面向社会公众开放",date:"2023-09-15",url:"http://big5.www.gov.cn/gate/big5/www.gov.cn/yaowen/liebiao/202309/content_6904251.htm",supports:"主办单位、展厅面积、展品件数、五个专题、开放时间、馆址交通"},
+  {id:"S003",level:"A",institution:"国家文物局",title:"文明印记丨国之瑰宝“中国龙”——中国珍贵文物影像志（第五集）",date:"2024-02-08",url:"http://www.ncha.gov.cn/art/2024/2/8/art_722_187077.html",supports:"绿松石龙出土背景、尺寸结构、现藏本馆、二里头馆复制品、线稿性质、用途异说"},
+  {id:"S004",level:"A",institution:"国家文物局",title:"首批禁止出国（境）展览文物目录（文物办发〔2002〕5号）PDF",date:"2002（目录发布；页面未标注更新日期）",url:"http://www.ncha.gov.cn/module/download/downfile.jsp?classid=0&filename=2406140832015954354.pdf",supports:"嵌绿松石象牙杯定级、时代、现藏中国社会科学院考古研究所"},
+  {id:"S005",level:"A",institution:"中国社会科学院",title:"在文明溯源中读懂“何以中国”",date:"2024-11-26",url:"http://www.cass.cn/keyandongtai/qiangyuanzhanlue/202411/t20241126_5805151.shtml",supports:"楼层布局、改陈脉络、遗址与器物组合、场景复原与智慧屏、文明互鉴展区"},
+  {id:"S006",level:"A",institution:"北京市人民政府首都之窗（北京日报供稿）",title:"珍品玉器讲述八千年玉文化",date:"2026-02-06",url:"https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202602/t20260206_4495358.html",supports:"玉器展155件组、四篇章、临展厅、妇好玉马、官方口径展期至2026-10-31"},
+  {id:"S007",level:"A",institution:"北京市人民政府首都之窗（北京日报供稿）",title:"考古博物馆常设展文物上新",date:"2025-10-24",url:"https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202510/t20251024_4237750.html",supports:"常设轮换上新机制、陶寺彩绘陶壶、本月上新红色标签、轮换件保护口径"},
+  {id:"S008",level:"B",institution:"人民网",title:"中国考古博物馆推出“民族觉醒”专题展 系统梳理近代中国历史轨迹",date:"2026-01-01",url:"http://ent.people.com.cn/n1/2026/0101/c1012-40637243.html",supports:"民族觉醒四单元、文献手稿、投影长卷、AI学者讲故事、互动展项"},
+  {id:"S009",level:"B",institution:"中国新闻网",title:"中国考古博物馆推出“多彩新疆——中华文明的瑰宝”专题展",date:"2026-01-01",url:"http://www.chinanews.com.cn/txy/2026/01-01/10544558.shtml",supports:"新疆展区规模、院藏与善本、和田博物馆借展干尸、四单元、重点具名件"},
+  {id:"S010",level:"B",institution:"京报网（北京日报）",title:"探展｜考古中国 溯源文明",date:"2025-02-24",url:"https://xinwen.bjd.com.cn/content/s67bc167fe4b068c68f103474.html",supports:"贾湖骨笛外单位提供、梅龙达普石核、东胡林陶盆与炭化粟黍、遗址清单、620余件上新"},
+  {id:"S011",level:"B",institution:"人民日报海外版",title:"这是一座什么样的博物馆（馆长巩文访谈）",date:"2023-09-27",url:"http://paper.people.com.cn/hwbwap/html/2023-09/27/content_26019570.htm",supports:"仓储式陈列、龙纹陶盘、象牙杯、邓仲牺尊铭文、元大都瓷罐、展品来源口径"},
+  {id:"S012",level:"B",institution:"央广网（央视新闻客户端）",title:"彩绘陶、蛋壳陶 中国考古博物馆文物上新",date:"2025-08-17",url:"http://news.cnr.cn/native/gd/kx/20250817/t20250817_527323478.shtml",supports:"大甸子彩绘陶罐工艺与纹饰、蛋壳黑陶杯遗址、西周铜胄、骑马俑、瓷扁壶、常设免费预约口径"},
+  {id:"S013",level:"B",institution:"人民日报",title:"观展 溯源 探微（上新了）",date:"2025-11-22",url:"http://paper.people.com.cn/rmrb/pc/content/202511/22/content_30116358.html",supports:"兴隆洼刻纹石器、西夏侯薄胎黑陶杯、陶寺彩绘陶壶、元大都瓷扁壶、杏园唐墓骑马俑、图片由馆方提供"},
+  {id:"S014",level:"B",institution:"上观新闻（解放日报）",title:"依托珍贵文物古籍不断推展，每月文物上新，中国考古博物馆成打卡新地标",date:"2026-06-17",url:"http://www.shobserver.com/staticsg/res/html/web/newsDetail.html?id=1129831",supports:"接待人次、常设面积件数、陈列精品特别奖、历史专题展清单、数字互动设备类型"},
+  {id:"S015",level:"B",institution:"中国报道网（供稿：中国历史研究院）",title:"玉润八千年，文明映华光——“玉文化与中华文明”展隆重启幕",date:"2026-02-06",url:"http://www.chinareports.org.cn/index/news/77728.html",supports:"主办承办支持单位、四篇章细节、兴隆沟嵌玉人头骨、妇好玉器群、MR寻玉篇、展期口径"},
+  {id:"S016",level:"B",institution:"新浪财经转北京晚报",title:"探展｜切磋琢磨间“玉”见中华文明",date:"2026-03-31",url:"https://finance.sina.com.cn/jjxw/2026-03-31/doc-inhswicy5722085.shtml",supports:"玉器展票价198元（待官方购票页复核）、临展厅、嵌玉人头骨葬俗、妇好玉马尺寸"},
+  {id:"S017",level:"B",institution:"澎湃新闻",title:"中国考古博物馆开放，“超级国宝”绿松石龙首次公开",date:"2023-09-15",url:"https://www.thepaper.cn/newsDetail_forward_24623696",supports:"序厅车马遗存、五专题划分、二里头铜牌饰与铜爵、司母辛鼎、展品来自田野发掘与院藏古籍"},
+  {id:"S018",level:"B",institution:"腾讯新闻转上观新闻",title:"中国考古博物馆新展开幕，155 件珍藏玉器带您领略“玉文化与中华文明”",date:"2026-02-05",url:"https://news.qq.com/rain/a/20260205A079H000",supports:"玉器展件数、篇章、玉马、微信服务号购票、展期口径"},
+  {id:"S019",level:"B",institution:"央视新闻",title:"国宝文物怎么看？龙图腾有哪些演变？带你逛中国考古博物馆",date:"2023-09-17",url:"https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=4825407031934674707",supports:"陶人面像、尉迟寺大口陶尊符号、朱书陶扁壶、丝路3D建模、九曲银勺、马车展示"},
+  {id:"S020",level:"B",institution:"关注森林转人民日报（“上新了”栏目）",title:"中国考古博物馆基本陈列每月上新",date:"2025-04-25（版面为2025-01-06人民日报20版）",url:"http://www.isenlin.cn/sf_FC2E55A69B614F1E8AEBFCA985252E2E_209_312A00AE541.html",supports:"改陈1460余件组、借展250余件组、16家单位、象牙权杖、石家河陶人像、上山陶壶"},
+  {id:"S021",level:"B",institution:"腾讯新闻转央视/北京日报",title:"中国考古博物馆文物上新！古人的“坐有坐相”什么样？",date:"2026-08-05",url:"http://news.qq.com/rain/a/20260805A0B2KH00",supports:"前掌大西周铜盉、湾漳北齐陶俑群、茧形陶壶、铜弓形器、宋青釉碗、明刻本文献"},
+  {id:"S022",level:"B",institution:"腾讯新闻转澎湃新闻",title:"中国考古博物馆开放，“超级国宝”绿松石龙首次公开（含司母辛鼎配对说明）",date:"2023-09-15",url:"https://view.inews.qq.com/a/20230915A08QR200",supports:"司母辛方鼎一对分藏、铭文释义、象牙杯工艺与禁止出境背景"},
+  {id:"S023",level:"C",institution:"今日头条转北京文博",title:"年底的博物馆精品展览都攒在这（冬日逛馆地图）",date:"2026-12-06",url:"http://m.toutiao.com/group/7716176584390017562/",supports:"线索：玉器展平台标注展期至2027-01-03，与官方10-31口径冲突，待A级复核；现场体验与排队参考"},
+  {id:"S024",level:"B",institution:"北京日报（今日头条转载）",title:"中国考古博物馆参观须知公布，实名预约，禁止擅自商拍、直播等（观众服务指南）",date:"2023-09-15",url:"http://m.toutiao.com/group/7278912688728785423/",supports:"服务中心、轮椅婴儿车租借、留言簿、饮水机与售卖机、文创商店、主题邮局、咨询与投诉电话、展厅拍照与商拍限制"}
+];
+var SRC = {};
+SOURCES.forEach(function(s){SRC[s.id]=s;});
+
+/* ---------- 文物数据 ---------- */
+var ART = {
+  A001:{name:"绿松石龙形器",period:"二里头文化",location:"三层·宅兹中国",badge:["green","常设在展"],badge2:["gold","展柜状态待现场复核"],cat:"镇展锚",
+    see:"2002 年出土于河南洛阳偃师二里头遗址 3 号宫殿南院高等级贵族墓葬（3 号墓）；出土时位于墓主人肩部至髋骨处，头朝西北、尾向东南；龙身长 64.5 厘米，距尾部约 4 厘米处有垂直绿松石条带，整体器物超过 70 厘米；由 2000 余片绿松石片组合而成，片小而薄，黏合剂固定于已腐朽的长条托座；巨头蜷尾，龙身曲伏，中段有饰凸弦纹的铜铃，铃内有玉质铃舌。",
+    proof:"钉死二里头作为距今约 3800 年超大型都邑、广域王权国家的物质证据；是早期龙形象文物中体量、工艺与组合关系罕见的一件，为探讨夏文化、龙图腾起源与高等级贵族礼器制度提供实物支撑。不能证明其墓主人具体身份，也不能仅凭器物断定二里头为“夏都”定论；二里头主体为夏文化是多数学者接受的观点，学界仍有讨论。",
+    realcopy:"原件现藏于中国考古博物馆（国家文物局影像志口径“现藏于中国考古博物馆”）；河南偃师二里头夏都遗址博物馆陈列的为高精度复制品；配套线稿图为科研展示图（周琪绘制），非原件。用途存在龙牌、龙杖、龙旗仪仗、祭祀礼器等异说，本卡并列保留，不擅自取舍。",
+    trip:"知识对照——与辽西访古路线所见红山、夏家店下层文化玉器/彩陶分属不同文化系统；本件不与辽塔、辽瓷形成直接馆藏关联。",
+    sources:["S003","S011","S017"]},
+  A002:{name:"嵌绿松石象牙杯",period:"商代",location:"三层·宅兹中国·妇好墓器物群",badge:["gold","在展状态待现场复核"],badge2:["blue","禁止出境文物"],cat:"镇展锚",
+    see:"出土于河南安阳殷墟妇好墓；杯身如觚，以象牙根段制成，通体雕刻繁缛精细兽面纹、夔纹并镶绿松石；杯一侧设夔形鋬，鋬头向上、尾下垂，饰鸟纹并镶绿松石，上下对称小圆榫插入杯身。",
+    proof:"代表商代牙雕、镶嵌与线刻复合工艺水平；是商代高等级礼器与贵族工艺分工的实物见证。国家文物局《首批禁止出国（境）展览文物目录》收录：商代、一级、现藏中国社会科学院考古研究所。",
+    realcopy:"藏馆单位为中国社会科学院考古研究所（禁止出境目录口径）；本馆展厅陈列关系、是否为库房调拨常设展出，线上未取得逐件清单，需现场展签核对。属禁止出境文物，不得在任何外展语境下写成“可出境参展”。",
+    trip:"无直接行程馆藏关联；可作为商代工艺与妇好墓考古背景的知识准备。",
+    sources:["S004","S011","S017"]},
+  A003:{name:"彩绘龙纹陶盘",period:"新石器时代陶寺文化",location:"二层·文明起源",badge:["green","常设在展"],badge2:["gold","待现场复核展柜"],cat:"镇展锚",
+    see:"出土于山西襄汾陶寺遗址；盘内绘蟠龙形象；是迄今中原地区所见蟠龙形象的早期标本之一。",
+    proof:"被视为陶寺时期已出现王权与国家的实物象征之一，支撑中华文明探源工程对早期国家形成的判断。不能单独证明陶寺就是文献中的“尧都”；族属与都邑对应问题学界尚有讨论。",
+    realcopy:"出土陶盘原件陈列（B 级访谈口径）；现场是否伴放线图、复制品需核对展签；未取得尺寸、藏馆编号等线上细节，列入现场待核。",
+    trip:"知识对照——与晋南陶寺考古背景相关；非辽西行程直接馆藏。",
+    sources:["S011","S005"]},
+  A004:{name:"邓仲牺尊",period:"西周",location:"三层·宅兹中国·西周墓地器物群",badge:["gold","在展状态待现场复核"],cat:"镇展锚",
+    see:"出土于陕西省长安县（今西安长安区）张家坡井叔家族墓地；盛酒器；造型奇幻、多层雕塑装饰；盖内底及器体腹内各铸六字铭文“邓仲作宝尊彝”。",
+    proof:"铭文与器形反映西周宗法制、世卿世禄制与异姓联姻关系——器为井叔夫人从邓国带来的嫁妆类器物；是西周青铜铸造技术与贵族婚姻、血缘组织的复合物证。",
+    realcopy:"原件陈列（B 级馆长访谈口径）；藏馆编号、尺寸、是否借展待现场与官方名录核对。",
+    trip:"无直接行程馆藏关联。",
+    sources:["S011"]},
+  A005:{name:"贾湖骨笛",period:"新石器时代贾湖文化",location:"二层·文明起源·农业/乐器单元",badge:["blue","外单位提供"],badge2:["gold","在展与归还状态待核"],cat:"镇展锚",
+    see:"出土于河南舞阳贾湖遗址；以丹顶鹤尺骨制作；贾湖遗址历次发掘共出土 40 余支骨笛，发声结构大多已损坏，仅少数可吹奏；本次展览由河南省文物考古研究院提供一支。",
+    proof:"世界最早可吹奏七声音阶的乐器之一、中国迄今发现时代最早且保存较完整的管乐器之一；乐器与龟甲、饰品同具礼器性质，反映当时社会已出现贫富分化。",
+    realcopy:"外单位（河南省文物考古研究院）提供展品；展陈结束是否归还、是否轮换其他骨笛，线上未取得清单；展柜旁设声音体验装置，播放保存完好骨笛录制的乐曲（录音属影像/声音展项，不等于骨笛现场演奏）。",
+    trip:"无直接行程馆藏关联。",
+    sources:["S010"]},
+  P001:{name:"二里头象牙权杖",period:"青铜时代（夏—商早期）",location:"三层·宅兹中国",badge:["gold","上新件，在展状态待核"],cat:"惊喜单拎",
+    see:"出土于二里头遗址；与二里头铜礼器、玉礼器组柜并置，可观察权力象征物的本地转化；具体尺寸、纹饰与藏馆待现场展签核对。",
+    proof:"入节理由：B 有趣特殊 / C 知识补位。权杖类权力象征元素起源于近东并传入我国西北，这件出土于二里头遗址的象牙权杖说明青铜时代中原王朝已吸收权杖文化元素，是早期东西文化交流的考古见证。",
+    realcopy:"出土文物标本；逐件藏馆与借展关系待核。",
+    trip:"知识对照——早期东西交流背景；无直接辽西馆藏关联。",
+    sources:["S020"]},
+  P002:{name:"兴隆沟遗址“以玉示目”嵌玉玦人头骨",period:"新石器时代兴隆洼文化",location:"玉器展·玉出东方单元（临展厅）",badge:["gold","隶属临展，在展状态待核"],cat:"惊喜单拎",
+    see:"内蒙古敖汉兴隆沟遗址墓葬中，墓主人右眼眶嵌入一枚玉玦，另一枚出于墓坑填土；观察头骨与玉玦的嵌合位置、展签葬俗说明与出土背景照片；该件隶属玉器临展，若展区已撤则转入历史展档案。",
+    proof:"入节理由：A 反常识 / B 现场可验证。为中国新石器时代考古史上首次明确发现玉器用于嵌目的特殊葬俗，是史前先民赋予玉器信仰内涵的最早实证之一。",
+    realcopy:"人骨遗存 + 嵌玉玦；展示性质、是否复制品/扫描模型需现场核对；属玉器展协作展品，逐件来源待核。",
+    trip:"知识对照——兴隆洼文化与辽西考古背景相关；非本馆直接馆藏辽西文物。",
+    sources:["S015","S016"]},
+  P003:{name:"朱书文字陶扁壶",period:"新石器时代陶寺文化",location:"二层·文明起源",badge:["green","常设在展"],badge2:["gold","待现场复核"],cat:"惊喜单拎",
+    see:"陶寺遗址出土扁壶上以朱砂书“文”字（“文化”之“文”），距今约 4000 年；观察朱书笔画、器形与残损痕迹；与二层彩陶、玉器组柜对照理解文字起源背景。",
+    proof:"入节理由：A 反常识 / C 知识补位。比甲骨文早约千年；引发关于甲骨文之前中国文字体系的探讨。",
+    realcopy:"出土陶片/陶器原件陈列口径见 B 级报道；藏馆与编号待核。",
+    trip:"知识对照——文字起源背景；无直接行程馆藏。",
+    sources:["S019","S017"]},
+  P004:{name:"大甸子彩绘陶罐",period:"夏家店下层文化",location:"二层·文明起源·北方文化单元",badge:["gold","上新件，在展状态待核"],cat:"惊喜单拎",
+    see:"出土于内蒙古敖汉旗大甸子遗址；先民用毛笔蘸矿物颜料绘制，红色为朱砂、白色主要为方解石；观察器盖鹰嘴形盖钮与纹饰布局。",
+    proof:"入节理由：D 跨馆联动（知识对照）。器身纹饰与中原二里头遗址铜牌饰兽面纹接近，可见中原二里头文化对北方草原文化的影响；大甸子遗址或为辽西地区一个方国中心所在。",
+    realcopy:"出土文物标本；具体藏馆、是否轮换待现场核对。彩绘为烧成后涂彩（与烧成前绘彩的彩陶不同），更不易保存。",
+    trip:"与辽西访古主题存在知识对照关系（辽西夏家店下层文化与中原二里头互动）；非本馆直接馆藏辽西文物。",
+    sources:["S012"]},
+  P005:{name:"数字复原 / 影像 / 互动状态锚（序厅马车、丝路3D、民族觉醒投影与AI、MR寻玉篇、常设互动设备）",period:"跨时段展项",location:"一层序厅、四层和融万方/民族觉醒、玉器临展",badge:["gray","数字复原/影像/互动"],badge2:["gold","现场开放状态以当日为准"],cat:"惊喜单拎（状态锚 · 非出土原件）",
+    see:"①序厅殷墟马车展示：一层序厅历史大道两侧展示安阳殷墟出土商代马车遗存，是中国目前发现年代最早的马车之一；现场为出土车马遗存陈列 + 场景说明，非整墓原位搬迁。②和融万方丝路场景 3D 建模：四层丝路单元通过 3D 建模重现文物细节与洛阳定鼎门外驼印等场景。③民族觉醒数字展项：50 余米投影动态长卷呈现近代历史节点；“AI 学者讲故事”互动场景以第一人称叙事讲述郭沫若、胡乔木、范文澜、胡绳等史学大家；可书写家书、模拟发送摩尔斯电码、触屏聆听红军军号。④MR《神奇考古队之寻玉篇》：玉器展内混合现实体验；观众佩戴设备进入妇好墓虚拟空间，使用“金手铲”发掘、与虚拟玉熊、玉跪人、玉飞马互动。⑤其他常设互动：OLED 触摸屏、数字演示、裸眼 3D、陶片触摸、编钟体验、球幕影院等。",
+    proof:"此类展项承担场景重建、知识演示与沉浸体验；模型与数字重建不能作为出土原件或历史现场证据。",
+    realcopy:"全部为数字复原、影像、AI 或互动展项，不是出土原件；须单独标签，不得与真品锚混排计数；图片标注为数字复原/影像/展陈现场图。现场开放状态与设备编号以当日为准。",
+    trip:"观前准备——理解考古现场复原与原件陈列的区分；无直接馆藏行程关联。",
+    sources:["S017","S019","S008","S015","S014"]}
+};
+
+var GROUP = {
+  G001:{name:"陶人面像",period:"仰韶文化早期，陶塑人面",location:"二层·文明起源",see:"出土陕西宝鸡北首岭遗址，约 7000 年前黄河中游人物形象标本。",realcopy:"出土标本，藏馆编号待核。",sources:["S019"]},
+  G002:{name:"大口陶尊",period:"新石器时代，陶礼器",location:"二层·文明起源",see:"出土安徽蒙城尉迟寺遗址；腹上部刻“日、月、山”形符号，被视为象形文字雏形之一。",realcopy:"出土标本，待核。",sources:["S019"]},
+  G003:{name:"炭化粟、炭化黍（及炭化稻/麦线索）",period:"新石器时代植物遗存",location:"二层·农业起源单元",see:"北京东胡林遗址出土约 1 万年炭化粟、黍；世界最早人工栽培作物起源证据之一；另含上山炭化稻、通天洞炭化小麦线索。",realcopy:"植物遗存标本；非器物原件计数。",sources:["S010"]},
+  G004:{name:"薄胎/蛋壳黑陶杯",period:"大汶口晚期—龙山文化，陶礼器",location:"二层·文明起源",see:"山东曲阜西夏侯遗址、山东三里河遗址出土；胎厚约 0.2–0.5 毫米；蛋壳黑陶为史前制陶工艺巅峰，具礼器性质。",realcopy:"出土标本；两件分属不同遗址，待现场核对。",sources:["S012","S013"]},
+  G005:{name:"带盖彩绘陶壶",period:"新石器时代陶寺文化，彩绘陶",location:"二层·文明起源",see:"山西襄汾陶寺遗址出土；覆钵形盖置圆柱钮，盖绘红白方格纹，腹饰红彩与几何白彩；红颜料为朱砂、白为石灰。",realcopy:"出土标本，待核。",sources:["S013","S007"]},
+  G006:{name:"龙凤纹瓷扁壶",period:"元代，磁州窑系瓷器",location:"四层·大国一统/和融万方",see:"出土北京元大都遗址；腹侧海水云龙纹、云凤纹；扁壶具草原民族器型特征，多民族交融物证。",realcopy:"出土标本，待核。",sources:["S013","S012"]},
+  G007:{name:"骑马俑",period:"唐代，陶俑",location:"四层·大国一统",see:"出土河南偃师杏园唐墓；头戴幞头、翻领窄袖衣、袴靴，端坐马上，马立于长方形托板。",realcopy:"出土标本，待核。",sources:["S013"]},
+  G008:{name:"刻纹石器",period:"新石器时代兴隆洼文化，磨制石器",location:"二层·文明起源",see:"出土内蒙古敖汉旗兴隆洼遗址；梯形通体磨制，两面厚薄均匀，一面中部两道直 U 形槽，槽间刻圆圈纹、两侧方格纹/菱形格纹；U 形槽或用于箭杆校直。",realcopy:"出土标本，待核。",sources:["S013"]},
+  G009:{name:"多台面石核",period:"旧石器时代，打制石器",location:"二层·文明起源（人类史单元）",see:"出土西藏阿里梅龙达普遗址；该遗址为世界上海拔最高的超大型史前洞穴遗址之一，含距今 10 万–5 万年、4.5 万年、4000–3000 年等时段遗存。",realcopy:"出土标本，待核。",sources:["S010"]},
+  G010:{name:"鎏金铜龙",period:"北朝—隋唐时段，铜器（新疆线索）",location:"四层·和融万方·新疆展区",see:"北庭故城遗址出土；尽显中原礼制与艺术风格对西域的深远影响。",realcopy:"新疆展区线索件；在展与借展状态待核。",sources:["S009"]},
+  G011:{name:"龟兹五铢钱",period:"汉唐时期，钱币",location:"四层·和融万方·新疆展区",see:"龟兹故城出土；一面汉文“五铢”、一面龟兹文；中央政权有效治理西域的物证之一。",realcopy:"线索件，待核。",sources:["S009"]},
+  G012:{name:"錾花九曲银勺",period:"唐代，银器",location:"四层·和融万方",see:"河南偃师唐墓出土；鱼子地纹与蔓草纹，具西域风格影响，体现丝路文化交融。",realcopy:"出土标本，待核。",sources:["S019"]},
+  G013:{name:"白地黑花龙凤纹瓷罐",period:"元代，磁州窑瓷器",location:"四层·大国一统",see:"出土北京元大都遗址；白釉为地施黑褐釉，腹一面龙纹一面凤纹，肩绘缠枝花卉；草原游牧与中原农耕文化元素并存。",realcopy:"出土标本；与 G006 是否同器待现场核对。",sources:["S011"]},
+  G014:{name:"西周早期铜盉",period:"西周早期，青铜酒礼器",location:"三层·宅兹中国",see:"出土山东滕州前掌大遗址；深腹圆口、前流后环形鋬；商周方国核心聚落，印证中原文化与东方齐鲁文化交融。",realcopy:"上新线索件，藏馆待核。",sources:["S021"]},
+  G015:{name:"北齐跽坐陶俑 / 端箕女侍仆俑",period:"北齐，陶俑群",location:"四层（北朝单元，位置待现场核对）",see:"出土河北磁县湾漳壁画墓；该墓为迄今考古发现规模最大、等级最高的北齐壁画墓之一，出土陶俑 1800 余件；俑呈跪坐姿态，反映南北朝起居礼制转变。",realcopy:"出土陶俑群；逐件编号待核。",sources:["S021"]}
+};
+
+var CLUE = {
+  C001:{name:"司母辛铜方鼎（妇好墓）",period:"商代",location:"三层·妇好墓器物群",
+    known:"妇好墓随葬一对司母辛铜方鼎；铭文“司母辛”为妇好子女祭祀亡母“辛”而铸；其中一件陈列于本馆三层妇好墓器物群，另一件收藏于安阳殷墟博物馆。",
+    missing:"本馆陈列件的藏馆编号、尺寸、是否原件常设展出、当前展柜位置，线上未取得；鼎名“司母辛”与“后母辛”释读差异需现场展签核对。",
+    reason:"官网无逐件名录；媒体报道只概述器物群。",
+    action:"三层妇好墓区核对方鼎展签、铭文拓片说明、藏馆标注；拍照记录编号；确认与殷墟博物馆另一件的配对关系说明。",
+    sources:["S017","S022"]},
+  C002:{name:"妇好玉马",period:"商代",location:"玉器展（临展厅）",
+    known:"商代，出土河南安阳殷墟妇好墓；目前所知墓葬出土玉器中年代最早的马形象之一；长约 6 厘米、厚约 0.3 厘米的扁平玉雕，马鬃呈锯齿状，耳后钻小圆孔；玉器展重点展品。",
+    missing:"隶属玉器临展；当前是否仍在展厅、展品藏馆与编号、是否为院藏或协作单位提供，待核。",
+    reason:"临展状态缺 2026-12 A 级公告；支持单位协作件清单未公开。",
+    action:"临展厅开放后核对玉马展签与藏馆；若展区已撤，将本件转入历史展档案。",
+    sources:["S016","S006"]},
+  C003:{name:"嵌绿松石兽面纹铜牌饰（二里头遗址）",period:"二里头文化（约 3700 余年）",location:"三层·宅兹中国",
+    known:"出土河南偃师二里头遗址；年代约 3700 余年；绿松石片严丝合缝镶嵌，被视为商周青铜兽面纹源头之一、早期“金镶玉”工艺代表。",
+    missing:"本馆陈列件尺寸、藏馆、与其他二里头铜牌饰（多件分藏）的对应关系待核。",
+    reason:"无官方逐件名录与藏品号清单。",
+    action:"三层二里头柜核对铜牌饰数量、出土地与编号；区分本馆件与外馆陈列件。",
+    sources:["S017"]},
+  C004:{name:"尼雅遗址、布扎克遗址出土干尸（和田博物馆借展）",period:"汉唐时段",location:"四层·和融万方·新疆展区",
+    known:"2 具干尸为和田博物馆借展，纳入“多彩新疆”专题展区；同展另有院藏 116 件（组）新疆出土文物与 4 种善本文献。",
+    missing:"当前是否仍在展厅、借展协议期限与归还时间、展陈说明文本、拍照限制，线上未闭环。",
+    reason:"专题展区开幕报道未公布闭幕日与借展期限；无 A 级 2026-12 复核公告。",
+    action:"四层新疆展区核对干尸展柜借展标识、出土遗址、年代与保护说明；遵守现场拍照与参观限制；若已撤展，记录撤展时间并归档。",
+    sources:["S009"]}
+};
+
+var ORDER = ["A001","A002","A003","A004","A005","P001","P002","P003","P004","P005",
+  "G001","G002","G003","G004","G005","G006","G007","G008","G009","G010","G011","G012","G013","G014","G015",
+  "C001","C002","C003","C004"];
+
+/* ---------- 来源表渲染 ---------- */
+function sourceRow(s){
+  var tr=document.createElement("tr");
+  var lvlCls=s.level==="A"?"green":(s.level==="C"?"gold":"blue");
+  tr.innerHTML = "<td><span class='badge "+lvlCls+"'>"+s.level+"</span></td>"
+    +"<td>"+esc(s.institution)+"</td>"
+    +"<td>"+esc(s.title)+"<div class='note'>发布/更新："+esc(s.date)+"；核验日 2026-12-26</div><div class='note'>支撑："+esc(s.supports)+"</div></td>"
+    +"<td class='src'><a href='"+esc(s.url)+"' target='_blank' rel='noopener'>"+esc(s.url)+"</a></td>";
+  return tr;
+}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var tbody=document.getElementById("sourceRows");
+if(tbody){SOURCES.forEach(function(s){tbody.appendChild(sourceRow(s));});}
+
+/* ---------- 路由 ---------- */
+var levelNav=document.getElementById("tabs");
+var subNav=document.getElementById("subTabs");
+var panels=Array.prototype.slice.call(document.querySelectorAll("main section[data-panel]"));
+var VALID_SUBS=new Set(panels.map(function(p){return p.dataset.panel;}));
+var DEFAULT_SUB={exhibitions:"exh:permanent",museum:"museum:overview"};
+
+function parseHash(){
+  var raw=location.hash.replace(/^#\/?/,"");
+  if(!raw)return {view:"exhibitions",sub:DEFAULT_SUB.exhibitions,anchor:null};
+  var hp=raw.split("#");
+  var path=hp[0], anc=hp[1]||null;
+  var parts=path.split("/");
+  var view=parts[0], slug=parts[1];
+  if(view==="exhibitions"||view==="museum"){
+    var sub=slug?(view==="exhibitions"?"exh":"museum")+":"+slug:DEFAULT_SUB[view];
+    return {view:view,sub:VALID_SUBS.has(sub)?sub:DEFAULT_SUB[view],anchor:anc};
+  }
+  var anchorId=anc||path;
+  var el=document.getElementById(anchorId);
+  if(el){var p=el.closest("section[data-panel]");if(p)return {view:p.dataset.view,sub:p.dataset.panel,anchor:anchorId};}
+  return {view:"exhibitions",sub:DEFAULT_SUB.exhibitions,anchor:null};
+}
+function hashFor(st){
+  if(st.anchor)return "#"+st.anchor;
+  var slug=st.sub.split(":")[1];
+  return "#/"+st.view+"/"+slug;
+}
+function applyView(st){
+  panels.forEach(function(p){p.hidden=(p.dataset.panel!==st.sub);});
+  levelNav.querySelectorAll(".tab-btn").forEach(function(a){a.classList.toggle("active",a.dataset.view===st.view);});
+  subNav.querySelectorAll(".subgroup").forEach(function(g){g.hidden=(g.dataset.subgroup!==st.view);});
+  subNav.querySelectorAll("button[data-sub]").forEach(function(b){b.classList.toggle("active",b.dataset.sub===st.sub);});
+}
+function jumpAnchor(id){
+  var el=document.getElementById(id);if(!el)return;
+  var doScroll=function(){try{el.scrollIntoView({behavior:"auto",block:"start"});}catch(e){}};
+  requestAnimationFrame(doScroll);
+  var sec=el.closest("section[data-panel]")||document;
+  var imgs=Array.prototype.slice.call(sec.querySelectorAll("img"));
+  Promise.all(imgs.map(function(i){return i.complete?Promise.resolve():i.decode().catch(function(){});}))
+    .then(function(){requestAnimationFrame(doScroll);});
+  setTimeout(doScroll,900);
+}
+function render(st){
+  applyView(st);
+  if(st.anchor){jumpAnchor(st.anchor);}else{window.scrollTo({top:0,behavior:"auto"});}
+}
+function navigate(st,push){
+  if(push!==false)history.pushState(null,"",hashFor(st));
+  render(st);
+}
+levelNav.addEventListener("click",function(e){
+  var a=e.target.closest("a.tab-btn");if(!a)return;e.preventDefault();
+  navigate({view:a.dataset.view,sub:DEFAULT_SUB[a.dataset.view]});
+});
+subNav.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-sub]");if(!b)return;
+  var view=b.dataset.sub.indexOf("exh:")===0?"exhibitions":"museum";
+  navigate({view:view,sub:b.dataset.sub});
+});
+window.addEventListener("hashchange",function(){render(parseHash());});
+window.addEventListener("popstate",function(){render(parseHash());});
+if("scrollRestoration" in history)history.scrollRestoration="manual";
+var init=parseHash();
+if(location.hash!==hashFor(init))history.replaceState(null,"",hashFor(init));
+render(init);
+
+/* ---------- 弹层 ---------- */
+var modal=document.getElementById("artModal");
+var modalBody=document.getElementById("modalBody");
+var modalClose=document.getElementById("modalClose");
+var modalPrev=document.getElementById("modalPrev");
+var modalNext=document.getElementById("modalNext");
+var currentIndex=-1;
+var lastTrigger=null;
+
+function sourceBlock(ids){
+  var html="<div class='modal-block'><h4>来源</h4>";
+  ids.forEach(function(id){
+    var s=SRC[id];if(!s)return;
+    html+="<p class='src'><span class='badge "+(s.level==="A"?"green":(s.level==="C"?"gold":"blue"))+"'>"+s.level+"</span> "+esc(s.institution)+" · "+esc(s.title)+"（"+esc(s.date)+"）<br><a href='"+esc(s.url)+"' target='_blank' rel='noopener'>"+esc(s.url)+"</a><br><span class='note'>支撑："+esc(s.supports)+"；核验日 2026-12-26</span></p>";
+  });
+  html+="</div>";
+  return html;
+}
+
+function renderCard(id){
+  var d=ART[id];
+  if(!d)return;
+  var badgeHtml="";
+  if(d.badge)badgeHtml+="<span class='badge "+d.badge[0]+"'>"+d.badge[1]+"</span>";
+  if(d.badge2)badgeHtml+="<span class='badge "+d.badge2[0]+"'>"+d.badge2[1]+"</span>";
+  modalBody.innerHTML=
+    "<h3 id='modalTitle'>"+esc(id)+" · "+esc(d.name)+"</h3>"
+    +"<p class='meta'>"+esc(d.period)+" · "+esc(d.location)+" · "+esc(d.cat)+"</p>"
+    +"<p>"+badgeHtml+"</p>"
+    +"<div class='no-img'>无可靠单件图：本卡不使用相似图、AI 图、复原图或其他馆同类器物图冒充原件；现场图片以馆方官方发布为准。</div>"
+    +"<div class='modal-block'><h4>看见</h4><p>"+esc(d.see)+"</p></div>"
+    +"<div class='modal-block'><h4>证明</h4><p>"+esc(d.proof)+"</p></div>"
+    +"<div class='modal-block'><h4>真复/状态</h4><p>"+esc(d.realcopy)+"</p></div>"
+    +"<div class='modal-block'><h4>行程关联</h4><p>"+esc(d.trip)+"</p></div>"
+    +sourceBlock(d.sources);
+}
+
+function renderGroup(id){
+  var d=GROUP[id];if(!d)return;
+  modalBody.innerHTML=
+    "<h3 id='modalTitle'>"+esc(id)+" · "+esc(d.name)+"</h3>"
+    +"<p class='meta'>"+esc(d.period)+" · "+esc(d.location)+" · 群像件（次级重点，不替代正式锚卡）</p>"
+    +"<div class='no-img'>无可靠单件图：本卡不使用相似图、AI 图或复原图冒充原件。</div>"
+    +"<div class='modal-block'><h4>看见</h4><p>"+esc(d.see)+"</p></div>"
+    +"<div class='modal-block'><h4>证明</h4><p>群像件细节（尺寸、材质、出土地、藏品号、藏馆）多数线上未取得，列入现场待核；本条仅作位置与看点对照，不构成正式定级或原件认定。</p></div>"
+    +"<div class='modal-block'><h4>真复/状态</h4><p>"+esc(d.realcopy)+"</p></div>"
+    +"<div class='modal-block'><h4>行程关联</h4><p>知识对照/观前准备；无直接馆藏行程关联，不硬凑。</p></div>"
+    +sourceBlock(d.sources);
+}
+
+function renderClue(id){
+  var d=CLUE[id];if(!d)return;
+  modalBody.innerHTML=
+    "<h3 id='modalTitle'>"+esc(id)+" · "+esc(d.name)+"</h3>"
+    +"<p class='meta'>"+esc(d.period)+" · "+esc(d.location)+" · 线索卡（不是正式文物卡）</p>"
+    +"<div class='no-img'>无可靠单件图；线索件现场状态以展签与官方名录为准。</div>"
+    +"<div class='modal-block'><h4>已知事实</h4><p>"+esc(d.known)+"</p></div>"
+    +"<div class='modal-block'><h4>缺项</h4><p>"+esc(d.missing)+"</p></div>"
+    +"<div class='modal-block'><h4>未闭环原因</h4><p>"+esc(d.reason)+"</p></div>"
+    +"<div class='modal-block'><h4>现场动作</h4><p>"+esc(d.action)+"</p></div>"
+    +sourceBlock(d.sources);
+}
+
+function openModal(id){
+  currentIndex=ORDER.indexOf(id);
+  showCurrent();
+  modal.hidden=false;
+  document.body.style.overflow="hidden";
+  lastTrigger=document.activeElement;
+  modalClose.focus();
+}
+function showCurrent(){
+  var id=ORDER[currentIndex];
+  if(ART[id])renderCard(id);
+  else if(GROUP[id])renderGroup(id);
+  else if(CLUE[id])renderClue(id);
+}
+function closeModal(){
+  modal.hidden=true;
+  document.body.style.overflow="";
+  if(lastTrigger&&lastTrigger.focus)lastTrigger.focus();
+}
+function step(dir){
+  currentIndex=(currentIndex+dir+ORDER.length)%ORDER.length;
+  showCurrent();
+}
+
+document.addEventListener("click",function(e){
+  var card=e.target.closest("[data-art]");
+  if(!card||!modal)return;
+  openModal(card.getAttribute("data-art"));
+});
+modalClose.addEventListener("click",closeModal);
+modalPrev.addEventListener("click",function(){step(-1);});
+modalNext.addEventListener("click",function(){step(1);});
+modal.addEventListener("click",function(e){if(e.target===modal)closeModal();});
+document.addEventListener("keydown",function(e){
+  if(modal.hidden)return;
+  if(e.key==="Escape")closeModal();
+  if(e.key==="ArrowLeft")step(-1);
+  if(e.key==="ArrowRight")step(1);
+});
+})();
+</script>
+<script>
+/* release-backhome-file-fallback */
+(function () {
+  function isChineseSourceName() {
+    var name = decodeURIComponent(location.pathname.split('/').pop() || '');
+    return location.protocol === 'file:' && /[\u4e00-\u9fff]/.test(name) && name.indexOf('.html') !== -1;
+  }
+  document.querySelectorAll('a.back-home').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!isChineseSourceName()) return;
+      e.preventDefault();
+      location.href = './' + encodeURIComponent('博物馆说明卡汇总入口.html');
+    });
+  });
+})();
+</script>
+</body>
+</html>
