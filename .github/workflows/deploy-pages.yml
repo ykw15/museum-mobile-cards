@@ -28,16 +28,16 @@ jobs:
           mkdir -p site
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/Ga7k84XJjT' \
+            'https://aka.doubaocdn.com/s/iwm6X3PeLF' \
             -o 'site/index.html'
 
           curl -fL --retry 3 --silent --show-error \
             'https://aka.doubaocdn.com/s/SbJesQSXAM' \
-            -o 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
+            -o 'site/shenyang-museum.html'
 
           curl -fL --retry 3 --silent --show-error \
             'https://aka.doubaocdn.com/s/rosm2XDsxk' \
-            -o 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
+            -o 'site/shenyang-palace.html'
 
           ls -lh site
 
