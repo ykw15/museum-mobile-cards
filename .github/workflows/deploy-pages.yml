@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -21,6 +21,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Download final canonical self-contained cards
         shell: bash
         run: |
@@ -28,7 +32,7 @@ jobs:
           mkdir -p site
 
           curl -fL --retry 3 --silent --show-error \
-            'https://aka.doubaocdn.com/s/5LcN5KkFPo' \
+            'https://aka.doubaocdn.com/s/ClUX7T5Lot' \
             -o 'site/index.html'
 
           curl -fL --retry 3 --silent --show-error \
@@ -42,7 +46,27 @@ jobs:
           cp 'site/shenyang-museum.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
           cp 'site/shenyang-palace.html' 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
 
+          cp 'site/index.html' './index.html'
+          cp 'site/shenyang-museum.html' './shenyang-museum.html'
+          cp 'site/shenyang-palace.html' './shenyang-palace.html'
+          cp 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html' './沈阳博物馆_手机端展览文物说明卡_20261225.html'
+          cp 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html' './沈阳故宫博物院_多点位文物说明卡_交互版.html'
+
           ls -lh site
+
+      - name: Persist canonical cards to repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Doubao Agent'
+          git config user.email 'doubao-agent@example.com'
+          git add index.html shenyang-museum.html shenyang-palace.html '沈阳博物馆_手机端展览文物说明卡_20261225.html' '沈阳故宫博物院_多点位文物说明卡_交互版.html'
+          if git diff --cached --quiet; then
+            echo 'No card changes to commit.'
+          else
+            git commit -m 'Sync canonical museum cards'
+            git push origin main
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
