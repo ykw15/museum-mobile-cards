@@ -26,3 +26,11 @@ jobs:
           cp shenyang-palace.html site/shenyang-palace.html
           cp '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
           cp '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
