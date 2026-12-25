@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -22,50 +22,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Download content-enhanced canonical cards
+      - name: Prepare Pages site
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p site
 
-          curl -fL --retry 3 --silent --show-error \
-            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LbG6bgRLVoUa3jxIYBpcAcu1n7e' \
-            -o 'site/shenyang-museum.html'
-
-          curl -fL --retry 3 --silent --show-error \
-            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qy7BbH0S1o0HAixiAgMcLFQ1nog' \
-            -o 'site/shenyang-palace.html'
-
-          cp 'site/shenyang-museum.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
-          cp 'site/shenyang-palace.html' 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
           cp 'index.html' 'site/index.html'
-
-          cp 'site/shenyang-museum.html' './shenyang-museum.html'
-          cp 'site/shenyang-palace.html' './shenyang-palace.html'
-          cp 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html' './沈阳博物馆_手机端展览文物说明卡_20261225.html'
-          cp 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html' './沈阳故宫博物院_多点位文物说明卡_交互版.html'
+          cp 'shenyang-museum.html' 'site/shenyang-museum.html'
+          cp 'shenyang-palace.html' 'site/shenyang-palace.html'
+          cp '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
+          cp '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
 
           test -s site/index.html
           test -s site/shenyang-museum.html
           test -s site/shenyang-palace.html
+          test -s 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
+          test -s 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
           ls -lh site
-
-      - name: Persist canonical cards to repository
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name 'Doubao Agent'
-          git config user.email 'doubao-agent@example.com'
-          git add shenyang-museum.html shenyang-palace.html '沈阳博物馆_手机端展览文物说明卡_20261225.html' '沈阳故宫博物院_多点位文物说明卡_交互版.html'
-          if git diff --cached --quiet; then
-            echo 'No card changes to commit.'
-          else
-            git commit -m 'Sync content-enhanced museum cards'
-            git push origin main
-          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
