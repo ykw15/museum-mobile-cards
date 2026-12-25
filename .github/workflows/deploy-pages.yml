@@ -16,21 +16,15 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare Pages site
+      - name: Build optimized site
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p site
+          python3 -m pip install --quiet pillow
+          curl -fL --retry 3 --retry-delay 2 -o build_site.py 'https://aka.doubaocdn.com/s/5q6UIkreBG'
+          python3 build_site.py
           cp index.html site/index.html
-          cp shenyang-museum.html site/shenyang-museum.html
-          cp shenyang-palace.html site/shenyang-palace.html
-          cp '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
-          cp '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
+          test -s site/shenyang-museum.html
+          test -s site/shenyang-palace.html
+          test -d site/assets/museum
+          test -d site/assets/palace
