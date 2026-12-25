@@ -1,2 +1,7 @@
-name: Deploy museum mobile cards
+name: Deploy museum cards
 on: [push, workflow_dispatch]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '沈阳博物馆'
