@@ -32,15 +32,15 @@ jobs:
           mkdir -p site
 
           curl -fL --retry 3 --silent --show-error \
-            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XHXdbRuoBoQKHexSHkucaHKRnpc' \
+            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GWgubVoS5oUZ22x5mo4cU2gJnbf' \
             -o 'site/index.html'
 
           curl -fL --retry 3 --silent --show-error \
-            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HkR7bfH81ofAIkxj4w1c8boKnjc' \
+            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QbgNbypStozQV6xxkLncjlFQnhf' \
             -o 'site/shenyang-museum.html'
 
           curl -fL --retry 3 --silent --show-error \
-            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OPPybGMjWorravxyiR7cjnUense' \
+            'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MO06bc4NQoet4nxiUMncPwC6nGb' \
             -o 'site/shenyang-palace.html'
 
           cp 'site/shenyang-museum.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
