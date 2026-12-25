@@ -26,10 +26,10 @@ jobs:
           set -euo pipefail
           python3 -m pip install --quiet pillow
           curl -fL --retry 3 -o build_site.py 'https://aka.doubaocdn.com/s/EVut9LyjCP'
-          curl -fL --retry 3 -o '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'https://aka.doubaocdn.com/s/stSekwgehg'
-          curl -fL --retry 3 -o '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'https://aka.doubaocdn.com/s/GxHZ8WRk2y'
-          curl -fL --retry 3 -o liaoning-museum.html 'https://aka.doubaocdn.com/s/iGXEJXVTUp'
-          curl -fL --retry 3 -o index.html 'https://aka.doubaocdn.com/s/5moDq5vJXQ'
+          curl -fL --retry 3 -o '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'https://aka.doubaocdn.com/s/a3K2ow6d20'
+          curl -fL --retry 3 -o '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'https://aka.doubaocdn.com/s/oYrAEcycpm'
+          curl -fL --retry 3 -o liaoning-museum.html 'https://aka.doubaocdn.com/s/iJTpgY3fua'
+          curl -fL --retry 3 -o index.html 'https://aka.doubaocdn.com/s/dlJ9u3OMcT'
           python3 build_site.py
           cp index.html site/index.html
           test -s site/shenyang-museum.html
