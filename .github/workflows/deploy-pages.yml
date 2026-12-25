@@ -36,15 +36,15 @@ jobs:
 
           # 兼容尚未通过大文件提交通道更新的辽博源稿：二级按钮的分组属性在父级 .subgroup 上。
           python3 - <<'PY'
-            from pathlib import Path
-            p = Path('liaoning-museum-prompt-rework-20261225.html')
-            s = p.read_text(encoding='utf-8')
-            old = "if(b.dataset.subgroup==='museum') navigate({view:'museum', cat:b.dataset.sub});"
-            new = "const group=b.closest('.subgroup'); if(group && group.dataset.subgroup==='museum') navigate({view:'museum', cat:b.dataset.sub});"
-            if old in s:
-                p.write_text(s.replace(old, new), encoding='utf-8')
-            elif new not in s:
-                raise SystemExit('Liaoning tab handler pattern not found')
+          from pathlib import Path
+          p = Path('liaoning-museum-prompt-rework-20261225.html')
+          s = p.read_text(encoding='utf-8')
+          old = "if(b.dataset.subgroup==='museum') navigate({view:'museum', cat:b.dataset.sub});"
+          new = "const group=b.closest('.subgroup'); if(group && group.dataset.subgroup==='museum') navigate({view:'museum', cat:b.dataset.sub});"
+          if old in s:
+              p.write_text(s.replace(old, new), encoding='utf-8')
+          elif new not in s:
+              raise SystemExit('Liaoning tab handler pattern not found')
           PY
 
           python3 build_site.py
