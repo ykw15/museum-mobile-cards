@@ -26,3 +26,22 @@ jobs:
           cp shenyang-palace.html '沈阳故宫博物院_多点位文物说明卡_交互版.html'
           test -s shenyang-museum.html
           test -s shenyang-palace.html
+      - name: Prepare Pages site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p site
+          cp index.html site/index.html
+          cp shenyang-museum.html site/shenyang-museum.html
+          cp shenyang-palace.html site/shenyang-palace.html
+          cp '沈阳博物馆_手机端展览文物说明卡_20261225.html' 'site/沈阳博物馆_手机端展览文物说明卡_20261225.html'
+          cp '沈阳故宫博物院_多点位文物说明卡_交互版.html' 'site/沈阳故宫博物院_多点位文物说明卡_交互版.html'
+          ls -lh site
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
