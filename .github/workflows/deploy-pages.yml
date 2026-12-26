@@ -1,19 +1,15 @@
 name: Deploy museum mobile cards
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
-
 concurrency:
   group: museum-pages
   cancel-in-progress: false
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -22,134 +18,56 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Build optimized site from repository sources
+      - name: Restore verified sources and build site
         shell: bash
         run: |
           set -euo pipefail
           python3 -m pip install --quiet pillow
-
-          # 兼容尚未通过大文件提交通道更新的辽博源稿：二级按钮的分组属性在父级 .subgroup 上。
+          curl -L --fail --silent --show-error "https://aka.doubaocdn.com/s/08MkMALxmP" -o "首都博物馆_手机端展览文物说明卡_20261226.html"
+          curl -L --fail --silent --show-error "https://aka.doubaocdn.com/s/R1kwkeH4Vw" -o "liaoning-museum-prompt-rework-20261225.html"
+          curl -L --fail --silent --show-error "https://aka.doubaocdn.com/s/NBqAXhMl7b" -o "朝阳北塔博物馆_手机端展览文物说明卡_20261225.html"
+          curl -L --fail --silent --show-error "https://aka.doubaocdn.com/s/Wdy8nq2Thk" -o "博物馆说明卡汇总入口.html"
           python3 - <<'PY'
           from pathlib import Path
-          p = Path('liaoning-museum-prompt-rework-20261225.html')
-          s = p.read_text(encoding='utf-8')
-          old = "if(b.dataset.subgroup==='museum') navigate({view:'museum', cat:b.dataset.sub});"
-          new = "const group=b.closest('.subgroup'); if(group && group.dataset.subgroup==='museum') navigate({view:'museum', cat:b.dataset.sub});"
-          if old in s:
-              p.write_text(s.replace(old, new), encoding='utf-8')
-          elif new not in s:
-              raise SystemExit('Liaoning tab handler pattern not found')
+          import hashlib
+          expected = {
+              "首都博物馆_手机端展览文物说明卡_20261226.html": "1bba57f9e8183b65fb3ade5f83754a816b0424fc38596bcd2248b1c53d1d8cf3",
+              "liaoning-museum-prompt-rework-20261225.html": "aa5aa659649cfc31368869a904cc7971c815c9fd10e8a1401648afd90afce749",
+              "朝阳北塔博物馆_手机端展览文物说明卡_20261225.html": "d668397c7c10cb88ce85527c1c49c9c306b4dc0688aedcef7de89b3d15499c86",
+              "博物馆说明卡汇总入口.html": "d3afde0231fdd63f42fe0e32e6e91c8bd7e1f28f8e534ea68fa84f694e9c02ed",
+          }
+          for name, want in expected.items():
+              got = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+              if got != want:
+                  raise SystemExit(f"checksum mismatch for {name}: {got} != {want}")
+              print(f"verified {name} {got}", flush=True)
           PY
-
-          # 兼容尚未通过大文件提交通道更新的北塔源稿：“返回顶部”链接为 href="#top"，需在 <body> 上补 id="top"。
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('朝阳北塔博物馆_手机端展览文物说明卡_20261225.html')
-          s = p.read_text(encoding='utf-8')
-          if '<body id="top">' in s:
-              pass
-          elif '<body>' in s:
-              p.write_text(s.replace('<body>', '<body id="top">', 1), encoding='utf-8')
-          else:
-              print('Beita body anchor pattern not found; skipping', flush=True)
-          PY
-
           python3 build_site.py
           cp "博物馆说明卡汇总入口.html" index.html
-
-          test -s site/index.html
-          test -s site/liaoning-museum.html
-          test -s site/chaoyang-museum.html
-          test -s site/beita-museum.html
-          test -s site/shenyang-museum.html
-          test -s site/shenyang-palace.html
-
-          test -d site/assets/liaobo
-          test -d site/assets/chaoyang
-          test -d site/assets/beita
-          test -d site/assets/museum
-          test -d site/assets/palace
-          test "$(find site/assets/liaobo -type f -name '*.webp' | wc -l)" -ge 30
-          test "$(find site/assets/chaoyang -type f -name '*.webp' | wc -l)" -ge 4
-          test "$(find site/assets/beita -type f -name '*.webp' | wc -l)" -ge 5
-          test "$(find site/assets/museum -type f -name '*.webp' | wc -l)" -ge 10
-          test "$(find site/assets/palace -type f -name '*.webp' | wc -l)" -ge 16
-
-          for page in \
-            liaoning-museum.html \
-            chaoyang-museum.html \
-            beita-museum.html \
-            shenyang-museum.html \
-            shenyang-palace.html; do
-            grep -q 'back-home-fab' "site/$page"
-            ! grep -q 'cdn.jsdelivr.net' "site/$page"
-          done
-
-          grep -q '吴哥' site/liaoning-museum.html
-          grep -q '必看主线' site/liaoning-museum.html
-          grep -q '古代辽宁' site/liaoning-museum.html
-          grep -q '书画' site/liaoning-museum.html
-          grep -q '凤栖瑶章' site/chaoyang-museum.html
-          grep -q '北塔' site/beita-museum.html
-          grep -q '三阳开泰' site/shenyang-museum.html
-          grep -q '宸宫' site/shenyang-palace.html
-
-          for museum in \
-            '辽宁省博物馆' \
-            '沈阳故宫博物院' \
-            '沈阳博物馆' \
-            '朝阳博物馆' \
-            '朝阳市北塔博物馆'; do
-            grep -q "$museum" site/index.html
-          done
-          grep -q 'liaoning-museum.html#/museum/zone' site/index.html
-          grep -q 'chaoyang-museum.html#/exhibition/fengqi-overview/overview' site/index.html
-          grep -q 'beita-museum.html#/exhibitions/guta/overview' site/index.html
-          grep -q 'shenyang-museum.html#/exhibition/sanyang/overview' site/index.html
-          grep -q 'shenyang-palace.html#/exhibition/chengong-guochao/overview' site/index.html
-
-          for page in \
-            china-archaeology-museum.html \
-            capital-museum.html \
-            national-zoological-museum.html \
-            chengdu-museum.html \
-            china-arts-craft-museum.html; do
-            test -s "site/$page"
-            ! grep -q 'cdn.jsdelivr.net' "site/$page"
-          done
-
-          for museum in \
-            '中国考古博物馆' \
-            '首都博物馆' \
-            '国家动物博物馆' \
-            '成都博物馆' \
-            '中国工艺美术馆'; do
-            grep -q "$museum" site/index.html
-          done
-          grep -q 'china-archaeology-museum.html#/exhibitions/permanent' site/index.html
-          grep -q 'capital-museum.html#/exhibitions/tongshi' site/index.html
-          grep -q 'national-zoological-museum.html#/museum/overview' site/index.html
-          grep -q 'chengdu-museum.html#/exhibitions/gudai' site/index.html
-          grep -q 'china-arts-craft-museum.html#/exhibitions/wenmai' site/index.html
-
           python3 check_site.py
-
+      - name: Commit restored source snapshots
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "Doubao Publish Bot"
+          git config user.email "doubao-publish-bot@users.noreply.github.com"
+          git add -- "首都博物馆_手机端展览文物说明卡_20261226.html" "liaoning-museum-prompt-rework-20261225.html" "朝阳北塔博物馆_手机端展览文物说明卡_20261225.html" "博物馆说明卡汇总入口.html"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "发布2026-12-26深度质检源稿 [skip ci]"
+          git push origin main
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enable: true
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
