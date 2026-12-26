@@ -47,6 +47,19 @@ jobs:
               raise SystemExit('Liaoning tab handler pattern not found')
           PY
 
+          # 兼容尚未通过大文件提交通道更新的北塔源稿：“返回顶部”链接为 href="#top"，需在 <body> 上补 id="top"。
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('朝阳北塔博物馆_手机端展览文物说明卡_20261225.html')
+          s = p.read_text(encoding='utf-8')
+          if '<body id="top">' in s:
+              pass
+          elif '<body>' in s:
+              p.write_text(s.replace('<body>', '<body id="top">', 1), encoding='utf-8')
+          else:
+              print('Beita body anchor pattern not found; skipping', flush=True)
+          PY
+
           python3 build_site.py
           cp "博物馆说明卡汇总入口.html" index.html
 
